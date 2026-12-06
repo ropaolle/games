@@ -1,6 +1,14 @@
 ---
 const base = import.meta.env.BASE_URL;
 const year = new Date().getFullYear();
+
+interface Props {
+  title?: string;
+}
+
+const { title = `Games ${year}` } = Astro.props;
+
+import Header from '../components/Header.astro';
 ---
 
 <!doctype html>
@@ -11,9 +19,10 @@ const year = new Date().getFullYear();
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="icon" href={`${base}/favicon.ico`} />
     <meta name="generator" content={Astro.generator} />
-    <title>Games {year}</title>
+    <title>{title}</title>
   </head>
   <body>
+    <Header />
     <slot />
   </body>
 </html>
