@@ -1,12 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import wiiGames from "../assets/data/wii-games.json";
+import type { ImageMetadata } from "astro";
 
-// wiiGames
-//   .filter((game) => game.type === "GameCube")
-//   .forEach((game) => {
-//     console.log(game.title);
-//   });
+const gallery = import.meta.glob<ImageMetadata>("../assets/images/wii/*.webp", {
+  eager: true,
+  import: "default",
+});
+
+const games = wiiGames.map((game) => ({ ...game, src: gallery[`../assets/images/wii/${game.id}.webp`]?.src || "" }));
 ---
 
 <Layout title="Wii Games">
@@ -14,15 +16,11 @@ import wiiGames from "../assets/data/wii-games.json";
   <h3>Subba</h3>
   <h3>Test</h3>
   <div class="grid grid-cols-2 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-    {wiiGames
+    {games
       .filter((game) => game.type === "GameCube")
       .map((game) => (
         <div class="max-w-xs overflow-hidden rounded-lg shadow-lg">
-          <img
-            class="object-cover w-full h-48"
-            src="https://images.pexels.com/photos/2033997/pexels-photo-2033997.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-            alt="Flower and sky"
-          />
+          <img src={game.src} alt={game.title} title={game.synopsis} />
           <div class="px-6 py-4">
             <h4 class="mb-3 text-xl font-semibold tracking-tight text-gray-800">{game.title}</h4>
             <p class="leading-normal text-gray-700">{game.synopsis.slice(0, 100)}...</p>
