@@ -22,4 +22,15 @@
       line-height: var(--text-3xl--line-height);
     }
   }
+
+  h3 {
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+    font-weight: var(--font-weight-semibold);
+
+    @media (width >= 48rem) {
+      font-size: var(--text-2xl);
+      line-height: var(--text-2xl--line-height);
+    }
+  }
 }
