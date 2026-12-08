@@ -13,14 +13,20 @@ const games = wiiGames.map((game) => ({ ...game, src: gallery[`../assets/images/
 
 <Layout title="Wii Games">
   <h1>Wii Games</h1>
-  <h3>Subba</h3>
+  <h2>Subba</h2>
   <h3>Test</h3>
   <div class="grid grid-cols-2 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
     {games
       .filter((game) => game.type === "GameCube")
       .map((game) => (
         <div class="max-w-xs overflow-hidden rounded-lg shadow-lg">
-          <img src={game.src} alt={game.title} title={game.synopsis} />
+          {game.src ? (
+            <img class="aspect-[3/2] w-full object-cover" src={game.src} alt={game.title} title={game.synopsis} />
+          ) : (
+            <div class="flex aspect-[3/2] w-full items-center justify-center bg-gray-200 px-4 text-center text-gray-600">
+              No image available for {game.id}.
+            </div>
+          )}
           <div class="px-6 py-4">
             <h4 class="mb-3 text-xl font-semibold tracking-tight text-gray-800">{game.title}</h4>
             <p class="leading-normal text-gray-700">{game.synopsis.slice(0, 100)}...</p>
