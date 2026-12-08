@@ -1,0 +1,41 @@
+---
+// import WiiNonchuk from "../assets/wii-nonchuk.svg";
+// import WiiMote from "../assets/wii-mote.svg";
+// import WiiMotionplus from "../assets/wii-motionplus.svg";
+// import WiiClassic from "../assets/wii-classic.svg";
+// import GameCube from "../assets/gamecube.svg";
+
+type Game = {
+  src: string;
+  title: string;
+  synopsis: string;
+  id: string;
+  type: string;
+  region: string;
+  date: string;
+  genre: string;
+  // inputs: Inputs[];
+};
+
+interface Props {
+  // title: string;
+  // platform: string;
+  game: Game;
+}
+
+const { game } = Astro.props;
+---
+
+<div class="max-w-xs99 overflow-hidden rounded-lg shadow-lg">
+  {game.src ? (
+    <img class="aspect-[7/10] w-full object-cover object-right" src={game.src} alt={game.title} title={game.synopsis} />
+  ) : (
+    <div class="flex aspect-[7/10] w-full items-center justify-center bg-gray-200 px-4 text-center text-gray-600">
+      No image available for {game.id}.
+    </div>
+  )}
+  <div class="px-6 py-4">
+    <h4 class="mb-3 text-xl font-semibold tracking-tight text-gray-800">{game.title}</h4>
+    <p class="leading-normal text-gray-700">{game.synopsis.slice(0, 100)}...</p>
+  </div>
+</div>
