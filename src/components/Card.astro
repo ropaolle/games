@@ -5,7 +5,19 @@
 // import WiiClassic from "../assets/wii-classic.svg";
 // import GameCube from "../assets/gamecube.svg";
 
-type Game = {
+// type Game = {
+//   src: string;
+//   title: string;
+//   synopsis: string;
+//   id: string;
+//   type: string;
+//   region: string;
+//   date: string;
+//   genre: string;
+//   // inputs: Inputs[];
+// };
+
+export interface Game {
   src: string;
   title: string;
   synopsis: string;
@@ -15,22 +27,23 @@ type Game = {
   date: string;
   genre: string;
   // inputs: Inputs[];
-};
+}
 
 interface Props {
   // title: string;
   // platform: string;
   game: Game;
+  aspectRatio?: string;
 }
 
-const { game } = Astro.props;
+const { game, aspectRatio='5/7' } = Astro.props;
 ---
 
 <div class="max-w-xs99 overflow-hidden rounded-lg shadow-lg">
   {game.src ? (
-    <img class="aspect-[7/10] w-full object-cover object-right" src={game.src} alt={game.title} title={game.synopsis} />
+    <img class={`aspect-[${aspectRatio}] w-full object-cover object-right`} src={game.src} alt={game.title} title={game.synopsis} />
   ) : (
-    <div class="flex aspect-[7/10] w-full items-center justify-center bg-gray-200 px-4 text-center text-gray-600">
+    <div class={`flex aspect-[${aspectRatio}] w-full items-center justify-center bg-gray-200 px-4 text-center text-gray-600`}>
       No image available for {game.id}.
     </div>
   )}

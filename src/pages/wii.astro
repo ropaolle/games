@@ -12,83 +12,33 @@ const gallery = import.meta.glob<ImageMetadata>("../assets/images/wii/*.webp", {
 const games = wiiGames.map((game) => ({ ...game, src: gallery[`../assets/images/wii/${game.id}.webp`]?.src }));
 ---
 
+<!-- Region NTSU-U = US, PAL = EU -->
+
 <Layout title="Wii Games">
   <h1>GameCube</h1>
-  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-8">
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-8 mb-16">
     {games
       .filter((game) => game.type === "GameCube")
       .map((game) => (
-        <Card game={game} />
-        // <div class="max-w-xs99 overflow-hidden rounded-lg shadow-lg">
-        //   {game.src ? (
-        //     <img
-        //       class="aspect-[7/10] w-full object-cover object-right"
-        //       src={game.src}
-        //       alt={game.title}
-        //       title={game.synopsis}
-        //     />
-        //   ) : (
-        //     <div class="flex aspect-[7/10] w-full items-center justify-center bg-gray-200 px-4 text-center text-gray-600">
-        //       No image available for {game.id}.
-        //     </div>
-        //   )}
-        //   <div class="px-6 py-4">
-        //     <h4 class="mb-3 text-xl font-semibold tracking-tight text-gray-800">{game.title}</h4>
-        //     <p class="leading-normal text-gray-700">{game.synopsis.slice(0, 100)}...</p>
-        //   </div>
-        // </div>
+        <Card game={game} aspectRatio="7/10" />
       ))}
   </div>
 
-  <!-- <h1>Wii Games</h1>
-  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+  <!-- <h1>Wii</h1>
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-8">
     {games
       .filter((game) => game.type === "")
       .map((game) => (
-        <div class="max-w-xs99 overflow-hidden rounded-lg shadow-lg">
-          {game.src ? (
-            <img
-              class="aspect-[5/7] w-full object-cover object-right"
-              src={game.src}
-              alt={game.title}
-              title={game.synopsis}
-            />
-          ) : (
-            <div class="flex aspect-[5/7] w-full items-center justify-center bg-gray-200 px-4 text-center text-gray-600">
-              No image available for {game.id}.
-            </div>
-          )}
-          <div class="px-6 py-4">
-            <h4 class="mb-3 text-xl font-semibold tracking-tight text-gray-800">{game.id} - {game.title}</h4>
-            <p class="leading-normal text-gray-700">{game.synopsis.slice(0, 100)}...</p>
-          </div>
-        </div>
+        <Card game={game} aspectRatio="5/7" />
       ))}
-  </div>
+  </div> -->
 
-  <h1>WiiWare Games</h1>
-  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+  <h1>WiiWare</h1>
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-8">
     {games
       .filter((game) => game.type === "WiiWare")
       .map((game) => (
-        <div class="max-w-xs99 overflow-hidden rounded-lg shadow-lg">
-          {game.src ? (
-            <img
-              class="aspect-[5/7] w-full object-cover object-right"
-              src={game.src}
-              alt={game.title}
-              title={game.synopsis}
-            />
-          ) : (
-            <div class="flex aspect-[5/7] w-full items-center justify-center bg-gray-200 px-4 text-center text-gray-600">
-              No image available for {game.id}.
-            </div>
-          )}
-          <div class="px-6 py-4">
-            <h4 class="mb-3 text-xl font-semibold tracking-tight text-gray-800">{game.id} - {game.title}</h4>
-            <p class="leading-normal text-gray-700">{game.synopsis.slice(0, 100)}...</p>
-          </div>
-        </div>
+        <Card game={game} aspectRatio="5/7" />
       ))}
-  </div> -->
+  </div>
 </Layout>
