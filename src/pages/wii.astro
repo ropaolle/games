@@ -2,7 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import wiiGames from "../assets/data/wii.json";
 import type { ImageMetadata } from "astro";
-import Card from "../components/Card.astro";
+// import Card from "../components/Card.astro";
+import Grid from "../components/Grid.astro";
 
 const gallery = import.meta.glob<ImageMetadata>("../assets/images/wii/*.webp", {
   eager: true,
@@ -15,14 +16,17 @@ const games = wiiGames.map((game) => ({ ...game, src: gallery[`../assets/images/
 <!-- Region NTSU-U = US, PAL = EU -->
 
 <Layout title="Wii Games">
-  <h1>GameCube</h1>
+  <Grid title="GameCube" platform="GameCube" aspectRatio="7/10" games={games} />
+  <Grid title="WiiWare" platform="WiiWare" aspectRatio="5/7" games={games} />
+
+  <!-- <h1>GameCube</h1>
   <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-8 mb-16">
     {games
       .filter((game) => game.type === "GameCube")
       .map((game) => (
         <Card game={game} aspectRatio="7/10" />
       ))}
-  </div>
+  </div> -->
 
   <!-- <h1>Wii</h1>
   <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-8">
@@ -33,12 +37,12 @@ const games = wiiGames.map((game) => ({ ...game, src: gallery[`../assets/images/
       ))}
   </div> -->
 
-  <h1>WiiWare</h1>
+  <!-- <h1>WiiWare</h1>
   <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-8">
     {games
       .filter((game) => game.type === "WiiWare")
       .map((game) => (
         <Card game={game} aspectRatio="5/7" />
       ))}
-  </div>
+  </div> -->
 </Layout>

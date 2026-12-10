@@ -33,22 +33,38 @@ interface Props {
   // title: string;
   // platform: string;
   game: Game;
-  aspectRatio?: string;
+  aspectRatio: string;
 }
 
-const { game, aspectRatio='5/7' } = Astro.props;
+const { game, aspectRatio } = Astro.props;
 ---
 
-<div class="max-w-xs99 overflow-hidden rounded-lg shadow-lg">
+<div class="max-w-xs overflow-hidden rounded-lg shadow-lg">
   {game.src ? (
-    <img class={`aspect-[${aspectRatio}] w-full object-cover object-right`} src={game.src} alt={game.title} title={game.synopsis} />
+    <img
+      class={`aspect-[${aspectRatio}] w-full object-cover object-right`}
+      src={game.src}
+      alt={game.title}
+      title={game.synopsis}
+    />
   ) : (
-    <div class={`flex aspect-[${aspectRatio}] w-full items-center justify-center bg-gray-200 px-4 text-center text-gray-600`}>
+    // <img class="aspect-[5/7] w-full object-cover object-right" src={game.src} alt={game.title} title={game.synopsis} />
+    <div
+      class={`flex aspect-[${aspectRatio}] w-full items-center justify-center bg-gray-200 px-4 text-center text-gray-600`}
+    >
       No image available for {game.id}.
     </div>
   )}
-  <div class="px-6 py-4">
-    <h4 class="mb-3 text-xl font-semibold tracking-tight text-gray-800">{game.title}</h4>
-    <p class="leading-normal text-gray-700">{game.synopsis.slice(0, 100)}...</p>
+  <div class="flex flex-col h-full justify-between p-4">
+    <h4 class="mb-3 text-xl99 font-semibold tracking-tight text-gray-800">{game.title}</h4>
+    <div class="flex justify-between items-center99 text-sm text-gray-600">
+      <div class="flex justify-between gap-2 pt-2">
+        {game.genre.split(",").map((genre) => (
+          <span class="truncate rounded bg-blue-500/85 px-2 py-1 text-xs font-medium text-white">🏷️ {genre}</span>
+        ))}
+      </div>
+      <div>{game.region}</div>
+    </div>
+    <!-- <p class="leading-normal text-gray-700">{game.synopsis.slice(0, 100)}...</p> -->
   </div>
 </div>
