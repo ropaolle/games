@@ -1,21 +1,17 @@
 ---
-// import WiiNonchuk from "../assets/wii-nonchuk.svg";
-// import WiiMote from "../assets/wii-mote.svg";
-// import WiiMotionplus from "../assets/wii-motionplus.svg";
-// import WiiClassic from "../assets/wii-classic.svg";
-// import GameCube from "../assets/gamecube.svg";
+import WiiNonchuk from "../assets/images/wii-nonchuk.svg";
+import WiiMote from "../assets/images/wii-mote.svg";
+import WiiMotionplus from "../assets/images/wii-motionplus.svg";
+import WiiClassic from "../assets/images/wii-classic.svg";
+import GameCube from "../assets/images/gamecube.svg";
+import usFlag from "../assets/images/us_flag.svg";
+import euFlag from "../assets/images/eu_flag.svg";
 
-// type Game = {
-//   src: string;
-//   title: string;
-//   synopsis: string;
-//   id: string;
-//   type: string;
-//   region: string;
-//   date: string;
-//   genre: string;
-//   // inputs: Inputs[];
-// };
+type Inputs = {
+  [x: string]: any;
+  type: string;
+  required: string;
+};
 
 export interface Game {
   src: string;
@@ -26,45 +22,85 @@ export interface Game {
   region: string;
   date: string;
   genre: string;
-  // inputs: Inputs[];
+  size: number;
+  inputs: Inputs[];
 }
 
 interface Props {
-  // title: string;
-  // platform: string;
   game: Game;
   aspectRatio: string;
 }
 
 const { game, aspectRatio } = Astro.props;
+
+const formatBytes = (bytes: number, decimals = 0): string => {
+  if (bytes === 0) return "0 Bytes";
+
+  const k = 1024;
+  const sizes = ["Bytes", "KB", "MB", "GB", "TB"];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(decimals))} ${sizes[i]}`;
+};
+
+const checkController = (game: Game, controllerType: string): boolean => {
+  const isMotionplus = game.inputs.some((input) => input.type === "motionplus" && input.required === "true");
+
+  if (controllerType === "classiccontroller") {
+    return game.inputs.some((input) => input.type === controllerType);
+  } else if (controllerType === "motionplus") {
+    return isMotionplus;
+  } else if (controllerType === "wiimote") {
+    return !isMotionplus && game.inputs.some((input) => input.type === controllerType && input.required === "true");
+  }
+  return game.inputs.some((input) => input.type === controllerType && input.required === "true");
+};
 ---
 
-<div class="max-w-xs overflow-hidden rounded-lg shadow-lg">
+<div class="flex flex-col max-w-xs2 relative overflow-hidden rounded-lg border transition border-gray-200 bg-white shadow-sm hover:shadow-md group">
   {game.src ? (
     <img
-      class={`aspect-[${aspectRatio}] w-full object-cover object-right`}
+      class="w-full w-full object-cover object-right transition-transform duration-300 group-hover:scale-103"
+      style={`aspect-ratio: ${aspectRatio}`}
       src={game.src}
       alt={game.title}
       title={game.synopsis}
     />
   ) : (
-    // <img class="aspect-[5/7] w-full object-cover object-right" src={game.src} alt={game.title} title={game.synopsis} />
     <div
-      class={`flex aspect-[${aspectRatio}] w-full items-center justify-center bg-gray-200 px-4 text-center text-gray-600`}
+      class="flex w-full items-center justify-center bg-gray-200 px-4 text-center text-gray-600"
+      style={`aspect-ratio: ${aspectRatio}`}
     >
       No image available for {game.id}.
     </div>
   )}
-  <div class="flex flex-col h-full justify-between p-4">
-    <h4 class="mb-3 text-xl99 font-semibold tracking-tight text-gray-800">{game.title}</h4>
-    <div class="flex justify-between items-center99 text-sm text-gray-600">
-      <div class="flex justify-between gap-2 pt-2">
+  <div
+    class="absolute top-2 left-2 flex flex-col items-center rounded bg-[hsla(49,9%,64%,0.55)] px-[0.2rem] py-[0.4rem]"
+    title={JSON.stringify(game.inputs, null, 2)}
+  >
+    <div class="flex">
+      {checkController(game, "nunchuk") && <WiiNonchuk class="block flex-none size-[1.8rem]" />}
+      {checkController(game, "motionplus") && <WiiMotionplus class="block flex-none size-[1.8rem]" />}
+      {checkController(game, "wiimote") && <WiiMote class="block flex-none size-[1.8rem]" />}
+    </div>
+    {checkController(game, "gamecube") && <GameCube class="block flex-none size-[1.8rem]" />}
+    {checkController(game, "classiccontroller") && <WiiClassic class="block flex-none size-[1.8rem]" />}
+  </div>
+  <div class="flex flex-1 flex-col p-4">
+    <h4 class="font-semibold tracking-tight text-gray-800 truncate">{game.title}</h4>
+    <div class="flex justify-between text-sm text-gray-600 pb-2">
+      <div>{game.date}</div>
+      <div class="font-medium">{formatBytes(Number(game.size), 2)}</div>
+    </div>
+    <div class="flex justify-between mt-auto">
+      <div class="flex max-w-[75%] flex-wrap gap-2">
         {game.genre.split(",").map((genre) => (
-          <span class="truncate rounded bg-blue-500/85 px-2 py-1 text-xs font-medium text-white">🏷️ {genre}</span>
+          <div class="rounded bg-blue-500/75 px-2 py-1 text-xs font-medium text-white">🏷️ {genre}</div>
         ))}
       </div>
-      <div>{game.region}</div>
+      <div class="flex flex-col justify-end h-full">
+        <img src={game.region === "PAL" ? euFlag.src : usFlag.src} alt={game.region} class="h-6 w-auto" />
+      </div>
     </div>
-    <!-- <p class="leading-normal text-gray-700">{game.synopsis.slice(0, 100)}...</p> -->
   </div>
 </div>

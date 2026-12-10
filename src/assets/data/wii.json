@@ -7,8 +7,8 @@
     "type": "",
     "region": "PAL",
     "date": "2010-03-19",
-    "genre": "action,role-playing",
-    "size": "4164357716",
+    "genre": "action,rpg",
+    "size": 4164357716,
     "inputs": [
       {
         "type": "wiimote",
@@ -28,8 +28,8 @@
     "type": "",
     "region": "PAL",
     "date": "2009-09-04",
-    "genre": "action,adventure,shooter,first-person shooter,compilation",
-    "size": "8017435611",
+    "genre": "action,adventure,fps,compilation",
+    "size": 8017435611,
     "inputs": [
       {
         "type": "wiimote",
@@ -49,8 +49,8 @@
     "type": "",
     "region": "NTSC-U",
     "date": "2009-08-11",
-    "genre": "role-playing",
-    "size": "844110469",
+    "genre": "rpg",
+    "size": 844110469,
     "inputs": [
       {
         "type": "wiimote",
@@ -78,8 +78,8 @@
     "type": "",
     "region": "PAL",
     "date": "2008-11-07",
-    "genre": "role-playing",
-    "size": "4026583757",
+    "genre": "rpg",
+    "size": 4026583757,
     "inputs": [
       {
         "type": "wiimote",
@@ -99,8 +99,8 @@
     "type": "",
     "region": "NTSC-U",
     "date": "2007-04-09",
-    "genre": "role-playing",
-    "size": "421307066",
+    "genre": "rpg",
+    "size": 421307066,
     "inputs": [
       {
         "type": "wiimote",
@@ -117,7 +117,7 @@
     "region": "PAL",
     "date": "2009-05-22",
     "genre": "action,platformer",
-    "size": "1728255562",
+    "size": 1728255562,
     "inputs": [
       {
         "type": "wiimote",
@@ -145,8 +145,8 @@
     "type": "",
     "region": "PAL",
     "date": "2008-05-09",
-    "genre": "action,role-playing",
-    "size": "2968153154",
+    "genre": "action,rpg",
+    "size": 2968153154,
     "inputs": [
       {
         "type": "wiimote",
@@ -162,8 +162,8 @@
     "type": "",
     "region": "NTSC-U",
     "date": "2007-11-05",
-    "genre": "role-playing,strategy rpg",
-    "size": "3118250189",
+    "genre": "rpg,strategy rpg",
+    "size": 3118250189,
     "inputs": [
       {
         "type": "wiimote",
@@ -192,7 +192,7 @@
     "region": "PAL",
     "date": "2011-02-25",
     "genre": "action,adventure,platformer,hidden object",
-    "size": "3647309805",
+    "size": 3647309805,
     "inputs": [
       {
         "type": "wiimote",
@@ -209,7 +209,7 @@
     "region": "PAL",
     "date": "2007-11-09",
     "genre": "action",
-    "size": "3225372427",
+    "size": 3225372427,
     "inputs": [
       {
         "type": "wiimote",
@@ -229,8 +229,8 @@
     "type": "",
     "region": "PAL",
     "date": "2007-11-16",
-    "genre": "action,adventure,platformer,3d platformer",
-    "size": "3551125173",
+    "genre": "action,adventure,3d platformer",
+    "size": 3551125173,
     "inputs": [
       {
         "type": "wiimote",
@@ -254,8 +254,8 @@
     "type": "",
     "region": "PAL",
     "date": "2010-04-23",
-    "genre": "action,role-playing",
-    "size": "2852622029",
+    "genre": "action,rpg",
+    "size": 2852622029,
     "inputs": [
       {
         "type": "wiimote",
@@ -288,7 +288,7 @@
     "region": "PAL",
     "date": "2009-06-26",
     "genre": "adventure,health,puzzle",
-    "size": "4394037138",
+    "size": 4394037138,
     "inputs": [
       {
         "type": "wiimote",
@@ -304,8 +304,8 @@
     "type": "",
     "region": "NTSC-U",
     "date": "2010-07-20",
-    "genre": "role-playing",
-    "size": "4242647760",
+    "genre": "rpg",
+    "size": 4242647760,
     "inputs": [
       {
         "type": "wiimote",
@@ -333,8 +333,8 @@
     "type": "",
     "region": "PAL",
     "date": "2008-09-12",
-    "genre": "role-playing",
-    "size": "2827614818",
+    "genre": "rpg",
+    "size": 2827614818,
     "inputs": [
       {
         "type": "wiimote",
@@ -359,7 +359,7 @@
     "region": "NTSC-U",
     "date": "2010-01-19",
     "genre": "pinball",
-    "size": "491435193",
+    "size": 491435193,
     "inputs": [
       {
         "type": "wiimote",
@@ -380,7 +380,7 @@
     "region": "PAL",
     "date": "2006-12-08",
     "genre": "party",
-    "size": "1811300860",
+    "size": 1811300860,
     "inputs": [
       {
         "type": "wiimote",
@@ -400,8 +400,8 @@
     "type": "",
     "region": "PAL",
     "date": "2009-11-13",
-    "genre": "role-playing",
-    "size": "4211106516",
+    "genre": "rpg",
+    "size": 4211106516,
     "inputs": [
       {
         "type": "wiimote",
@@ -421,8 +421,8 @@
     "type": "",
     "region": "NTSC-U",
     "date": "2009-07-26",
-    "genre": "sports,party,basketball,bowling,golf",
-    "size": "724529038",
+    "genre": "sports,party",
+    "size": 724529038,
     "inputs": [
       {
         "type": "wiimote",
@@ -450,8 +450,8 @@
     "type": "",
     "region": "NTSC-U",
     "date": "2010-01-04",
-    "genre": "role-playing,tactical rpg",
-    "size": "6370336121",
+    "genre": "rpg,tactical rpg",
+    "size": 6370336121,
     "inputs": [
       {
         "type": "wiimote",
@@ -475,8 +475,8 @@
     "type": "",
     "region": "PAL",
     "date": "2010-06-11",
-    "genre": "action,adventure,platformer,3d platformer",
-    "size": "1405978526",
+    "genre": "action,adventure,3d platformer",
+    "size": 1405978526,
     "inputs": [
       {
         "type": "wiimote",
@@ -501,7 +501,7 @@
     "region": "PAL",
     "date": "2009-11-06",
     "genre": "action,puzzle,platformer",
-    "size": "1183930723",
+    "size": 1183930723,
     "inputs": [
       {
         "type": "wiimote",
@@ -526,7 +526,7 @@
     "region": "PAL",
     "date": "2011-03-25",
     "genre": "action,adventure",
-    "size": "2236913581",
+    "size": 2236913581,
     "inputs": [
       {
         "type": "wiimote",
@@ -546,8 +546,8 @@
     "type": "",
     "region": "NTSC-U",
     "date": "2010-11-09",
-    "genre": "action,shooter,first-person shooter",
-    "size": "4369078480",
+    "genre": "action,shooter,fps",
+    "size": 4369078480,
     "inputs": [
       {
         "type": "wiimote",
@@ -583,8 +583,8 @@
     "type": "",
     "region": "PAL",
     "date": "2011-02-25",
-    "genre": "action,adventure,puzzle,platformer,3d platformer",
-    "size": "3877923392",
+    "genre": "action,adventure,puzzle,3d platformer",
+    "size": 3877923392,
     "inputs": [
       {
         "type": "wiimote",
@@ -605,7 +605,7 @@
     "region": "PAL",
     "date": "2010-12-03",
     "genre": "action,platformer",
-    "size": "3613561987",
+    "size": 3613561987,
     "inputs": [
       {
         "type": "wiimote",
@@ -625,8 +625,8 @@
     "type": "",
     "region": "PAL",
     "date": "2012-02-24",
-    "genre": "action,role-playing,action rpg",
-    "size": "5257591264",
+    "genre": "action,rpg",
+    "size": 5257591264,
     "inputs": [
       {
         "type": "wiimote",
@@ -650,8 +650,8 @@
     "type": "",
     "region": "NTSC-U",
     "date": "2011-10-11",
-    "genre": "role-playing",
-    "size": "2365777800",
+    "genre": "rpg",
+    "size": 2365777800,
     "inputs": [
       {
         "type": "wiimote",
@@ -672,7 +672,7 @@
     "region": "PAL",
     "date": "2011-11-25",
     "genre": "action,adventure",
-    "size": "3739043198",
+    "size": 3739043198,
     "inputs": [
       {
         "type": "wiimote",
@@ -697,7 +697,7 @@
     "region": "PAL",
     "date": "2011-11-18",
     "genre": "action,adventure",
-    "size": "4430344341",
+    "size": 4430344341,
     "inputs": [
       {
         "type": "wiimote",
@@ -721,8 +721,8 @@
     "type": "",
     "region": "PAL",
     "date": "2012-04-11",
-    "genre": "action,role-playing,action rpg",
-    "size": "2925831117",
+    "genre": "action,rpg",
+    "size": 2925831117,
     "inputs": [
       {
         "type": "wiimote",
@@ -746,8 +746,8 @@
     "type": "",
     "region": "PAL",
     "date": "2011-08-19",
-    "genre": "role-playing",
-    "size": "6813283829",
+    "genre": "rpg",
+    "size": 6813283829,
     "inputs": [
       {
         "type": "wiimote",
@@ -772,7 +772,7 @@
     "region": "NTSC-U",
     "date": "2010-02-15",
     "genre": "adventure,puzzle",
-    "size": "47014403",
+    "size": 47014403,
     "inputs": [
       {
         "type": "wiimote",
@@ -789,7 +789,7 @@
     "region": "PAL",
     "date": "2008-08-15",
     "genre": "action,adventure,puzzle",
-    "size": "45617371",
+    "size": 45617371,
     "inputs": [
       {
         "type": "wiimote",
@@ -801,12 +801,12 @@
     "title": "Cave Story",
     "completed": false,
     "synopsis": "Arguably the most well-known indie game of all time, Cave Story features a completely original storyline wrapped with personality and mystery. An action-adventure game from well-known independent designer, Daisuke Amaya - or Pixel to his fans, Cave Story overflows with charm and character and takes you into a rare world where a curious race of innocent rabbit-like creatures, called Mimigas, run free. \n\nYou wake up in a dark cave with no memory of who you are, where you came from or why you're in such a place. On discovering Mimiga Village, you discover that the once-carefree Mimigas are at the hands of a maniacal scientist. The Mimigas’ only hope rests squarely on the shoulders of a quiet, amnesiac boy who can't even remember his own name. \n\nThere are 15 levels to explore, over 20 boss battles and 10 unique weapons to find and upgrade. Featuring new character designs and three unique endings, it’s up to you to stop the delusional villain and save the Mimigas!\n",
-    "id": "WCVP?",
+    "id": "WCVP",
     "type": "WiiWare",
     "region": "PAL",
     "date": "2010-12-10",
     "genre": "action,adventure",
-    "size": "31104380",
+    "size": 31104380,
     "inputs": [
       {
         "type": "wiimote",
@@ -830,8 +830,8 @@
     "type": "WiiWare",
     "region": "PAL",
     "date": "2009-06-05",
-    "genre": "role-playing",
-    "size": "22727160",
+    "genre": "rpg",
+    "size": 22727160,
     "inputs": [
       {
         "type": "wiimote",
@@ -852,7 +852,7 @@
     "region": "NTSC-U",
     "date": "2010-12-06",
     "genre": "puzzle",
-    "size": "35566918",
+    "size": 35566918,
     "inputs": [
       {
         "type": "wiimote",
@@ -869,7 +869,7 @@
     "region": "PAL",
     "date": "2010-12-24",
     "genre": "puzzle",
-    "size": "35583522",
+    "size": 35583522,
     "inputs": [
       {
         "type": "wiimote",
@@ -886,7 +886,7 @@
     "region": "PAL",
     "date": "2008-12-19",
     "genre": "puzzle",
-    "size": "45794389",
+    "size": 45794389,
     "inputs": [
       {
         "type": "wiimote",
@@ -903,7 +903,7 @@
     "region": "PAL",
     "date": "2009-07-31",
     "genre": "adventure",
-    "size": "45833136",
+    "size": 45833136,
     "inputs": [
       {
         "type": "wiimote",
@@ -924,7 +924,7 @@
     "region": "NTSC-U",
     "date": "2010-06-14",
     "genre": "puzzle",
-    "size": "20746892",
+    "size": 20746892,
     "inputs": [
       {
         "type": "wiimote",
@@ -953,7 +953,7 @@
     "region": "PAL",
     "date": "2009-10-09",
     "genre": "action,adventure,platformer",
-    "size": "45444522",
+    "size": 45444522,
     "inputs": [
       {
         "type": "wiimote",
@@ -974,7 +974,7 @@
     "region": "PAL",
     "date": "2008-05-20",
     "genre": "action,platformer",
-    "size": "36749701",
+    "size": 36749701,
     "inputs": [
       {
         "type": "wiimote",
@@ -994,8 +994,8 @@
     "type": "GameCube",
     "region": "PAL",
     "date": "2004-11-12",
-    "genre": "action,role-playing,platformer",
-    "size": "291341182",
+    "genre": "action,rpg,platformer",
+    "size": 291341182,
     "inputs": [
       {
         "type": "gamecube",
@@ -1012,7 +1012,7 @@
     "region": "PAL",
     "date": "2004-09-24",
     "genre": "simulation",
-    "size": " 27464183",
+    "size":  27464183,
     "inputs": [
       {
         "type": "gamecube",
@@ -1028,8 +1028,8 @@
     "type": "GameCube",
     "region": "PAL",
     "date": "2004-06-24",
-    "genre": "role-playing",
-    "size": "196115169",
+    "genre": "rpg",
+    "size": 196115169,
     "inputs": [
       {
         "type": "gamecube",
@@ -1041,12 +1041,12 @@
     "title": "The Legend of Zelda: Collector's Edition",
     "completed": false,
     "synopsis": "Bonus Legend of Zelda Disc that includes complete, emulated versions of The Legend of Zelda, Zelda II: The Adventure of Link, The Legend of Zelda: Ocarina of Time (standard version), and The Legend of Zelda: Majora's Mask. Also featured: The Legend of Zelda: The Wind Waker 20-minute demo, as well as Wind Waker and Zelda series retrospective video clips. All games are playable in progressive scan display. Both Nintendo 64 titles run emulated at a resolution of 640x480p (verus the original 320x240i).\nThis disc was part of a 2003 holiday GameCube bundle and available by registration of two Nintendo titles. Also available in Japan as part of the Club Nintendo membership program for 500 points (or 150 when purchased with the Gamecube version of Legend of Zelda: Four Swords.)",
-    "id": "PZLP01?",
+    "id": "PZLP01",
     "type": "GameCube",
     "region": "PAL",
     "date": "2003-11-14",
     "genre": "action,adventure,compilation,demo",
-    "size": "749407902",
+    "size": 749407902,
     "inputs": [
       {
         "type": "wiimote",
@@ -1067,7 +1067,7 @@
     "region": "PAL",
     "date": "2006-12-08",
     "genre": "action,adventure",
-    "size": "1166635211",
+    "size": 1166635211,
     "inputs": [
       {
         "type": "wiimote",
@@ -1088,7 +1088,7 @@
     "region": "NTSC-U",
     "date": "2009-11-15",
     "genre": "action,platformer",
-    "size": "363633447",
+    "size": 363633447,
     "inputs": [
       {
         "type": "wiimote",
@@ -1109,7 +1109,7 @@
     "region": "NTSC-U",
     "date": "2007-10-23",
     "genre": "adventure,puzzle,point-and-click",
-    "size": "1960579824",
+    "size": 1960579824,
     "inputs": [
       {
         "type": "wiimote",
