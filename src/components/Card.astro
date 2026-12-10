@@ -57,7 +57,12 @@ const checkController = (game: Game, controllerType: string): boolean => {
 };
 ---
 
-<div class="flex flex-col max-w-xs2 relative overflow-hidden rounded-lg border transition border-gray-200 bg-white shadow-sm hover:shadow-md group">
+<div
+  data-game-card
+  data-game-title={game.title}
+  data-game-genre={game.genre}
+  class="flex flex-col max-w-xs2 relative overflow-hidden rounded-lg border transition border-gray-200 bg-white shadow-sm hover:shadow-md group"
+>
   {game.src ? (
     <img
       class="w-full w-full object-cover object-right transition-transform duration-300 group-hover:scale-103"

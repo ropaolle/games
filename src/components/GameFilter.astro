@@ -1,0 +1,23 @@
+<label class="mb-8 block max-w-md">
+  <span class="mb-2 block text-sm font-medium text-gray-700">Filter games by title or genre</span>
+  <input
+    data-game-filter
+    type="search"
+    placeholder="Search games..."
+    class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+  />
+</label>
+
+<script>
+  const filter = document.querySelector<HTMLInputElement>("[data-game-filter]");
+
+  filter?.addEventListener("input", () => {
+    const query = filter.value.trim().toLowerCase();
+
+    document.querySelectorAll<HTMLElement>("[data-game-card]").forEach((card) => {
+      const title = card.dataset.gameTitle?.toLowerCase() ?? "";
+      const genre = card.dataset.gameGenre?.toLowerCase() ?? "";
+      card.style.display = title.includes(query) || genre.includes(query) ? "" : "none";
+    });
+  });
+</script>
