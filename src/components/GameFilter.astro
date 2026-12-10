@@ -1,23 +1,37 @@
-<label class="mb-8 block max-w-md">
-  <span class="mb-2 block text-sm font-medium text-gray-700">Filter games by title or genre</span>
+<div class="flex gap-4 mb-8">
   <input
     data-game-filter
     type="search"
-    placeholder="Search games..."
-    class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+    placeholder="Filter games by title or genre..."
+    class="w-full max-w-96 rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
   />
-</label>
+  <label class="inline-flex items-center gap-2 text-sm text-gray-700 max-w-40">
+    <input
+      data-completed-filter
+      type="checkbox"
+      class="size-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+    />
+    <span>Completed</span>
+  </label>
+</div>
 
 <script>
   const filter = document.querySelector<HTMLInputElement>("[data-game-filter]");
+  const completedFilter = document.querySelector<HTMLInputElement>("[data-completed-filter]");
 
-  filter?.addEventListener("input", () => {
-    const query = filter.value.trim().toLowerCase();
+  const applyFilters = () => {
+    const query = filter?.value.trim().toLowerCase() ?? "";
+    const completedOnly = completedFilter?.checked ?? false;
 
     document.querySelectorAll<HTMLElement>("[data-game-card]").forEach((card) => {
       const title = card.dataset.gameTitle?.toLowerCase() ?? "";
       const genre = card.dataset.gameGenre?.toLowerCase() ?? "";
-      card.style.display = title.includes(query) || genre.includes(query) ? "" : "none";
+      const isCompleted = card.dataset.gameCompleted === "true";
+      const matchesText = title.includes(query) || genre.includes(query);
+      card.style.display = matchesText && (!completedOnly || isCompleted) ? "" : "none";
     });
-  });
+  };
+
+  filter?.addEventListener("input", applyFilters);
+  completedFilter?.addEventListener("change", applyFilters);
 </script>

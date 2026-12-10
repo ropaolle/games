@@ -18,6 +18,7 @@ export interface Game {
   title: string;
   synopsis: string;
   id: string;
+  completed: boolean;
   type: string;
   region: string;
   date: string;
@@ -61,6 +62,7 @@ const checkController = (game: Game, controllerType: string): boolean => {
   data-game-card
   data-game-title={game.title}
   data-game-genre={game.genre}
+  data-game-completed={game.completed}
   class="flex flex-col max-w-xs2 relative overflow-hidden rounded-lg border transition border-gray-200 bg-white shadow-sm hover:shadow-md group"
 >
   {game.src ? (
