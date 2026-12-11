@@ -9,16 +9,10 @@
     "date": "2010-03-19",
     "genre": "action,rpg",
     "size": 4164357716,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true
+    }
   },
   {
     "title": "Metroid Prime Trilogy",
@@ -30,16 +24,10 @@
     "date": "2009-09-04",
     "genre": "action,adventure,fps,compilation",
     "size": 8017435611,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true
+    }
   },
   {
     "title": "Phantom Brave: We Meet Again",
@@ -51,24 +39,12 @@
     "date": "2009-08-11",
     "genre": "rpg",
     "size": 844110469,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      },
-      {
-        "type": "classiccontroller",
-        "required": "false"
-      },
-      {
-        "type": "gamecube",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true,
+      "classiccontroller": false,
+      "gamecube": false
+    }
   },
   {
     "title": "Final Fantasy Fables: Chocobo's Dungeon",
@@ -80,16 +56,10 @@
     "date": "2008-11-07",
     "genre": "rpg",
     "size": 4026583757,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "classiccontroller",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "classiccontroller": false
+    }
   },
   {
     "title": "Super Paper Mario",
@@ -101,12 +71,9 @@
     "date": "2007-04-09",
     "genre": "rpg",
     "size": 421307066,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true
+    }
   },
   {
     "title": "Klonoa",
@@ -118,24 +85,12 @@
     "date": "2009-05-22",
     "genre": "action,platformer",
     "size": 1728255562,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "false"
-      },
-      {
-        "type": "classiccontroller",
-        "required": "false"
-      },
-      {
-        "type": "gamecube",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": false,
+      "classiccontroller": false,
+      "gamecube": false
+    }
   },
   {
     "title": "Dragon Quest Swords: The Masked Queen and the Tower of Mirrors",
@@ -147,12 +102,9 @@
     "date": "2008-05-09",
     "genre": "action,rpg",
     "size": 2968153154,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true
+    }
   },
   {
     "title": "Fire Emblem: Radiant Dawn",
@@ -164,24 +116,12 @@
     "date": "2007-11-05",
     "genre": "rpg,strategy rpg",
     "size": 3118250189,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "false"
-      },
-      {
-        "type": "classiccontroller",
-        "required": "false"
-      },
-      {
-        "type": "gamecube",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": false,
+      "classiccontroller": false,
+      "gamecube": false
+    }
   },
   {
     "title": "Kirby's Epic Yarn",
@@ -193,12 +133,9 @@
     "date": "2011-02-25",
     "genre": "action,adventure,platformer,hidden object",
     "size": 3647309805,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true
+    }
   },
   {
     "title": "LEGO Star Wars: The Complete Saga",
@@ -210,16 +147,10 @@
     "date": "2007-11-09",
     "genre": "action",
     "size": 3225372427,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true
+    }
   },
   {
     "title": "Super Mario Galaxy",
@@ -231,20 +162,11 @@
     "date": "2007-11-16",
     "genre": "action,adventure,3d platformer",
     "size": 3551125173,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      },
-      {
-        "type": "mii",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true,
+      "mii": false
+    }
   },
   {
     "title": "Monster Hunter Tri",
@@ -256,28 +178,13 @@
     "date": "2010-04-23",
     "genre": "action,rpg",
     "size": 2852622029,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      },
-      {
-        "type": "classiccontroller",
-        "required": "false"
-      },
-      {
-        "type": "wiispeak",
-        "required": "false"
-      },
-      {
-        "type": "keyboard",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true,
+      "classiccontroller": false,
+      "wiispeak": false,
+      "keyboard": false
+    }
   },
   {
     "title": "Another Code: R - A Journey into Lost Memories",
@@ -289,12 +196,9 @@
     "date": "2009-06-26",
     "genre": "adventure,health,puzzle",
     "size": 4394037138,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true
+    }
   },
   {
     "title": "Arc Rise Fantasia",
@@ -306,24 +210,12 @@
     "date": "2010-07-20",
     "genre": "rpg",
     "size": 4242647760,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "false"
-      },
-      {
-        "type": "classiccontroller",
-        "required": "false"
-      },
-      {
-        "type": "gamecube",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": false,
+      "classiccontroller": false,
+      "gamecube": false
+    }
   },
   {
     "title": "Opoona",
@@ -335,20 +227,11 @@
     "date": "2008-09-12",
     "genre": "rpg",
     "size": 2827614818,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      },
-      {
-        "type": "classiccontroller",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true,
+      "classiccontroller": false
+    }
   },
   {
     "title": "Pinball Hall of Fame: The Gottlieb Collection",
@@ -360,16 +243,10 @@
     "date": "2010-01-19",
     "genre": "pinball",
     "size": 491435193,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true
+    }
   },
   {
     "title": "Rayman Raving Rabbids",
@@ -381,16 +258,10 @@
     "date": "2006-12-08",
     "genre": "party",
     "size": 1811300860,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true
+    }
   },
   {
     "title": "Tales of Symphonia: Dawn of the New World",
@@ -402,16 +273,10 @@
     "date": "2009-11-13",
     "genre": "rpg",
     "size": 4211106516,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true
+    }
   },
   {
     "title": "Wii Sports Resort",
@@ -423,24 +288,12 @@
     "date": "2009-07-26",
     "genre": "sports,party",
     "size": 724529038,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "motionplus",
-        "required": "true"
-      },
-      {
-        "type": "mii",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "motionplus": true,
+      "mii": true,
+      "nunchuk": false
+    }
   },
   {
     "title": "Sakura Wars: So Long, My Love",
@@ -452,20 +305,11 @@
     "date": "2010-01-04",
     "genre": "rpg,tactical rpg",
     "size": 6370336121,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      },
-      {
-        "type": "classiccontroller",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true,
+      "classiccontroller": false
+    }
   },
   {
     "title": "Super Mario Galaxy 2",
@@ -477,20 +321,11 @@
     "date": "2010-06-11",
     "genre": "action,adventure,3d platformer",
     "size": 1405978526,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      },
-      {
-        "type": "mii",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true,
+      "mii": false
+    }
   },
   {
     "title": "A Boy and His Blob",
@@ -502,20 +337,11 @@
     "date": "2009-11-06",
     "genre": "action,puzzle,platformer",
     "size": 1183930723,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      },
-      {
-        "type": "classiccontroller",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true,
+      "classiccontroller": false
+    }
   },
   {
     "title": "LEGO Star Wars III: The Clone Wars",
@@ -527,16 +353,10 @@
     "date": "2011-03-25",
     "genre": "action,adventure",
     "size": 2236913581,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true
+    }
   },
   {
     "title": "Call of Duty: Black Ops",
@@ -548,32 +368,14 @@
     "date": "2010-11-09",
     "genre": "action,shooter,fps",
     "size": 4369078480,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      },
-      {
-        "type": "classiccontroller",
-        "required": "false"
-      },
-      {
-        "type": "zapper",
-        "required": "false"
-      },
-      {
-        "type": "microphone",
-        "required": "false"
-      },
-      {
-        "type": "keyboard",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true,
+      "classiccontroller": false,
+      "zapper": false,
+      "microphone": false,
+      "keyboard": false
+    }
   },
   {
     "title": "de Blob 2",
@@ -585,16 +387,10 @@
     "date": "2011-02-25",
     "genre": "action,adventure,puzzle,3d platformer",
     "size": 3877923392,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true
+    }
   },
   {
     "title": "Donkey Kong Country Returns",
@@ -606,16 +402,10 @@
     "date": "2010-12-03",
     "genre": "action,platformer",
     "size": 3613561987,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": false
+    }
   },
   {
     "title": "The Last Story",
@@ -627,20 +417,11 @@
     "date": "2012-02-24",
     "genre": "action,rpg",
     "size": 5257591264,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      },
-      {
-        "type": "classiccontroller",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true,
+      "classiccontroller": false
+    }
   },
   {
     "title": "Rune Factory: Tides of Destiny",
@@ -652,16 +433,10 @@
     "date": "2011-10-11",
     "genre": "rpg",
     "size": 2365777800,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true
+    }
   },
   {
     "title": "Rayman Origins",
@@ -673,20 +448,11 @@
     "date": "2011-11-25",
     "genre": "action,adventure",
     "size": 3739043198,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "false"
-      },
-      {
-        "type": "classiccontroller",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": false,
+      "classiccontroller": false
+    }
   },
   {
     "title": "The Legend of Zelda: Skyward Sword",
@@ -698,20 +464,11 @@
     "date": "2011-11-18",
     "genre": "action,adventure",
     "size": 4430344341,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      },
-      {
-        "type": "motionplus",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true,
+      "motionplus": true
+    }
   },
   {
     "title": "Pandora's Tower",
@@ -723,20 +480,11 @@
     "date": "2012-04-11",
     "genre": "action,rpg",
     "size": 2925831117,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      },
-      {
-        "type": "classiccontroller",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true,
+      "classiccontroller": false
+    }
   },
   {
     "title": "Xenoblade Chronicles",
@@ -748,20 +496,11 @@
     "date": "2011-08-19",
     "genre": "rpg",
     "size": 6813283829,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      },
-      {
-        "type": "classiccontroller",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true,
+      "classiccontroller": false
+    }
   },
   {
     "title": "Phoenix Wright: Ace Attorney Justice for All",
@@ -773,12 +512,9 @@
     "date": "2010-02-15",
     "genre": "adventure,puzzle",
     "size": 47014403,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true
+    }
   },
   {
     "title": "Strong Bad's Cool Game for Attractive People Episode 1 - Homestar Ruiner",
@@ -790,12 +526,9 @@
     "date": "2008-08-15",
     "genre": "action,adventure,puzzle",
     "size": 45617371,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true
+    }
   },
   {
     "title": "Cave Story",
@@ -807,20 +540,11 @@
     "date": "2010-12-10",
     "genre": "action,adventure",
     "size": 31104380,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "classiccontroller",
-        "required": "false"
-      },
-      {
-        "type": "gamecube",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "classiccontroller": false,
+      "gamecube": false
+    }
   },
   {
     "title": "FINAL FANTASY IV: THE AFTER YEARS",
@@ -832,16 +556,10 @@
     "date": "2009-06-05",
     "genre": "rpg",
     "size": 22727160,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "classiccontroller",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "classiccontroller": false
+    }
   },
   {
     "title": "Fluidity",
@@ -853,12 +571,9 @@
     "date": "2010-12-06",
     "genre": "puzzle",
     "size": 35566918,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true
+    }
   },
   {
     "title": "Hydroventure",
@@ -870,12 +585,9 @@
     "date": "2010-12-24",
     "genre": "puzzle",
     "size": 35583522,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true
+    }
   },
   {
     "title": "World of Goo",
@@ -887,12 +599,9 @@
     "date": "2008-12-19",
     "genre": "puzzle",
     "size": 45794389,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true
+    }
   },
   {
     "title": "Tales of Monkey Island - Chapter 1 - Launch of the Screaming Narwhal",
@@ -904,16 +613,10 @@
     "date": "2009-07-31",
     "genre": "adventure",
     "size": 45833136,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": false
+    }
   },
   {
     "title": "Bejeweled 2",
@@ -925,24 +628,12 @@
     "date": "2010-06-14",
     "genre": "puzzle",
     "size": 20746892,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "mii",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "false"
-      },
-      {
-        "type": "classiccontroller",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "mii": true,
+      "nunchuk": false,
+      "classiccontroller": false
+    }
   },
   {
     "title": "LostWinds - Winter of the Melodias",
@@ -954,16 +645,10 @@
     "date": "2009-10-09",
     "genre": "action,adventure,platformer",
     "size": 45444522,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true
+    }
   },
   {
     "title": "LostWinds",
@@ -975,16 +660,10 @@
     "date": "2008-05-20",
     "genre": "action,platformer",
     "size": 36749701,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true
+    }
   },
   {
     "title": "Paper Mario: The Thousand-Year Door",
@@ -996,12 +675,9 @@
     "date": "2004-11-12",
     "genre": "action,rpg,platformer",
     "size": 291341182,
-    "inputs": [
-      {
-        "type": "gamecube",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "gamecube": true
+    }
   },
   {
     "title": "Animal Crossing",
@@ -1012,13 +688,10 @@
     "region": "PAL",
     "date": "2004-09-24",
     "genre": "simulation",
-    "size":  27464183,
-    "inputs": [
-      {
-        "type": "gamecube",
-        "required": "true"
-      }
-    ]
+    "size": 27464183,
+    "inputs": {
+      "gamecube": true
+    }
   },
   {
     "title": "Harvest Moon: A Wonderful Life",
@@ -1030,12 +703,9 @@
     "date": "2004-06-24",
     "genre": "rpg",
     "size": 196115169,
-    "inputs": [
-      {
-        "type": "gamecube",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "gamecube": true
+    }
   },
   {
     "title": "The Legend of Zelda: Collector's Edition",
@@ -1047,16 +717,10 @@
     "date": "2003-11-14",
     "genre": "action,adventure,compilation,demo",
     "size": 749407902,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "gamecube",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "gamecube": true
+    }
   },
   {
     "title": "The Legend of Zelda: Twilight Princess",
@@ -1068,16 +732,10 @@
     "date": "2006-12-08",
     "genre": "action,adventure",
     "size": 1166635211,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "true"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": true
+    }
   },
   {
     "title": "New Super Mario Bros. Wii",
@@ -1089,16 +747,10 @@
     "date": "2009-11-15",
     "genre": "action,platformer",
     "size": 363633447,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": false
+    }
   },
   {
     "title": "Zack & Wiki: Quest for Barbaros' Treasure",
@@ -1110,15 +762,9 @@
     "date": "2007-10-23",
     "genre": "adventure,puzzle,point-and-click",
     "size": 1960579824,
-    "inputs": [
-      {
-        "type": "wiimote",
-        "required": "true"
-      },
-      {
-        "type": "nunchuk",
-        "required": "false"
-      }
-    ]
+    "inputs": {
+      "wiimote": true,
+      "nunchuk": false
+    }
   }
 ]
