@@ -6,12 +6,7 @@ import WiiClassic from "../assets/images/wii-classic.svg";
 import GameCube from "../assets/images/gamecube.svg";
 import usFlag from "../assets/images/us_flag.svg";
 import euFlag from "../assets/images/eu_flag.svg";
-
-type Inputs = {
-  [x: string]: any;
-  type: string;
-  required: string;
-};
+import { formatBytes } from "./utils";
 
 export interface Game {
   src: string;
@@ -24,7 +19,7 @@ export interface Game {
   date: string;
   genre: string;
   size: number;
-  inputs: Inputs[];
+  inputs: Record<string, boolean | undefined>;
 }
 
 interface Props {
@@ -33,29 +28,6 @@ interface Props {
 }
 
 const { game, aspectRatio } = Astro.props;
-
-const formatBytes = (bytes: number, decimals = 0): string => {
-  if (bytes === 0) return "0 Bytes";
-
-  const k = 1024;
-  const sizes = ["Bytes", "KB", "MB", "GB", "TB"];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
-
-  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(decimals))} ${sizes[i]}`;
-};
-
-const checkController = (game: Game, controllerType: string): boolean => {
-  const isMotionplus = game.inputs.some((input) => input.type === "motionplus" && input.required === "true");
-
-  if (controllerType === "classiccontroller") {
-    return game.inputs.some((input) => input.type === controllerType);
-  } else if (controllerType === "motionplus") {
-    return isMotionplus;
-  } else if (controllerType === "wiimote") {
-    return !isMotionplus && game.inputs.some((input) => input.type === controllerType && input.required === "true");
-  }
-  return game.inputs.some((input) => input.type === controllerType && input.required === "true");
-};
 ---
 
 <div
@@ -86,12 +58,12 @@ const checkController = (game: Game, controllerType: string): boolean => {
     title={JSON.stringify(game.inputs, null, 2)}
   >
     <div class="flex">
-      {checkController(game, "nunchuk") && <WiiNonchuk class="block flex-none size-[1.8rem]" />}
-      {checkController(game, "motionplus") && <WiiMotionplus class="block flex-none size-[1.8rem]" />}
-      {checkController(game, "wiimote") && <WiiMote class="block flex-none size-[1.8rem]" />}
+      {game.inputs.nunchuk && <WiiNonchuk class="block flex-none size-[1.8rem]" />}
+      {game.inputs.motionplus && <WiiMotionplus class="block flex-none size-[1.8rem]" />}
+      {!game.inputs.motionplus && game.inputs.wiimote && <WiiMote class="block flex-none size-[1.8rem]" />}
     </div>
-    {checkController(game, "gamecube") && <GameCube class="block flex-none size-[1.8rem]" />}
-    {checkController(game, "classiccontroller") && <WiiClassic class="block flex-none size-[1.8rem]" />}
+    {Object.hasOwn(game.inputs, "gamecube") && <GameCube class="block flex-none size-[1.8rem]" />}
+    {Object.hasOwn(game.inputs, "classiccontroller") && <WiiClassic class="block flex-none size-[1.8rem]" />}
   </div>
   <div class="flex flex-1 flex-col p-4">
     <h4 class="font-semibold tracking-tight text-gray-800 truncate">{game.title}</h4>

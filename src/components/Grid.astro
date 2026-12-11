@@ -9,13 +9,17 @@ interface Props {
 }
 
 const { title, platform, aspectRatio, games } = Astro.props;
+
+const filteredGames = games.filter((game) => game.type === platform);
 ---
 
-<h1>{title}</h1>
-<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-8 mb-16">
-  {games
-    .filter((game) => game.type === platform)
-    .map((game) => (
-      <Card game={game} aspectRatio={aspectRatio} />
-    ))}
-</div>
+{filteredGames.length > 0 && (
+  <section data-game-grid>
+    <h1>{title}</h1>
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-8 mb-16">
+      {filteredGames.map((game) => (
+        <Card game={game} aspectRatio={aspectRatio} />
+      ))}
+    </div>
+  </section>
+)}

@@ -30,6 +30,13 @@
       const matchesText = title.includes(query) || genre.includes(query);
       card.style.display = matchesText && (!completedOnly || isCompleted) ? "" : "none";
     });
+
+    document.querySelectorAll<HTMLElement>("[data-game-grid]").forEach((grid) => {
+      const hasVisibleGames = Array.from(grid.querySelectorAll<HTMLElement>("[data-game-card]")).some(
+        (card) => card.style.display !== "none",
+      );
+      grid.hidden = !hasVisibleGames;
+    });
   };
 
   filter?.addEventListener("input", applyFilters);
