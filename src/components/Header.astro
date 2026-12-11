@@ -8,7 +8,6 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  // { label: "Home", href: `${base}/` },
   { label: "Wii", href: `${base}/wii` },
   { label: "PS4", href: `${base}/ps4` },
 ];
@@ -23,7 +22,7 @@ const currentPath = Astro.url.pathname;
       <div class="flex items-center space-x-2">
         <GameController class="h-8 w-8 text-gray-900" />
         <a href=`${base}/` class="text-xl font-bold text-gray-900">
-          RopaOlle
+          RopaOlle's Games
         </a>
       </div>
 

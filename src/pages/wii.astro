@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import wiiGames from "../assets/data/wii.json";
 import type { ImageMetadata } from "astro";
-import Card from "../components/Card.astro";
+import WiiCard from "../components/WiiCard.astro";
 import { formatBytes } from "../components/utils";
 
 const gallery = import.meta.glob<ImageMetadata>("../assets/images/wii/*.webp", {
@@ -34,6 +34,7 @@ const getTotalSize = (gameList: typeof games) => gameList.reduce((total, game) =
 ---
 
 <Layout title="Wii Games">
+  <h1 class="text-5xl tracking-tight font-bold text-gray-800 mb-8">Wii Games</h1>
   <div class="flex gap-4 mb-8">
     <input
       data-game-filter
@@ -49,16 +50,24 @@ const getTotalSize = (gameList: typeof games) => gameList.reduce((total, game) =
       />
       <span>Completed</span>
     </label>
+    <label class="inline-flex items-center gap-2 text-sm text-gray-700 max-w-40">
+      <input
+        data-playing-filter
+        type="checkbox"
+        class="size-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+      />
+      <span>Playing</span>
+    </label>
   </div>
 
   {gamesByType.map(({ title, aspectRatio, games }) => (
     <section data-game-grid>
-      <h1>
+      <h2 class="text-4xl tracking-tight font-semibold text-gray-800 mb-8">
         {title} <span class="text-2xl font-normal text-gray-500">({formatBytes(getTotalSize(games))})</span>
-      </h1>
+      </h2>
       <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-8 mb-16">
         {games.map((game) => (
-          <Card game={game} aspectRatio={aspectRatio} />
+          <WiiCard game={game} aspectRatio={aspectRatio} />
         ))}
       </div>
     </section>
@@ -68,17 +77,20 @@ const getTotalSize = (gameList: typeof games) => gameList.reduce((total, game) =
 <script>
   const filter = document.querySelector<HTMLInputElement>("[data-game-filter]");
   const completedFilter = document.querySelector<HTMLInputElement>("[data-completed-filter]");
+  const playingFilter = document.querySelector<HTMLInputElement>("[data-playing-filter]");
 
   const applyFilters = () => {
     const query = filter?.value.trim().toLowerCase() ?? "";
     const completedOnly = completedFilter?.checked ?? false;
+    const playingOnly = playingFilter?.checked ?? false;
 
     document.querySelectorAll<HTMLElement>("[data-game-card]").forEach((card) => {
       const title = card.dataset.gameTitle?.toLowerCase() ?? "";
       const genre = card.dataset.gameGenre?.toLowerCase() ?? "";
       const isCompleted = card.dataset.gameCompleted === "true";
+      const isPlaying = card.dataset.gamePlaying === "true";
       const matchesText = title.includes(query) || genre.includes(query);
-      card.style.display = matchesText && (!completedOnly || isCompleted) ? "" : "none";
+      card.style.display = matchesText && (!completedOnly || isCompleted) && (!playingOnly || isPlaying) ? "" : "none";
     });
 
     document.querySelectorAll<HTMLElement>("[data-game-grid]").forEach((grid) => {
@@ -91,4 +103,5 @@ const getTotalSize = (gameList: typeof games) => gameList.reduce((total, game) =
 
   filter?.addEventListener("input", applyFilters);
   completedFilter?.addEventListener("change", applyFilters);
+  playingFilter?.addEventListener("change", applyFilters);
 </script>

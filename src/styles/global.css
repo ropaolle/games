@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@layer base {
+/* @layer base {
   h1 {
     font-size: var(--text-3xl);
     line-height: var(--text-3xl--line-height);
@@ -33,4 +33,4 @@
       line-height: var(--text-2xl--line-height);
     }
   }
-}
+} */
