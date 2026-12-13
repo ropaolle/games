@@ -1,0 +1,89 @@
+---
+import usFlag from "../assets/images/us_flag.svg";
+import euFlag from "../assets/images/eu_flag.svg";
+import japanFlag from "../assets/images/japan_flag.svg";
+import { formatBytes } from "./utils";
+
+export interface Game {
+  name: string;
+  id: string;
+  size: number;
+  genre: string;
+  backup: string;
+  owner: boolean;
+  completed: boolean;
+  playing: boolean;
+  version: string;
+  working: boolean;
+  dlcs: string;
+  comment: string;
+  altName: string;
+  region: string;
+  latestUpdate: string;
+  src: string;
+}
+
+interface Props {
+  game: Game;
+  aspectRatio: string;
+}
+
+const getRegionFlag = (region: string) => {
+  switch (region) {
+    case "EU":
+      return euFlag.src;
+    case "US":
+      return usFlag.src;
+    case "JAPAN":
+      return japanFlag.src;
+    default:
+      return "";
+  }
+};
+
+const { game, aspectRatio } = Astro.props;
+---
+
+<div
+  data-game-card
+  data-game-title={game.name}
+  data-game-genre={game.genre}
+  data-game-completed={game.completed}
+  data-game-playing={game.playing}
+  class="flex flex-col relative overflow-hidden rounded-lg border transition border-gray-200 bg-white shadow-sm hover:shadow-md group"
+>
+  {game.src ? (
+    <img
+      class="object-cover transition-transform duration-300 group-hover:scale-103"
+      style={`aspect-ratio: ${aspectRatio}`}
+      src={game.src}
+      alt={game.name}
+      // title={game.synopsis}
+    />
+  ) : (
+    <div
+      class="flex items-center justify-center bg-gray-200 px-4 text-center text-gray-600"
+      style={`aspect-ratio: ${aspectRatio}`}
+    >
+      No image available for {game.id}.
+    </div>
+  )}
+
+  <div class="flex flex-1 flex-col p-3">
+    <h4 class="font-semibold tracking-tight text-gray-800 truncate">{game.name}</h4>
+    <div class="flex justify-between text-sm text-gray-600 pb-2">
+      <div>{game.id}</div>
+      <div class="font-medium">{formatBytes(Number(game.size), 2)}</div>
+    </div>
+    <div class="flex justify-between mt-auto">
+      <div class="flex max-w-[75%] flex-wrap gap-2">
+        {game.genre.split(",").map((genre) => (
+          <div class="rounded bg-blue-500/75 px-2 py-1 text-xs font-medium text-white">🏷️ {genre}</div>
+        ))}
+      </div>
+      <div class="flex flex-col justify-end h-full">
+        <img src={getRegionFlag(game.region)} alt={game.region} class="h-6 w-auto" />
+      </div>
+    </div>
+  </div>
+</div>
