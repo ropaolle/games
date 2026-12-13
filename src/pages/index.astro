@@ -1,8 +1,40 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import wiiGames from "../assets/data/wii.json";
+import ps4Games from "../assets/data/ps4.json";
+import { formatBytes, getTotalSize } from "../components/utils";
+
+const gamesByType = [
+  { title: "GameCube", games: wiiGames.filter(({ type }) => type === "GameCube") },
+  { title: "Wii", games: wiiGames.filter(({ type }) => type === "Wii") },
+  { title: "WiiWare", games: wiiGames.filter(({ type }) => type === "WiiWare") },
+];
+
+const gamesByBackupDest = [
+  { title: "DS216", games: ps4Games.filter(({ backup }) => backup === "DS216") },
+  { title: "DS918", games: ps4Games.filter(({ backup }) => backup === "DS918") },
+  { title: "PS4HD960", games: ps4Games.filter(({ backup }) => backup === "PS4HD960") },
+];
 ---
 
 <Layout>
-  <h1>Games</h1>
-  <h2>Wii</h2>
+  <div class="text-gray-700 text-lg">
+    <h1 class="text-5xl tracking-tight font-bold text-gray-800 mb-8">Games</h1>
+    <h2 class="text-4xl tracking-tight font-semibold text-gray-800 mb-4">
+      Wii ({formatBytes(getTotalSize(wiiGames))})
+    </h2>
+    {gamesByType.map(({ title, games }) => (
+      <div>
+        {title}: <span class="font-semibold">{games.length}</span> ({formatBytes(getTotalSize(games))}){" "}
+      </div>
+    ))}
+    <h2 class="text-4xl tracking-tight font-semibold text-gray-800 mb-4 mt-4">
+      PS4 ({formatBytes(getTotalSize(ps4Games))})
+    </h2>
+    {gamesByBackupDest.map(({ title, games }) => (
+      <div>
+        {title}: <span class="font-semibold">{games.length}</span> ({formatBytes(getTotalSize(games))}){" "}
+      </div>
+    ))}
+  </div>
 </Layout>

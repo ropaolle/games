@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import ps4Games from "../assets/data/ps4.json";
 import type { ImageMetadata } from "astro";
 import Ps4Card from "../components/Ps4Card.astro";
-import { formatBytes } from "../components/utils";
+import { formatBytes, getTotalSize } from "../components/utils";
 
 const gallery = import.meta.glob<ImageMetadata>("../assets/images/ps4/*.webp", {
   eager: true,
@@ -19,8 +19,6 @@ const games = ps4Games.map((game) => ({
   dlcs: game.dlcs ?? "",
   src: gallery[`../assets/images/ps4/${game.id}.webp`]?.src,
 }));
-
-const getTotalSize = (gameList: typeof games) => gameList.reduce((total, game) => total + game.size, 0);
 ---
 
 <Layout title="PS4 Games">

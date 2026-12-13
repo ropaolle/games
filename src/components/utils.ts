@@ -7,3 +7,6 @@ export const formatBytes = (bytes: number, decimals = 0): string => {
 
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(decimals))} ${sizes[i]}`;
 };
+
+export const getTotalSize = (games: { size: number }[]): number =>
+  games.reduce((totalSize, game) => totalSize + game.size, 0);
