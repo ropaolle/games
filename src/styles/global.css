@@ -1,36 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap");
+
 @import "tailwindcss";
 
-/* @layer base {
-  h1 {
-    font-size: var(--text-3xl);
-    line-height: var(--text-3xl--line-height);
-    font-weight: var(--font-weight-bold);
-
-    @media (width >= 48rem) {
-      font-size: var(--text-5xl);
-      line-height: var(--text-5xl--line-height);
-    }
-  }
-
-  h2 {
-    font-size: var(--text-2xl);
-    line-height: var(--text-2xl--line-height);
-    font-weight: var(--font-weight-semibold);
-
-    @media (width >= 48rem) {
-      font-size: var(--text-3xl);
-      line-height: var(--text-3xl--line-height);
-    }
-  }
-
-  h3 {
-    font-size: var(--text-xl);
-    line-height: var(--text-xl--line-height);
-    font-weight: var(--font-weight-semibold);
-
-    @media (width >= 48rem) {
-      font-size: var(--text-2xl);
-      line-height: var(--text-2xl--line-height);
-    }
-  }
-} */
+@theme {
+  --font-roboto: "Roboto", sans-serif;
+  --font-bitcount: "Bitcount Grid Double", system-ui;
+}
