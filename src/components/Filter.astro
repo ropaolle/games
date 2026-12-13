@@ -1,0 +1,103 @@
+---
+const getGenreCounts = (games: { genre: string }[]): { genre: string; count: number }[] => {
+  const counts = new Map<string, number>();
+
+  for (const game of games) {
+    const genres = new Set(
+      game.genre
+        .split(",")
+        .map((genre) => genre.trim())
+        .filter(Boolean),
+    );
+    for (const genre of genres) {
+      counts.set(genre, (counts.get(genre) ?? 0) + 1);
+    }
+  }
+
+  return [...counts].map(([genre, count]) => ({ genre, count })).sort((a, b) => a.genre.localeCompare(b.genre));
+};
+
+const { games } = Astro.props;
+
+const genreCounts = getGenreCounts(games);
+---
+
+<div class="flex flex-wrap items-center gap-4 mb-8">
+  <input
+    data-game-filter
+    type="search"
+    placeholder="Filter games by title or genre..."
+    class="w-full max-w-96 rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+  />
+  <label class="sr-only" for="genre-filter">
+    Filter games by genre
+  </label>
+  <select
+    id="genre-filter"
+    data-genre-filter
+    class="rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 capitalize"
+  >
+    <option value="">All genres</option>
+    {genreCounts.map(({ genre, count }) => (
+      <option value={genre}>
+        {genre} ({count})
+      </option>
+    ))}
+  </select>
+  <div class="ml-auto">
+    <label class="inline-flex items-center gap-2 text-sm text-gray-700 max-w-40 mr-4">
+      <input
+        data-completed-filter
+        type="checkbox"
+        class="size-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+      />
+      <span>Completed</span>
+    </label>
+    <label class="inline-flex items-center gap-2 text-sm text-gray-700 max-w-40">
+      <input
+        data-playing-filter
+        type="checkbox"
+        class="size-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+      />
+      <span>Playing</span>
+    </label>
+  </div>
+</div>
+
+<script>
+  const filter = document.querySelector<HTMLInputElement>("[data-game-filter]");
+  const genreFilter = document.querySelector<HTMLSelectElement>("[data-genre-filter]");
+  const completedFilter = document.querySelector<HTMLInputElement>("[data-completed-filter]");
+  const playingFilter = document.querySelector<HTMLInputElement>("[data-playing-filter]");
+
+  const applyFilters = () => {
+    const query = filter?.value.trim().toLowerCase() ?? "";
+    const selectedGenre = genreFilter?.value.toLowerCase() ?? "";
+    const completedOnly = completedFilter?.checked ?? false;
+    const playingOnly = playingFilter?.checked ?? false;
+
+    document.querySelectorAll<HTMLElement>("[data-game-card]").forEach((card) => {
+      const title = card.dataset.gameTitle?.toLowerCase() ?? "";
+      const genre = card.dataset.gameGenre?.toLowerCase() ?? "";
+      const isCompleted = card.dataset.gameCompleted === "true";
+      const isPlaying = card.dataset.gamePlaying === "true";
+      const matchesText = title.includes(query) || genre.includes(query);
+      const matchesGenre =
+        !selectedGenre || genre.split(",").some((value) => value.trim().toLowerCase() === selectedGenre);
+      card.style.display =
+        matchesText && matchesGenre && (!completedOnly || isCompleted) && (!playingOnly || isPlaying) ? "" : "none";
+    });
+
+    document.querySelectorAll<HTMLElement>("[data-game-grid]").forEach((grid) => {
+      const hasVisibleGames = Array.from(grid.querySelectorAll<HTMLElement>("[data-game-card]")).some(
+        (card) => card.style.display !== "none",
+      );
+      grid.hidden = !hasVisibleGames;
+    });
+  };
+
+  filter?.addEventListener("input", applyFilters);
+  genreFilter?.addEventListener("change", applyFilters);
+  completedFilter?.addEventListener("change", applyFilters);
+  playingFilter?.addEventListener("change", applyFilters);
+</script>
