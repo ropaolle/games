@@ -1,3 +1,17 @@
+import usFlag from "../assets/images/us_flag.svg";
+import euFlag from "../assets/images/eu_flag.svg";
+import japanFlag from "../assets/images/japan_flag.svg";
+
+const FLAGS: Record<string, string> = {
+  EU: euFlag.src,
+  PAL: euFlag.src,
+  US: usFlag.src,
+  "NTSC-U": usFlag.src,
+  JAPAN: japanFlag.src,
+};
+
+export const getRegionFlag = (region: string): string => FLAGS[region] ?? "";
+
 export const formatBytes = (bytes: number, decimals = 0): string => {
   if (bytes === 0) return "0 Bytes";
 

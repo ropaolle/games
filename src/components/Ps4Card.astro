@@ -1,8 +1,6 @@
 ---
-import usFlag from "../assets/images/us_flag.svg";
-import euFlag from "../assets/images/eu_flag.svg";
-import japanFlag from "../assets/images/japan_flag.svg";
-import { formatBytes } from "./utils";
+import { formatBytes, getRegionFlag } from "./utils";
+import StatusIcon from "./StatusIcon.astro";
 
 export interface Game {
   name: string;
@@ -28,19 +26,6 @@ interface Props {
   aspectRatio: string;
 }
 
-const getRegionFlag = (region: string) => {
-  switch (region) {
-    case "EU":
-      return euFlag.src;
-    case "US":
-      return usFlag.src;
-    case "JAPAN":
-      return japanFlag.src;
-    default:
-      return "";
-  }
-};
-
 const { game, aspectRatio } = Astro.props;
 ---
 
@@ -50,24 +35,37 @@ const { game, aspectRatio } = Astro.props;
   data-game-genre={game.genre}
   data-game-completed={game.completed}
   data-game-playing={game.playing}
-  class="flex flex-col relative overflow-hidden rounded-lg border transition border-gray-200 bg-white shadow-sm hover:shadow-md group"
+  class="flex flex-col relative99 overflow-hidden rounded-lg border transition border-gray-200 bg-white shadow-sm hover:shadow-md group"
 >
-  {game.src ? (
-    <img
-      class="object-cover transition-transform duration-300 group-hover:scale-103"
-      style={`aspect-ratio: ${aspectRatio}`}
-      src={game.src}
-      alt={game.name}
-      // title={game.synopsis}
-    />
-  ) : (
-    <div
-      class="flex items-center justify-center bg-gray-200 px-4 text-center text-gray-600"
-      style={`aspect-ratio: ${aspectRatio}`}
-    >
-      No image available for {game.id}.
+  <div class="relative">
+    {game.src ? (
+      <img
+        class="object-cover object-right transition-transform duration-300 group-hover:scale-103"
+        style={`aspect-ratio: ${aspectRatio}`}
+        src={game.src}
+        alt={game.name}
+        // title={`Comment: ${game.comment}\n\nDlcs: ${game.dlcs}`}
+      />
+    ) : (
+      <div
+        class="flex items-center justify-center bg-gray-200 px-4 text-center text-gray-600"
+        style={`aspect-ratio: ${aspectRatio}`}
+      >
+        No image available for {game.id}.
+      </div>
+    )}
+    <div class="absolute bottom-4 right-4 rounded border border-white/20 bg-black/25 text-white backdrop-blur-sm transition hover:bg-black/75">
+      <StatusIcon
+        value={game.latestUpdate !== "No Update" && game.latestUpdate > game.version}
+        icon="⚠️"
+        title={`${game.version} (latest ${game.latestUpdate})`}
+      />
+      <StatusIcon value={game.dlcs} icon="📦" title={game.dlcs} />
+      <StatusIcon value={game.backup} icon="💾" title={game.backup} />
+      <StatusIcon value={game.owner} icon="💳" title="Köpt i PSN" />
+      <StatusIcon value={game.completed} icon="👍" title="Completed" />
     </div>
-  )}
+  </div>
 
   <div class="flex flex-1 flex-col p-3">
     <h4 class="font-semibold tracking-tight text-gray-800 truncate">{game.name}</h4>

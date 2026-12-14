@@ -4,13 +4,11 @@ import WiiMote from "../assets/images/wii-mote.svg";
 import WiiMotionplus from "../assets/images/wii-motionplus.svg";
 import WiiClassic from "../assets/images/wii-classic.svg";
 import GameCube from "../assets/images/gamecube.svg";
-import usFlag from "../assets/images/us_flag.svg";
-import euFlag from "../assets/images/eu_flag.svg";
-import { formatBytes } from "./utils";
+import { formatBytes, getRegionFlag } from "./utils";
 
 export interface Game {
   src: string;
-  title: string;
+  name: string;
   synopsis: string;
   id: string;
   completed: boolean;
@@ -33,7 +31,7 @@ const { game, aspectRatio } = Astro.props;
 
 <div
   data-game-card
-  data-game-title={game.title}
+  data-game-title={game.name}
   data-game-genre={game.genre}
   data-game-completed={game.completed}
   data-game-playing={game.playing}
@@ -41,11 +39,11 @@ const { game, aspectRatio } = Astro.props;
 >
   {game.src ? (
     <img
-      class="w-full99 object-cover object-right transition-transform duration-300 group-hover:scale-103"
+      class="object-cover object-right transition-transform duration-300 group-hover:scale-103"
       style={`aspect-ratio: ${aspectRatio}`}
       src={game.src}
-      alt={game.title}
-      title={game.synopsis}
+      alt={game.name}
+      // title={game.synopsis}
     />
   ) : (
     <div
@@ -69,9 +67,9 @@ const { game, aspectRatio } = Astro.props;
     {Object.hasOwn(game.inputs, "classiccontroller") && <WiiClassic class="block flex-none size-[1.8rem]" />}
   </div>
   <div class="flex flex-1 flex-col p-3">
-    <h4 class="font-semibold tracking-tight text-gray-800 truncate">{game.title}</h4>
+    <h4 class="font-semibold tracking-tight text-gray-800 truncate">{game.name}</h4>
     <div class="flex justify-between text-sm text-gray-600 pb-2">
-      <div>{game.date}</div>
+      <div>{game.date} ({game.id})</div>
       <div class="font-medium">{formatBytes(Number(game.size), 2)}</div>
     </div>
     <div class="flex justify-between mt-auto">
@@ -81,7 +79,7 @@ const { game, aspectRatio } = Astro.props;
         ))}
       </div>
       <div class="flex flex-col justify-end h-full">
-        <img src={game.region === "PAL" ? euFlag.src : usFlag.src} alt={game.region} class="h-6 w-auto" />
+        <img src={getRegionFlag(game.region)} alt={game.region} class="h-6 w-auto" />
       </div>
     </div>
   </div>
