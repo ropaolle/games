@@ -1,0 +1,15 @@
+---
+interface Props {
+  value: boolean | string;
+  icon: string;
+  title: string;
+}
+
+const { value, icon, title } = Astro.props;
+---
+
+{value && (
+  <p class="text-right font-medium text-xl text-black" title={title}>
+    {icon}
+  </p>
+)}

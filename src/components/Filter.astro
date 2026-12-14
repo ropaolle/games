@@ -37,7 +37,7 @@ const genreCounts = getGenreCounts(games);
     data-genre-filter
     class="rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 capitalize"
   >
-    <option value="">All genres</option>
+    <option value="">- All genres -</option>
     {genreCounts.map(({ genre, count }) => (
       <option value={genre}>
         {genre} ({count})

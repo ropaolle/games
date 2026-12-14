@@ -18,27 +18,25 @@ const gamesByBackupDest = [
 ---
 
 <Layout>
-  <div class="flex h-full items-center justify-center text-gray-700 text-lg">
-    <div class="text-center">
-      <h1 class="w-full whitespace-nowrap text-center text-[24vw] drop-shadow-xl font-extrabold text-transparent text-8xl bg-clip-text bg-gradient-to-r from-gray-200 to-blue-800 mb-12">
-        Games
-      </h1>
-      <h2 class="text-4xl tracking-tight font-semibold text-gray-800 mb-4">
-        Wii ({formatBytes(getTotalSize(wiiGames))})
-      </h2>
-      {gamesByType.map(({ title, games }) => (
-        <div>
-          {title}: <span class="font-semibold">{games.length}</span> ({formatBytes(getTotalSize(games))}){" "}
-        </div>
-      ))}
-      <h2 class="text-4xl tracking-tight font-semibold text-gray-800 mb-4 mt-4">
-        PS4 ({formatBytes(getTotalSize(ps4Games))})
-      </h2>
-      {gamesByBackupDest.map(({ title, games }) => (
-        <div>
-          {title}: <span class="font-semibold">{games.length}</span> ({formatBytes(getTotalSize(games))}){" "}
-        </div>
-      ))}
+  <div class="flex flex-col h-full items-center justify-center text-gray-700 md:text-xl lg:text-2xl xl:text-4xl gap-2x">
+    <div class="@container w-full">
+      <span class="font-bitcount block text-[27cqw] leading-none text-center drop-shadow-xl text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-800">
+        GAMES
+      </span>
     </div>
+
+    <div class="font-bold text-gray-800">Wii ({formatBytes(getTotalSize(wiiGames))})</div>
+    {gamesByType.map(({ title, games }) => (
+      <div>
+        {title}: <span class="font-semibold">{games.length}</span> ({formatBytes(getTotalSize(games))}){" "}
+      </div>
+    ))}
+
+    <div class="font-bold text-gray-800 mt-[1rem]">PS4 ({formatBytes(getTotalSize(ps4Games))})</div>
+    {gamesByBackupDest.map(({ title, games }) => (
+      <div>
+        {title}: <span class="font-semibold">{games.length}</span> ({formatBytes(getTotalSize(games))}){" "}
+      </div>
+    ))}
   </div>
 </Layout>
