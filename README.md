@@ -14,6 +14,27 @@ deployment, set **Settings → Pages → Build and deployment → Source** to
 - [Tailwind Examples](https://estevanmaito.github.io/tailwind-starter-kit/docs/alerts)
 - [SVG Icons](https://www.svgrepo.com/vectors/game/multicolor/3)
 
+## Notes
+
+```tsx
+// Blue border if the game is selected
+const selected = false;
+<div
+  class={`overflow-hidden rounded-lg border transition group/card ${
+    selected
+      ? "border-blue-600 bg-blue-50 shadow-xl ring-4 ring-blue-400"
+      : "border-gray-200 bg-white shadow-sm hover:shadow-md"
+  }`}
+>
+...
+</div>
+
+// Green selected lable
+<span class="pointer-events-none rounded-full bg-green-700 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white shadow-lg">
+  ✓ SELECTED
+</span>
+```
+
 ## Optimize images
 
 To use high resolution images we need to optimize each image with getImage() at build time. Right now all images are pre-optimized.

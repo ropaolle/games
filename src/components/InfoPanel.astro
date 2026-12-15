@@ -1,5 +1,6 @@
 ---
 import { formatBytes, getRegionFlag } from "./utils";
+import Label from "./Label.astro";
 
 interface Props {
   game: {
@@ -27,8 +28,8 @@ const { game } = Astro.props;
   {game.comment && <div class="text-gray-700 text-sm mb-2">{game.comment}</div>}
   <div class="flex justify-between mt-auto">
     <div class="flex max-w-[75%] flex-wrap gap-2">
-      {game.genre.split(",").map((genre) => (
-        <div class="rounded bg-blue-500/75 px-2 py-1 text-xs font-medium text-white">🏷️ {genre}</div>
+      {game.genre.split(",").map((genre: string) => (
+        <Label text={genre} />
       ))}
     </div>
     <div class="flex flex-col justify-end h-full">
