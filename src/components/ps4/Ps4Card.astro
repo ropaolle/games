@@ -60,6 +60,7 @@ const { game, aspectRatio } = Astro.props;
       <div>{game.id}</div>
       <div class="font-medium">{formatBytes(Number(game.size), 2)}</div>
     </div>
+    {game.comment && <div class="text-gray-700 text-sm mb-2">{game.comment}</div>}
     <div class="flex justify-between mt-auto">
       <div class="flex max-w-[75%] flex-wrap gap-2">
         {game.genre.split(",").map((genre) => (
