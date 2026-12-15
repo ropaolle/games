@@ -13,11 +13,6 @@ const gallery = import.meta.glob<ImageMetadata>("../assets/images/ps4/*.webp", {
 
 const games = ps4Games.map((game) => ({
   ...game,
-  completed: game.completed ?? false,
-  playing: game.playing ?? false,
-  owner: game.owner ?? false,
-  comment: game.comment ?? "",
-  dlcs: game.dlcs ?? "",
   src: gallery[`../assets/images/ps4/${game.id}.webp`]?.src,
 }));
 
