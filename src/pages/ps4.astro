@@ -20,10 +20,17 @@ const games = ps4Games.map((game) => ({
   dlcs: game.dlcs ?? "",
   src: gallery[`../assets/images/ps4/${game.id}.webp`]?.src,
 }));
+
+const totalSize = getTotalSize(games);
 ---
 
 <Layout title="PS4 Games">
-  <h1 class="text-5xl tracking-tight font-bold text-gray-800 mb-8">PS4 Games ({formatBytes(getTotalSize(games))})</h1>
+  <div class="flex justify-between">
+    <h1 class="text-5xl tracking-tight font-bold text-gray-800 mb-8">
+      PS4 Games <span class="font-normal text-gray-500">({formatBytes(totalSize)})</span>
+    </h1>
+    <div class="bg-gray-300 rounded-md p-2">Fact</div>
+  </div>
   <Filter games={games} />
 
   <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-8 mb-16">

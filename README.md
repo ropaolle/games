@@ -1,6 +1,6 @@
 # Games
 
-Game covers and overview.
+Game covers and overviews.
 
 ## Publishing
 
