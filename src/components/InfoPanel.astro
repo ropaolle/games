@@ -1,0 +1,38 @@
+---
+import { formatBytes, getRegionFlag } from "./utils";
+
+interface Props {
+  game: {
+    date?: string;
+    comment?: string;
+    id: string;
+    genre: string;
+    region: string;
+    name: string;
+    size: number;
+  };
+}
+
+const { game } = Astro.props;
+---
+
+<div class="flex flex-1 flex-col p-3">
+  <h4 class="font-semibold tracking-tight text-gray-800 truncate">{game.name}</h4>
+  <div class="flex justify-between text-sm text-gray-600 pb-2">
+    <div>
+      {game.id} {game.date && `(${game.date})`}
+    </div>
+    <div class="font-medium">{formatBytes(Number(game.size), 2)}</div>
+  </div>
+  {game.comment && <div class="text-gray-700 text-sm mb-2">{game.comment}</div>}
+  <div class="flex justify-between mt-auto">
+    <div class="flex max-w-[75%] flex-wrap gap-2">
+      {game.genre.split(",").map((genre) => (
+        <div class="rounded bg-blue-500/75 px-2 py-1 text-xs font-medium text-white">🏷️ {genre}</div>
+      ))}
+    </div>
+    <div class="flex flex-col justify-end h-full">
+      <img src={getRegionFlag(game.region)} alt={game.region} class="h-6 w-auto" />
+    </div>
+  </div>
+</div>

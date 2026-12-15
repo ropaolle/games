@@ -22,7 +22,7 @@ const { games } = Astro.props;
 const genreCounts = getGenreCounts(games);
 ---
 
-<div class="flex flex-wrap items-center gap-4 mb-8">
+<div class="flex flex-wrap items-center gap-4 mb-8x">
   <input
     data-game-filter
     type="search"
@@ -44,6 +44,7 @@ const genreCounts = getGenreCounts(games);
       </option>
     ))}
   </select>
+
   <div class="ml-auto">
     <label class="inline-flex items-center gap-2 text-sm text-gray-700 max-w-40 mr-4">
       <input
@@ -63,20 +64,26 @@ const genreCounts = getGenreCounts(games);
     </label>
   </div>
 </div>
+<div data-game-count class="text-sm text-gray-600 mt-2 mb-8">
+  Showing {games.length} of {games.length} games
+</div>
 
 <script>
   const filter = document.querySelector<HTMLInputElement>("[data-game-filter]");
   const genreFilter = document.querySelector<HTMLSelectElement>("[data-genre-filter]");
   const completedFilter = document.querySelector<HTMLInputElement>("[data-completed-filter]");
   const playingFilter = document.querySelector<HTMLInputElement>("[data-playing-filter]");
+  const gameCount = document.querySelector<HTMLElement>("[data-game-count]");
 
   const applyFilters = () => {
     const query = filter?.value.trim().toLowerCase() ?? "";
     const selectedGenre = genreFilter?.value.toLowerCase() ?? "";
     const completedOnly = completedFilter?.checked ?? false;
     const playingOnly = playingFilter?.checked ?? false;
+    const cards = document.querySelectorAll<HTMLElement>("[data-game-card]");
+    let visibleCount = 0;
 
-    document.querySelectorAll<HTMLElement>("[data-game-card]").forEach((card) => {
+    cards.forEach((card) => {
       const title = card.dataset.gameTitle?.toLowerCase() ?? "";
       const genre = card.dataset.gameGenre?.toLowerCase() ?? "";
       const isCompleted = card.dataset.gameCompleted === "true";
@@ -84,9 +91,12 @@ const genreCounts = getGenreCounts(games);
       const matchesText = title.includes(query) || genre.includes(query);
       const matchesGenre =
         !selectedGenre || genre.split(",").some((value) => value.trim().toLowerCase() === selectedGenre);
-      card.style.display =
-        matchesText && matchesGenre && (!completedOnly || isCompleted) && (!playingOnly || isPlaying) ? "" : "none";
+      const isVisible = matchesText && matchesGenre && (!completedOnly || isCompleted) && (!playingOnly || isPlaying);
+      card.style.display = isVisible ? "" : "none";
+      if (isVisible) visibleCount++;
     });
+
+    if (gameCount) gameCount.textContent = `Showing ${visibleCount} of ${cards.length} games`;
 
     document.querySelectorAll<HTMLElement>("[data-game-grid]").forEach((grid) => {
       const hasVisibleGames = Array.from(grid.querySelectorAll<HTMLElement>("[data-game-card]")).some(
@@ -100,4 +110,5 @@ const genreCounts = getGenreCounts(games);
   genreFilter?.addEventListener("change", applyFilters);
   completedFilter?.addEventListener("change", applyFilters);
   playingFilter?.addEventListener("change", applyFilters);
+  applyFilters();
 </script>
