@@ -24,8 +24,6 @@ const games = ps4Games.map((game) => ({
 const totalSize = getTotalSize(games);
 
 const getSize = (g: typeof games, backupDest: string) => getTotalSize(g.filter(({ backup }) => backup === backupDest));
-// const getSize = (g: typeof games, backupDest: string, property: "backup" | "type") => getTotalSize(g.filter((game) => game[property] === backupDest));
-
 
 const backupDest = [
   { title: "DS216", size: getSize(games, "DS216") },

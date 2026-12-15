@@ -36,7 +36,7 @@ const { game, aspectRatio } = Astro.props;
   data-game-genre={game.genre}
   data-game-completed={game.completed}
   data-game-playing={game.playing}
-  class="flex flex-col relative99 overflow-hidden rounded-lg border transition border-gray-200 bg-white shadow-sm hover:shadow-md group/card"
+  class="flex flex-col overflow-hidden rounded-lg border transition border-gray-200 bg-white shadow-sm hover:shadow-md group/card"
 >
   <div class="relative">
     <CoverImage {...game} aspectRatio={aspectRatio} />

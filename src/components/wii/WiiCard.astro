@@ -32,11 +32,13 @@ const { game, aspectRatio } = Astro.props;
   data-game-genre={game.genre}
   data-game-completed={game.completed}
   data-game-playing={game.playing}
-  class="flex flex-col relative overflow-hidden rounded-lg border transition border-gray-200 bg-white shadow-sm hover:shadow-md group/card"
+  class="flex flex-col overflow-hidden rounded-lg border transition border-gray-200 bg-white shadow-sm hover:shadow-md group/card"
 >
-  <CoverImageWithOverlay {...game} aspectRatio={aspectRatio} />
+  <div class="relative">
+    <CoverImageWithOverlay {...game} aspectRatio={aspectRatio} />
 
-  <WiiInputs inputs={game.inputs} />
+    <WiiInputs inputs={game.inputs} />
+  </div>
 
   <div class="flex flex-1 flex-col p-3">
     <h4 class="font-semibold tracking-tight text-gray-800 truncate">{game.name}</h4>
