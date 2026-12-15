@@ -22,14 +22,30 @@ const games = ps4Games.map((game) => ({
 }));
 
 const totalSize = getTotalSize(games);
+
+const getSize = (g: typeof games, backupDest: string) => getTotalSize(g.filter(({ backup }) => backup === backupDest));
+// const getSize = (g: typeof games, backupDest: string, property: "backup" | "type") => getTotalSize(g.filter((game) => game[property] === backupDest));
+
+
+const backupDest = [
+  { title: "DS216", size: getSize(games, "DS216") },
+  { title: "DS918", size: getSize(games, "DS918") },
+  { title: "PS4HD960", size: getSize(games, "PS4HD960") },
+];
 ---
 
 <Layout title="PS4 Games">
-  <div class="flex justify-between">
+  <div class="relative">
     <h1 class="text-5xl tracking-tight font-bold text-gray-800 mb-8">
       PS4 Games <span class="font-normal text-gray-500">({formatBytes(totalSize)})</span>
     </h1>
-    <div class="bg-gray-300 rounded-md p-2">Fact</div>
+    <div class="absolute bottom-0 right-0 bg-gray-200/70 text-sm text-gray-600 rounded-md p-4 -m-4">
+      {backupDest.map(({ title, size }) => (
+        <div>
+          {title}: <span class="font-semibold">{formatBytes(size, 2)}</span>
+        </div>
+      ))}
+    </div>
   </div>
   <Filter games={games} />
 

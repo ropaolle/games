@@ -12,12 +12,10 @@ const gallery = import.meta.glob<ImageMetadata>("../assets/images/wii/*.webp", {
 });
 
 const games = wiiGameData.map((game) => ({ ...game, src: gallery[`../assets/images/wii/${game.id}.webp`]?.src }));
-
+const totalSize = getTotalSize(games);
 const gameCubeGames = games.filter(({ type }) => type === "GameCube");
 const wiiGames = games.filter(({ type }) => type === "Wii");
 const wiiWareGames = games.filter(({ type }) => type === "WiiWare");
-
-const totalSize = getTotalSize(games);
 
 const gamesByType = [
   {
