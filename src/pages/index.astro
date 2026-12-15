@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import wiiGames from "../assets/data/wii.json";
 import ps4Games from "../assets/data/ps4.json";
-import { formatBytes, getTotalSize } from "../components/utils";
+import { formatBytes, getTotalSize } from "../components/common/utils";
 
 const gamesByType = [
   { title: "GameCube", games: wiiGames.filter(({ type }) => type === "GameCube") },

@@ -2,9 +2,9 @@
 import Layout from "../layouts/Layout.astro";
 import ps4Games from "../assets/data/ps4.json";
 import type { ImageMetadata } from "astro";
-import Ps4Card from "../components/Ps4Card.astro";
-import Filter from "../components/Filter.astro";
-import { formatBytes, getTotalSize } from "../components/utils";
+import Ps4Card from "../components/ps4/Ps4Card.astro";
+import Filter from "../components/common/Filter.astro";
+import { formatBytes, getTotalSize } from "../components/common/utils";
 
 const gallery = import.meta.glob<ImageMetadata>("../assets/images/ps4/*.webp", {
   eager: true,

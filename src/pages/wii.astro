@@ -2,9 +2,9 @@
 import Layout from "../layouts/Layout.astro";
 import wiiGames from "../assets/data/wii.json";
 import type { ImageMetadata } from "astro";
-import WiiCard from "../components/WiiCard.astro";
-import Filter from "../components/Filter.astro";
-import { formatBytes, getTotalSize } from "../components/utils";
+import WiiCard from "../components/wii/WiiCard.astro";
+import Filter from "../components/common/Filter.astro";
+import { formatBytes, getTotalSize } from "../components/common/utils";
 
 const gallery = import.meta.glob<ImageMetadata>("../assets/images/wii/*.webp", {
   eager: true,
@@ -21,7 +21,7 @@ const gamesByType = [
   },
   {
     title: "Wii",
-    aspectRatio: "5/7",
+    aspectRatio: "50/71",
     games: games.filter(({ type }) => type === "Wii"),
   },
   {
