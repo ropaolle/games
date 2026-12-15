@@ -1,5 +1,5 @@
 ---
-import CoverImage from "../common/CoverImage.astro";
+import CoverImageWithOverlay from "../common/CoverImageWithOverlay.astro";
 import { formatBytes, getRegionFlag } from "../common/utils";
 import WiiInputs from "./WiiInputs.astro";
 
@@ -34,7 +34,7 @@ const { game, aspectRatio } = Astro.props;
   data-game-playing={game.playing}
   class="flex flex-col relative overflow-hidden rounded-lg border transition border-gray-200 bg-white shadow-sm hover:shadow-md group/card"
 >
-  <CoverImage {...game} aspectRatio={aspectRatio} />
+  <CoverImageWithOverlay {...game} aspectRatio={aspectRatio} />
 
   <WiiInputs inputs={game.inputs} />
 
