@@ -1,19 +1,19 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import ps4Games from "../assets/data/ps4.json";
+import Layout from "../../layouts/Layout.astro";
+import ps4GameData from "../../assets/data/ps4.json";
 import type { ImageMetadata } from "astro";
-import Ps4Card from "../components/ps4/Ps4Card.astro";
-import Filter from "../components/common/Filter.astro";
-import { formatBytes, getTotalSize } from "../components/common/utils";
+import Card from "./Card.astro";
+import Filter from "../../components/Filter.astro";
+import { formatBytes, getTotalSize } from "../../components/utils";
 
-const gallery = import.meta.glob<ImageMetadata>("../assets/images/ps4/*.webp", {
+const gallery = import.meta.glob<ImageMetadata>("../../assets/images/ps4/*.webp", {
   eager: true,
   import: "default",
 });
 
-const games = ps4Games.map((game) => ({
+const games = ps4GameData.map((game) => ({
   ...game,
-  src: gallery[`../assets/images/ps4/${game.id}.webp`]?.src,
+  src: gallery[`../../assets/images/ps4/${game.id}.webp`]?.src,
 }));
 
 const totalSize = getTotalSize(games);
@@ -44,7 +44,7 @@ const backupDest = [
 
   <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-8 mb-16">
     {games.map((game) => (
-      <Ps4Card game={game} aspectRatio="1/1" />
+      <Card game={game} aspectRatio="1/1" />
     ))}
   </div>
 </Layout>

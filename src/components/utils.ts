@@ -1,6 +1,6 @@
-import usFlag from "../../assets/images/us_flag.svg";
-import euFlag from "../../assets/images/eu_flag.svg";
-import japanFlag from "../../assets/images/japan_flag.svg";
+import usFlag from "../assets/images/us_flag.svg";
+import euFlag from "../assets/images/eu_flag.svg";
+import japanFlag from "../assets/images/japan_flag.svg";
 
 const FLAGS: Record<string, string> = {
   EU: euFlag.src,

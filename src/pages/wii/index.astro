@@ -1,17 +1,21 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import wiiGameData from "../assets/data/wii.json";
+import Layout from "../../layouts/Layout.astro";
+import wiiGameData from "../../assets/data/wii.json";
 import type { ImageMetadata } from "astro";
-import WiiCard from "../components/wii/WiiCard.astro";
-import Filter from "../components/common/Filter.astro";
-import { formatBytes, getTotalSize } from "../components/common/utils";
+import Card from "./Card.astro";
+import Filter from "../../components/Filter.astro";
+import { formatBytes, getTotalSize } from "../../components/utils";
 
-const gallery = import.meta.glob<ImageMetadata>("../assets/images/wii/*.webp", {
+const gallery = import.meta.glob<ImageMetadata>("../../assets/images/wii/*.webp", {
   eager: true,
   import: "default",
 });
 
-const games = wiiGameData.map((game) => ({ ...game, src: gallery[`../assets/images/wii/${game.id}.webp`]?.src }));
+const games = wiiGameData.map((game) => ({
+  ...game,
+  src: gallery[`../../assets/images/wii/${game.id}.webp`]?.src,
+}));
+
 const totalSize = getTotalSize(games);
 const gameCubeGames = games.filter(({ type }) => type === "GameCube");
 const wiiGames = games.filter(({ type }) => type === "Wii");
@@ -53,7 +57,7 @@ const gamesByType = [
       </h2>
       <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-8 mb-16">
         {games.map((game) => (
-          <WiiCard game={game} aspectRatio={aspectRatio} />
+          <Card game={game} aspectRatio={aspectRatio} />
         ))}
       </div>
     </section>
