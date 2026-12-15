@@ -10,12 +10,14 @@ const { src, name, id, aspectRatio } = Astro.props;
 ---
 
 {src ? (
-  <img
-    class="object-cover object-right transition-transform duration-300 group-hover/card:scale-103"
-    style={`aspect-ratio: ${aspectRatio}`}
-    src={src}
-    alt={name}
-  />
+  <div>
+    <img
+      class="object-cover object-right transition-transform duration-300 group-hover/card:scale-103"
+      style={`aspect-ratio: ${aspectRatio}`}
+      src={src}
+      alt={name}
+    />
+  </div>
 ) : (
   <div
     class="flex items-center justify-center bg-gray-200 px-4 text-center text-gray-600"

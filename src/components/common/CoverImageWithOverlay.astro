@@ -1,0 +1,76 @@
+---
+interface Props {
+  src: string;
+  name: string;
+  id: string;
+  aspectRatio: string;
+}
+
+const { src, name, id, aspectRatio } = Astro.props;
+---
+
+{src ? (
+  <div>
+    <button
+      type="button"
+      data-image-preview
+      aria-label={`View full image: ${name}`}
+      class="block w-full cursor-zoom-in text-left"
+    >
+      <img
+        class="object-cover object-right transition-transform duration-300 group-hover/card:scale-103"
+        style={`aspect-ratio: ${aspectRatio}`}
+        src={src}
+        alt={name}
+      />
+    </button>
+    <dialog class="fixed inset-0 m-0 h-screen w-screen max-h-none max-w-none items-center justify-center overflow-visible border-0 bg-transparent p-0 backdrop:bg-black/80">
+      <div class="relative">
+        <button
+          type="button"
+          data-image-preview-close
+          aria-label="Close image"
+          class="absolute right-2 top-2 z-10 rounded-full bg-white px-3 py-1 text-xl leading-none text-gray-900 shadow"
+        >
+          &times;
+        </button>
+        <img class="mx-auto block max-h-[90vh] max-w-[90vw] object-contain" src={src} alt={name} />
+      </div>
+    </dialog>
+  </div>
+) : (
+  <div
+    class="flex items-center justify-center bg-gray-200 px-4 text-center text-gray-600"
+    style={`aspect-ratio: ${aspectRatio}`}
+  >
+    No image available for {id}.
+  </div>
+)}
+
+<script>
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const closeButton = target.closest<HTMLButtonElement>("[data-image-preview-close]");
+    if (closeButton) {
+      closeButton.closest("dialog")?.close();
+      return;
+    }
+
+    const previewButton = target.closest<HTMLButtonElement>("[data-image-preview]");
+    if (previewButton) {
+      const dialog = previewButton.nextElementSibling;
+      if (dialog instanceof HTMLDialogElement) dialog.showModal();
+      return;
+    }
+
+    if (target instanceof HTMLDialogElement) target.close();
+  });
+</script>
+
+<style>
+  dialog[open] {
+    display: flex;
+  }
+</style>
