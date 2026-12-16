@@ -1,36 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
-
 import GameData from "../assets/data/games.json";
-
 import type { ImageMetadata } from "astro";
-import Card from "../components/wii/Card.astro";
+import Section from "../components/Section.astro";
 import Filter from "../components/Filter.astro";
-import { formatBytes, getTotalSize } from "../components/utils";
-
-type GameType = {
-  id: string;
-  altName?: string;
-  backup: string;
-  comment: string;
-  completed: boolean;
-  date: string;
-  description: string;
-  dlcs?: string;
-  genre: string;
-  inputs?: Record<string, boolean | undefined>;
-  latestUpdate?: string;
-  name: string;
-  owner?: boolean;
-  playing: boolean;
-  region: string;
-  size: number;
-  type: string;
-  // type: "ps4" | "wii" | "wiiware" | "gamecube";
-  version?: string;
-  working?: boolean;
-  src: string | undefined;
-};
+import { formatBytes, getTotalSize, type GameType } from "../components/utils";
 
 const gallery = import.meta.glob<ImageMetadata>("../assets/images/gallery/**/*.webp", {
   eager: true,
@@ -39,28 +13,52 @@ const gallery = import.meta.glob<ImageMetadata>("../assets/images/gallery/**/*.w
 
 const games = GameData.map<GameType>((game) => ({
   ...game,
-  src: gallery[`../assets/images/ps4/${game.id}.webp`]?.src,
+  src: gallery[`../assets/images/gallery/${game.type}/${game.id}.webp`]?.src,
 }));
 
 const totalSize = getTotalSize(games);
 
-/*const gamesByType = {
-  gamecube: { title: "GameCube", aspectRatio: "7/10", games: [] as GameType[], size: 0 },
-  wii: { title: "Wii", aspectRatio: "50/71", games: [] as GameType[], size: 0 },
-  wiiware: { title: "WiiWare", aspectRatio: "5/7", games: [] as GameType[], size: 0 },
-  ps4: { title: "PS4", aspectRatio: "1/1", games: [] as GameType[], size: 0 },
+type Platform = "gamecube" | "wii" | "wiiware" | "ps4";
+
+interface GameCategory {
+  title: string;
+  aspectRatio: string;
+  games: GameType[];
+  size: number;
+}
+
+const platforms: Record<Platform, GameCategory> = {
+  gamecube: {
+    title: "GameCube",
+    aspectRatio: "7/10",
+    games: [],
+    size: 0,
+  },
+  wii: {
+    title: "Wii",
+    aspectRatio: "50/71",
+    games: [],
+    size: 0,
+  },
+  wiiware: {
+    title: "WiiWare",
+    aspectRatio: "5/7",
+    games: [],
+    size: 0,
+  },
+  ps4: {
+    title: "PS4",
+    aspectRatio: "1/1",
+    games: [],
+    size: 0,
+  },
 };
 
-for (const game of GameData) {
-  const key = game.type as keyof typeof gamesByType;
-
-  gamesByType[key].size += game.size;
-  gamesByType[key].games.push({ ...game, src: gallery[`../assets/images/${key}/${game.id}.webp`]?.src });
-}*/
-
-
-
-// console.log(games.length)
+for (const game of games) {
+  const key = game.type as Platform;
+  platforms[key].size += game.size;
+  platforms[key].games.push(game);
+}
 ---
 
 <Layout title="Wii Games">
@@ -68,19 +66,10 @@ for (const game of GameData) {
     Games <span class="font-normal text-gray-400">({formatBytes(totalSize, 2)})</span>
   </h1>
 
-  <!-- <Filter games={games} /> -->
+  <Filter games={games} />
 
-  <!-- {gamesByType.map(({ title, aspectRatio, games, size }) => ( -->
-  <!-- {Object.values(gamesByType).map(({ title, aspectRatio, games, size }) => (
-    <section data-game-grid>
-      <h2 class="text-4xl tracking-tight font-semibold text-gray-800 mb-8">
-        {title} <span class="font-normal text-gray-400">({formatBytes(size)})</span>
-      </h2>
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-8 mb-16">
-        {games.map((game) => (
-          <Card game={game} aspectRatio={aspectRatio} />
-        ))}
-      </div>
-    </section>
-  ))} -->
+  <Section {...platforms.gamecube} />
+  <Section {...platforms.wiiware} />
+  <Section {...platforms.wii} />
+  <Section {...platforms.ps4} />
 </Layout>
