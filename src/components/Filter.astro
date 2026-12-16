@@ -17,21 +17,22 @@ const getGenreCounts = (games: { genre: string }[]): { genre: string; count: num
   return [...counts].map(([genre, count]) => ({ genre, count })).sort((a, b) => a.genre.localeCompare(b.genre));
 };
 
+const getPlatformCounts = (games: { type: string }[]): { platform: string; count: number }[] => {
+  const counts = new Map<string, number>();
+
+  for (const game of games) {
+    counts.set(game.type, (counts.get(game.type) ?? 0) + 1);
+  }
+
+  return [...counts]
+    .map(([platform, count]) => ({ platform, count }))
+    .sort((a, b) => a.platform.localeCompare(b.platform));
+};
+
 const { games } = Astro.props;
 
 const genreCounts = getGenreCounts(games);
-const platformNames: Record<string, string> = {
-  gamecube: "GameCube",
-  ps4: "PS4",
-  wii: "Wii",
-  wiiware: "WiiWare",
-};
-const platformCounts = [...new Set(games.map((game) => game.type))]
-  .sort((a, b) => a.localeCompare(b))
-  .map((platform) => ({
-    platform,
-    count: games.filter((game) => game.type === platform).length,
-  }));
+const platformCounts = getPlatformCounts(games);
 ---
 
 <div class="flex flex-wrap items-center gap-4 mb-8x">
@@ -62,12 +63,12 @@ const platformCounts = [...new Set(games.map((game) => game.type))]
   <select
     id="platform-filter"
     data-platform-filter
-    class="rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+    class="rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 capitalize"
   >
-    <option value="">- All platforms -</option>
+    <option value="">- All Platforms -</option>
     {platformCounts.map(({ platform, count }) => (
       <option value={platform}>
-        {platformNames[platform] ?? platform} ({count})
+        {platform} ({count})
       </option>
     ))}
   </select>
@@ -123,7 +124,11 @@ const platformCounts = [...new Set(games.map((game) => game.type))]
         !selectedGenre || genre.split(",").some((value) => value.trim().toLowerCase() === selectedGenre);
       const matchesPlatform = !selectedPlatform || platform === selectedPlatform;
       const isVisible =
-        matchesText && matchesGenre && matchesPlatform && (!completedOnly || isCompleted) && (!playingOnly || isPlaying);
+        matchesText &&
+        matchesGenre &&
+        matchesPlatform &&
+        (!completedOnly || isCompleted) &&
+        (!playingOnly || isPlaying);
       card.style.display = isVisible ? "" : "none";
       if (isVisible) visibleCount++;
     });

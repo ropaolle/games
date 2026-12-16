@@ -21,8 +21,7 @@ export type GameType = {
   size: number;
   type: string;
   version?: string;
-  working?: boolean;
-  src: string | undefined;
+  src?: string;
 };
 
 const FLAGS: Record<string, string> = {

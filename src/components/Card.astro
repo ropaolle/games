@@ -1,13 +1,7 @@
 ---
-// import ps4GameData from "../assets/data/ps4.json";
 import { type GameType } from "./utils";
 import InfoPanel from "./InfoPanel.astro";
-// import StatusIcon from "./StatusIcon.astro";
-
-// type Game = (typeof ps4GameData)[number] & {
-//   src: string | undefined;
-//   date?: string;
-// };
+import StatusIcon from "./StatusIcon.astro";
 
 interface Props {
   game: GameType;
@@ -45,17 +39,19 @@ const { game, aspectRatio } = Astro.props;
       </div>
     )}
 
-    <!-- <div class="absolute bottom-4 right-4 rounded border border-white/20 bg-black/25 text-white backdrop-blur-sm transition hover:bg-black/75">
-      <StatusIcon
-        value={game.latestUpdate !== "No Update" && game.latestUpdate > game.version}
-        icon="⚠️"
-        title={`${game.version} (latest ${game.latestUpdate})`}
-      />
-      <StatusIcon value={game.dlcs} icon="📦" title={game.dlcs} />
-      <StatusIcon value={game.backup} icon="💾" title={game.backup} />
-      <StatusIcon value={game.owner} icon="💳" title="Köpt i PSN" />
-      <StatusIcon value={game.completed} icon="👍" title="Completed" />
-    </div> -->
+    {game.type === "ps4" && (
+      <div class="absolute bottom-4 right-4 rounded border border-white/20 bg-black/25 text-white backdrop-blur-sm transition hover:bg-black/75">
+        <StatusIcon
+          value={game.latestUpdate !== "No Update" && game.latestUpdate > game.version}
+          icon="⚠️"
+          title={`${game.version} (latest ${game.latestUpdate})`}
+        />
+        <StatusIcon value={game.dlcs} icon="📦" title={game.dlcs} />
+        <StatusIcon value={game.backup} icon="💾" title={game.backup} />
+        <StatusIcon value={game.owner} icon="💳" title="Köpt i PSN" />
+        <StatusIcon value={game.completed} icon="👍" title="Completed" />
+      </div>
+    )}
   </div>
 
   <InfoPanel game={game} />
