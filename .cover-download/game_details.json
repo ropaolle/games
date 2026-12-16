@@ -1,0 +1,1294 @@
+[
+    {
+        "id": 234567,
+        "name": "Cyberpunk 2077",
+        "nameEn": "Cyberpunk 2077",
+        "publisherName": "CD PROJEKT RED S.A.",
+        "media": {
+            "videos": [
+                {
+                    "id": "18",
+                    "url": "https://vulcan.dl.playstation.net/img/rnd/202012/0315/c0oODh1ZVMGnVti4A2wm5ZQn.mp4",
+                    "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/5019604b-03f0-4618-b7a5-df501df16c36-ki03zck5/master_avc.m3u8",
+                    "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/5019604b-03f0-4618-b7a5-df501df16c36-ki03zck5/master_hevc.m3u8",
+                    "posters": [
+                        "https://image.api.playstation.com/vulcan/img/rnd/202012/0315/7Gf6j9CyjYlCQoRIZAbh20zr.png"
+                    ],
+                    "type": "PREVIEW"
+                },
+                {
+                    "id": "11",
+                    "url": "https://vulcan.dl.playstation.net/img/rnd/202012/0820/3CFnppXls8PiPY1VwfTtcaiq.mp4",
+                    "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/2e47be44-56db-4e6b-a991-28fa5151f129-ki8wwstx/master_avc.m3u8",
+                    "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/2e47be44-56db-4e6b-a991-28fa5151f129-ki8wwstx/master_hevc.m3u8",
+                    "posters": [
+                        "https://image.api.playstation.com/vulcan/img/rnd/202012/0820/EivAmzNsWlSnmsKhNIjCVoOL.png"
+                    ],
+                    "type": "PREVIEW"
+                },
+                {
+                    "id": "36",
+                    "url": "https://vulcan.dl.playstation.net/img/rnd/202106/1413/Sj24JLaappdxS43qfqMsaucB.mp4",
+                    "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/757c9464-80b8-47ef-ab83-f3df7da93c22-kk3s168y/master_avc.m3u8",
+                    "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/757c9464-80b8-47ef-ab83-f3df7da93c22-kk3s168y/master_hevc.m3u8",
+                    "posters": [
+                        "https://image.api.playstation.com/vulcan/img/rnd/202106/1413/JLprLS7ddqwLoFAp2yPZNXqc.png"
+                    ],
+                    "type": "PREVIEW"
+                },
+                {
+                    "id": "32",
+                    "url": "https://vulcan.dl.playstation.net/img/rnd/202106/1413/kZ6i1bHmmEf6xZlx7dt17YqM.mp4",
+                    "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/0161f457-3388-4727-a69e-836872a5adf1-kk3sdywu/master_avc.m3u8",
+                    "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/0161f457-3388-4727-a69e-836872a5adf1-kk3sdywu/master_hevc.m3u8",
+                    "posters": [
+                        "https://image.api.playstation.com/vulcan/img/rnd/202106/1413/qkMO4NHKB3vHPCs0D1t0E6t2.png"
+                    ],
+                    "type": "PREVIEW"
+                },
+                {
+                    "id": "28",
+                    "url": "https://vulcan.dl.playstation.net/img/rnd/202106/1413/OcOsbgVpypYIZ1M0uXwIpMge.mp4",
+                    "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/8841139f-f2bb-4207-8454-a5c3197d0e67-kk3u2ep1/master_avc.m3u8",
+                    "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/8841139f-f2bb-4207-8454-a5c3197d0e67-kk3u2ep1/master_hevc.m3u8",
+                    "posters": [
+                        "https://image.api.playstation.com/vulcan/img/rnd/202106/1413/KzKntj9GxO8NGe9H1n6PxQO3.png"
+                    ],
+                    "type": "PREVIEW"
+                },
+                {
+                    "id": "22",
+                    "url": "https://vulcan.dl.playstation.net/img/rnd/202604/0813/358e9005f5184708698360874a51b84e0872ad6d1d447801.mp4",
+                    "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/dc55d158-4367-41fd-93fe-62c2602da961-mnhdwbap/master_avc.m3u8",
+                    "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/dc55d158-4367-41fd-93fe-62c2602da961-mnhdwbap/master_hevc.m3u8",
+                    "posters": [
+                        "https://image.api.playstation.com/vulcan/img/rnd/202604/0813/41b03bfe49578c0ce2706ecb902c90391e40a10cf3194149.png"
+                    ],
+                    "type": "PREVIEW"
+                }
+            ],
+            "images": [
+                {
+                    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202011/0608/7rHcPDgdIe4B0cystJ5pVf73.png",
+                    "type": "BACKGROUND_LAYER_ART",
+                    "metadata": {}
+                },
+                {
+                    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202111/3013/2tW2zf7n8wwwWXZO9dAQMVu5.png",
+                    "type": "FOUR_BY_THREE_BANNER",
+                    "metadata": {}
+                },
+                {
+                    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1517/a1krxU0VRlOC3ULeUjeFGEcA.png",
+                    "type": "GAMEHUB_COVER_ART",
+                    "metadata": {}
+                },
+                {
+                    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1517/ldpHpmae9XSwRe3BsItDlDty.png",
+                    "type": "HERO_CHARACTER",
+                    "metadata": {}
+                },
+                {
+                    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202508/1310/9a4b01ab2ddd8b9d5d825ef44c5fe2051ccddb5cc7772332.png",
+                    "type": "LOGO",
+                    "metadata": {}
+                },
+                {
+                    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202111/3013/6bAF2VVEamgKclalI0oBnoAe.jpg",
+                    "type": "PORTRAIT_BANNER",
+                    "metadata": {}
+                },
+                {
+                    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/1IsdhYkL04bOKIx7YrntiJM0.jpg",
+                    "type": "SCREENSHOT",
+                    "metadata": {}
+                },
+                {
+                    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/To8WFTjfrMQtrX63D0GoCNRj.jpg",
+                    "type": "SCREENSHOT",
+                    "metadata": {}
+                },
+                {
+                    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/SWnz126faKV0CbPOVzCk2R3M.jpg",
+                    "type": "SCREENSHOT",
+                    "metadata": {}
+                },
+                {
+                    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/cEaFSSbQCTgZsNJf0ckbN2fG.jpg",
+                    "type": "SCREENSHOT",
+                    "metadata": {}
+                },
+                {
+                    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/PT2qWfNzcGncIlTB0SlzFYY9.jpg",
+                    "type": "SCREENSHOT",
+                    "metadata": {}
+                },
+                {
+                    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/TFYFeWpzczM8OD0NH4VeqfWT.jpg",
+                    "type": "SCREENSHOT",
+                    "metadata": {}
+                },
+                {
+                    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/M3epuOiFxwBW8g3p8JQzUgwr.jpg",
+                    "type": "SCREENSHOT",
+                    "metadata": {}
+                },
+                {
+                    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/3XOeBDOHYRcdv2y0m1EeWS70.jpg",
+                    "type": "SCREENSHOT",
+                    "metadata": {}
+                },
+                {
+                    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/pSZ3EObiJxWTIUN7ICFk7ASb.jpg",
+                    "type": "SCREENSHOT",
+                    "metadata": {}
+                },
+                {
+                    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1517/UyPJCxbE3EoeLtUxjoFBnsD4.png",
+                    "type": "MASTER",
+                    "metadata": {}
+                }
+            ]
+        },
+        "descriptions": [
+            {
+                "type": "LONG",
+                "desc": "Cyberpunk 2077 is an open-world, action-adventure RPG set in the megalopolis of Night City, where you play as a cyberpunk mercenary wrapped up in a do-or-die fight for survival. Upgraded with next-gen in mind and featuring free additional content, customize your character and playstyle as you take on jobs, build a reputation, and unlock upgrades. The relationships you forge and the choices you make will shape the story and the world around you. Legends are made here. What will yours be?<br/><br/>CREATE YOUR OWN CYBERPUNK<br/>Become an urban outlaw equipped with cybernetic enhancements and build your legend on the streets of Night City.<br/><br/>EXPLORE THE CITY OF THE FUTURE<br/>Night City is packed to the brim with things to do, places to see, and people to meet. And it’s up to you where to go, when to go, and how to get there. <br/><br/>BUILD YOUR LEGEND<br/>Go on daring adventures and build relationships with unforgettable characters whose fates are shaped by the choices you make.<br/><br/>EQUIPPED WITH NEXT-GEN FEATURES<br/>Immerse yourself in Night City like never before thanks to faster load times, improved visual and gameplay features, ray tracing and dynamic 4K support, and more. All part of a free upgrade for current owners of Cyberpunk 2077.<br/><br/>INCLUDES FREE ADDITIONAL CONTENT<br/>Get your hands on a haul of free items including new guns and melee weapons, as well as extra customization options and more."
+            },
+            {
+                "type": "COMPATIBILITY_NOTICE",
+                "desc": "Vibration function and trigger effect supported (DualSense wireless controller)<br/>1 players<br/>PS5 Pro Enhanced"
+            },
+            {
+                "type": "LEGAL",
+                "desc": "CD PROJEKT®, Cyberpunk®, Cyberpunk 2077® are registered trademarks of CD PROJEKT S.A. © 2020 CD PROJEKT S.A. All rights reserved. All other copyrights and trademarks are the property of their respective owners."
+            }
+        ],
+        "categorizedProducts": [
+            {
+                "topCategory": "ADD_ON",
+                "ids": [
+                    "UP4497-PPSA03974_00-CPPREORDERQUADRA",
+                    "UP4497-PPSA03974_00-EXPANSION1000000"
+                ]
+            },
+            {
+                "topCategory": "THEME",
+                "ids": [
+                    "UP4497-CUSA16596_00-UTH0000000007811"
+                ]
+            },
+            {
+                "topCategory": "GAME",
+                "ids": [
+                    "UP4497-PPSA03974_00-EXPANSION1B00000",
+                    "UP4497-PPSA03974_00-0000000000000CP1",
+                    "UP4497-CUSA16596_00-0000000000000004"
+                ]
+            }
+        ],
+        "titleIds": [
+            "CUSA24745_00",
+            "CUSA19365_00",
+            "CUSA16596_00",
+            "CUSA20476_00",
+            "CUSA25194_00",
+            "CUSA16582_00",
+            "PPSA04028_00",
+            "CUSA16496_00",
+            "CUSA16580_00",
+            "PPSA04026_00",
+            "CUSA16579_00",
+            "CUSA18278_00",
+            "CUSA16570_00",
+            "CUSA19364_00",
+            "CUSA16597_00",
+            "CUSA20477_00",
+            "CUSA25195_00",
+            "CUSA16581_00",
+            "PPSA04029_00",
+            "PPSA04027_00",
+            "CUSA18279_00",
+            "CUSA24949_00",
+            "PPSA03974_00"
+        ],
+        "country": "US",
+        "language": "en",
+        "type": "GAME",
+        "localizedName": {
+            "defaultLanguage": "en-US",
+            "metadata": {
+                "en-US": "Cyberpunk 2077"
+            }
+        },
+        "localizedDescriptions": {
+            "defaultLanguage": "en-US",
+            "metadata": {
+                "en-US": [
+                    {
+                        "desc": "Cyberpunk 2077 is an open-world, action-adventure RPG set in the megalopolis of Night City, where you play as a cyberpunk mercenary wrapped up in a do-or-die fight for survival. Upgraded with next-gen in mind and featuring free additional content, customize your character and playstyle as you take on jobs, build a reputation, and unlock upgrades. The relationships you forge and the choices you make will shape the story and the world around you. Legends are made here. What will yours be?<br/><br/>CREATE YOUR OWN CYBERPUNK<br/>Become an urban outlaw equipped with cybernetic enhancements and build your legend on the streets of Night City.<br/><br/>EXPLORE THE CITY OF THE FUTURE<br/>Night City is packed to the brim with things to do, places to see, and people to meet. And it’s up to you where to go, when to go, and how to get there. <br/><br/>BUILD YOUR LEGEND<br/>Go on daring adventures and build relationships with unforgettable characters whose fates are shaped by the choices you make.<br/><br/>EQUIPPED WITH NEXT-GEN FEATURES<br/>Immerse yourself in Night City like never before thanks to faster load times, improved visual and gameplay features, ray tracing and dynamic 4K support, and more. All part of a free upgrade for current owners of Cyberpunk 2077.<br/><br/>INCLUDES FREE ADDITIONAL CONTENT<br/>Get your hands on a haul of free items including new guns and melee weapons, as well as extra customization options and more.",
+                        "type": "LONG"
+                    },
+                    {
+                        "desc": "CD PROJEKT®, Cyberpunk®, Cyberpunk 2077® are registered trademarks of CD PROJEKT S.A. © 2020 CD PROJEKT S.A. All rights reserved. All other copyrights and trademarks are the property of their respective owners.",
+                        "type": "LEGAL"
+                    }
+                ]
+            }
+        },
+        "localizedPublisherName": {
+            "defaultLanguage": "en-US",
+            "metadata": {
+                "en-US": "CD PROJEKT RED S.A."
+            }
+        },
+        "defaultProduct": {
+            "id": "UP4497-PPSA03974_00-0000000000000CP1",
+            "conceptId": 234567,
+            "titleId": "PPSA03974_00",
+            "name": "Cyberpunk 2077",
+            "nameEn": "Cyberpunk 2077",
+            "phoneticPronunciation": "",
+            "spokenName": "",
+            "minimumAge": 17,
+            "type": "GAME.FULL_GAME",
+            "storeClassification": "GAME",
+            "storePrimaryClassification": "PREMIUM_GAME",
+            "storeSubClassification": "NA",
+            "storeDisplayClassification": "FULL_GAME",
+            "localizedStoreDisplayClassification": "Full Game",
+            "topCategory": "GAME",
+            "localizedTopCategory": "Game",
+            "edition": {
+                "name": "",
+                "nameEn": "",
+                "phoneticPronunciation": "",
+                "spokenName": "",
+                "type": "STANDARD",
+                "features": []
+            },
+            "isDefaultProduct": true,
+            "isBestSelling": false,
+            "descriptions": [
+                {
+                    "type": "LEGAL",
+                    "desc": "To play this game on PS5, your system may need to be updated to the latest system software. Although this game is playable on PS5, some features available on PS4 may be absent. See PlayStation.com/bc for more details.",
+                    "metadata": {
+                        "subType": "BC_DISCLOSURE"
+                    }
+                },
+                {
+                    "type": "LONG",
+                    "desc": "EDGERUNNERS 2 UPDATE — WELCOME BACK TO NIGHT CITY<br/>The free Edgerunners 2 Update (2.5) features fresh content tied directly to the new anime, alongside more ways to customize and show off your style. Take on a new quest set before Edgerunners 2 and unlock new gear from the anime itself. Change things up with the introduction of cross-platform mods, visit the city’s new Glamdocs to stylize your cyberware, discover the Dual Wielding playstyle, and much more!<br/><br/>Cyberpunk 2077 is an open-world, action-adventure RPG set in the megalopolis of Night City, where you play as a cyberpunk mercenary wrapped up in a do-or-die fight for survival. Upgraded with next-gen in mind and featuring free additional content, customize your character and playstyle as you take on jobs, build a reputation, and unlock upgrades. The relationships you forge and the choices you make will shape the story and the world around you. Legends are made here. What will yours be?<br/><br/>DISCOVER PLAYSTATION®5 PRO ENHANCEMENTS<br/>All PS5®Pro owners can now access a free update for their consoles and experience optimized performance, enhanced visual fidelity with PlayStation Spectral Super Resolution (PSSR), advanced ray tracing features, and more. The Night City experience can be tailored to players’ needs with three graphics modes: Performance, Ray Tracing, and Ray Tracing Pro.<br/><br/>CREATE YOUR OWN CYBERPUNK<br/>Become an urban outlaw equipped with cybernetic enhancements and build your legend on the streets of Night City.<br/><br/>EXPLORE THE CITY OF THE FUTURE<br/>Night City is packed to the brim with things to do, places to see, and people to meet. And it’s up to you where to go, when to go, and how to get there. <br/><br/>BUILD YOUR LEGEND<br/>Go on daring adventures and build relationships with unforgettable characters whose fates are shaped by the choices you make.<br/><br/>EQUIPPED WITH NEXT-GEN FEATURES<br/>Immerse yourself in Night City like never before thanks to faster load times, improved visual and gameplay features, ray tracing and dynamic 4K support, and more. <br/><br/>CLAIM EXCLUSIVE ITEMS<br/>Claim in-game swag & digital goodies inspired by CD PROJEKT RED games as part of the My Rewards program.<br/>"
+                },
+                {
+                    "type": "COMPATIBILITY_NOTICE",
+                    "desc": "Vibration function and trigger effect supported (DualSense wireless controller)<br/>1 players<br/>PS5 Pro Enhanced<br/>Remote Play supported"
+                },
+                {
+                    "type": "LEGAL",
+                    "desc": "<br><br>Online features require an account for PlayStation and are subject to terms of service and applicable privacy policy (playstation.com/Terms and playstation.com/legal/privacy-policy). <br><br>Software subject to license (us.playstation.com/softwarelicense). <br>",
+                    "metadata": {
+                        "downloadCloudFlag": "BOTH",
+                        "subType": "SCEA_TOS"
+                    }
+                },
+                {
+                    "type": "LEGAL",
+                    "desc": "<br>You can download and play this content on the main PS5 console associated with your account (through the “Console Sharing and Offline Play” setting) and on any other PS5 consoles when you login with your same account.<br>",
+                    "metadata": {
+                        "downloadCloudFlag": "DOWNLOAD",
+                        "subType": "SCEA_PS5_DRM"
+                    }
+                }
+            ],
+            "contentRating": {
+                "authority": "ESRB",
+                "description": "ESRB Mature",
+                "name": "ESRB_MATURE",
+                "url": "https://image.api.playstation.com/grc/images/ratings/hd/esrb/m.png",
+                "url4k": "https://image.api.playstation.com/grc/images/ratings/4k/esrb/m.png",
+                "descriptors": [
+                    {
+                        "description": "Blood and Gore",
+                        "name": "ESRB_BLOOD_AND_GORE"
+                    },
+                    {
+                        "description": "Intense Violence",
+                        "name": "ESRB_INTENSE_VIOLENCE"
+                    },
+                    {
+                        "description": "Nudity",
+                        "name": "ESRB_NUDITY"
+                    },
+                    {
+                        "description": "Strong Language",
+                        "name": "ESRB_STRONG_LANGUAGE"
+                    },
+                    {
+                        "description": "Strong Sexual Content",
+                        "name": "ESRB_STRONG_SEXUAL_CONTENT"
+                    },
+                    {
+                        "description": "Use of Drugs and Alcohol",
+                        "name": "ESRB_USE_OF_DRUGS_AND_ALCOHOL"
+                    }
+                ],
+                "interactiveElements": []
+            },
+            "media": {
+                "videos": [
+                    {
+                        "id": "11999194",
+                        "url": "https://vulcan.dl.playstation.net/img/rnd/202610/2716/30f758938d83fe160dac33ffd5546dd0df97340458bb8417.mp4",
+                        "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/d7e57f44-96a2-44e5-9080-0ddc8c2b3773-mvql3ck8/master_avc.m3u8",
+                        "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/d7e57f44-96a2-44e5-9080-0ddc8c2b3773-mvql3ck8/master_hevc.m3u8",
+                        "posters": [
+                            "https://image.api.playstation.com/vulcan/img/rnd/202610/2716/b444a54e4db87b11eb97a305ea3d8adf944e6dced0b00438.jpg"
+                        ],
+                        "type": "PREVIEW"
+                    },
+                    {
+                        "id": "10406193",
+                        "url": "https://vulcan.dl.playstation.net/img/rnd/202202/1613/QkMuinH2s6kopjYfr58SIgxy.mp4",
+                        "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/0dadbd6d-b0a7-411c-ae4d-fa6f7ec07987-kzpbot0r/master_avc.m3u8",
+                        "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/0dadbd6d-b0a7-411c-ae4d-fa6f7ec07987-kzpbot0r/master_hevc.m3u8",
+                        "posters": [
+                            "https://image.api.playstation.com/vulcan/img/rnd/202202/1613/WWVh8WmuJBnYYz8SpLfJ2ixG.png"
+                        ],
+                        "type": "PREVIEW"
+                    },
+                    {
+                        "id": "10536957",
+                        "url": "https://vulcan.dl.playstation.net/img/rnd/202209/0616/zHOn419RbpUBh67KAduKWSCz.mp4",
+                        "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/eb528b9a-2b6c-48c8-9304-8a0877d10de3-l7q1duca/master_avc.m3u8",
+                        "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/eb528b9a-2b6c-48c8-9304-8a0877d10de3-l7q1duca/master_hevc.m3u8",
+                        "posters": [
+                            "https://image.api.playstation.com/vulcan/img/rnd/202209/0616/jNhrBTAMcDBe8RKgiacfUZo2.png"
+                        ],
+                        "type": "PREVIEW"
+                    },
+                    {
+                        "id": "10859346",
+                        "url": "https://vulcan.dl.playstation.net/img/rnd/202310/2414/7b17b9b6d130b7a9e6bdb740f28bb8c48974d33921dbc741.mp4",
+                        "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/6d23c7ee-79b0-4abe-af80-8d74d466a41d-lo420z5t/master_avc.m3u8",
+                        "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/6d23c7ee-79b0-4abe-af80-8d74d466a41d-lo420z5t/master_hevc.m3u8",
+                        "posters": [
+                            "https://image.api.playstation.com/vulcan/img/rnd/202310/2414/f207937eb729260865b9d0c2425e45a51fe6a95fb95a29b5.png"
+                        ],
+                        "type": "PREVIEW"
+                    },
+                    {
+                        "id": "10859354",
+                        "url": "https://vulcan.dl.playstation.net/img/rnd/202310/2414/9cc6e679ba3231244b67bb57d498437bb628013f6da66e72.mp4",
+                        "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/0e0697c0-35f7-4132-9451-08606ff1b3d9-lo420z7m/master_avc.m3u8",
+                        "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/0e0697c0-35f7-4132-9451-08606ff1b3d9-lo420z7m/master_hevc.m3u8",
+                        "posters": [
+                            "https://image.api.playstation.com/vulcan/img/rnd/202310/2414/eab92098f34ba3589363d31293854e2530f7bb3a99622db4.png"
+                        ],
+                        "type": "PREVIEW"
+                    },
+                    {
+                        "id": "10859769",
+                        "url": "https://vulcan.dl.playstation.net/img/rnd/202310/2414/72d8170a4c5fef68ec5a78d14e87e7a9965efc6d4e596384.mp4",
+                        "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/10ff5e56-3c9c-44e2-b2c4-965952fcfc47-lo4dln8c/master_avc.m3u8",
+                        "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/10ff5e56-3c9c-44e2-b2c4-965952fcfc47-lo4dln8c/master_hevc.m3u8",
+                        "posters": [
+                            "https://image.api.playstation.com/vulcan/img/rnd/202310/2414/3252c8e7cb246ccf0529cb9e3bdf69752152dadf9d40c15c.png"
+                        ],
+                        "type": "PREVIEW"
+                    },
+                    {
+                        "id": "10869910",
+                        "url": "https://vulcan.dl.playstation.net/img/rnd/202311/0610/838a126a8a904f03492b9973168e710c3004280ad83ee324.mp4",
+                        "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/6273fb10-76e3-436e-8eb4-63df1434cd1f-lompe7a6/master_avc.m3u8",
+                        "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/6273fb10-76e3-436e-8eb4-63df1434cd1f-lompe7a6/master_hevc.m3u8",
+                        "posters": [
+                            "https://image.api.playstation.com/vulcan/img/rnd/202311/2213/08e3e83a9130504df02c1c11045c6c4017600ba5f62ad728.jpg"
+                        ],
+                        "type": "PREVIEW"
+                    },
+                    {
+                        "id": "10884190",
+                        "url": "https://vulcan.dl.playstation.net/img/rnd/202311/2213/a11eb183471c0bb0bfc3b59ba0c76849301f017fdc888fa2.mp4",
+                        "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/2030d001-092e-40f7-a2a8-499da5dbeae8-lp9ofvd4/master_avc.m3u8",
+                        "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/2030d001-092e-40f7-a2a8-499da5dbeae8-lp9ofvd4/master_hevc.m3u8",
+                        "posters": [
+                            "https://image.api.playstation.com/vulcan/img/rnd/202311/2213/3ebe684c25f6090cb0c309216616d9e1b7307706d5512b67.png"
+                        ],
+                        "type": "PREVIEW"
+                    },
+                    {
+                        "id": "10899917",
+                        "url": "https://vulcan.dl.playstation.net/img/rnd/202312/0713/a5ecfca3d1522f30b568054106e6a09fb59d5516f2c04b4d.mp4",
+                        "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/ea93b672-66e4-42b2-9d52-80ac1d374d18-lpv0xoxa/master_avc.m3u8",
+                        "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/ea93b672-66e4-42b2-9d52-80ac1d374d18-lpv0xoxa/master_hevc.m3u8",
+                        "posters": [
+                            "https://image.api.playstation.com/vulcan/img/rnd/202312/0713/268b378ff8a538efca0ff7a9054ef460926bbe062c5a5b0a.png"
+                        ],
+                        "type": "PREVIEW"
+                    },
+                    {
+                        "id": "11755888",
+                        "url": "https://vulcan.dl.playstation.net/img/rnd/202604/0813/358e9005f5184708698360874a51b84e0872ad6d1d447801.mp4",
+                        "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/dc55d158-4367-41fd-93fe-62c2602da961-mnhdwbap/master_avc.m3u8",
+                        "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/dc55d158-4367-41fd-93fe-62c2602da961-mnhdwbap/master_hevc.m3u8",
+                        "posters": [
+                            "https://image.api.playstation.com/vulcan/img/rnd/202604/0813/41b03bfe49578c0ce2706ecb902c90391e40a10cf3194149.png"
+                        ],
+                        "type": "PREVIEW"
+                    }
+                ],
+                "images": [
+                    {
+                        "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1015/blUvStfX95h8t5S4aO3pwebk.png",
+                        "type": "BACKGROUND",
+                        "metadata": {}
+                    },
+                    {
+                        "url": "https://image.api.playstation.com/vulcan/ap/rnd/202111/3013/bxSj4jO0KBqUgAbH3zuNjCje.jpg",
+                        "type": "EDITION_KEY_ART",
+                        "metadata": {}
+                    },
+                    {
+                        "url": "https://image.api.playstation.com/vulcan/ap/rnd/202111/3013/2tW2zf7n8wwwWXZO9dAQMVu5.png",
+                        "type": "FOUR_BY_THREE_BANNER",
+                        "metadata": {}
+                    },
+                    {
+                        "url": "https://image.api.playstation.com/vulcan/ap/rnd/202111/3013/UjQ1pWQiHwymgQQ6q4pWQkMC.png",
+                        "type": "GAMEHUB_COVER_ART",
+                        "metadata": {}
+                    },
+                    {
+                        "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/0913/qgDbP1DMWVHuBJTj7bHIkPJU.png",
+                        "type": "LOGO",
+                        "metadata": {}
+                    },
+                    {
+                        "url": "https://image.api.playstation.com/vulcan/ap/rnd/202111/3013/6bAF2VVEamgKclalI0oBnoAe.jpg",
+                        "type": "PORTRAIT_BANNER",
+                        "metadata": {}
+                    },
+                    {
+                        "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/To8WFTjfrMQtrX63D0GoCNRj.jpg",
+                        "type": "SCREENSHOT",
+                        "metadata": {}
+                    },
+                    {
+                        "url": "https://image.api.playstation.com/vulcan/ap/rnd/202610/2714/c1f53dcd296f92469a8dc70b91e52a4e545e28a8e231a053.jpg",
+                        "type": "SCREENSHOT",
+                        "metadata": {}
+                    },
+                    {
+                        "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/SWnz126faKV0CbPOVzCk2R3M.jpg",
+                        "type": "SCREENSHOT",
+                        "metadata": {}
+                    },
+                    {
+                        "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/M3epuOiFxwBW8g3p8JQzUgwr.jpg",
+                        "type": "SCREENSHOT",
+                        "metadata": {}
+                    },
+                    {
+                        "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/cEaFSSbQCTgZsNJf0ckbN2fG.jpg",
+                        "type": "SCREENSHOT",
+                        "metadata": {}
+                    },
+                    {
+                        "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/PT2qWfNzcGncIlTB0SlzFYY9.jpg",
+                        "type": "SCREENSHOT",
+                        "metadata": {}
+                    },
+                    {
+                        "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/3XOeBDOHYRcdv2y0m1EeWS70.jpg",
+                        "type": "SCREENSHOT",
+                        "metadata": {}
+                    },
+                    {
+                        "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/pSZ3EObiJxWTIUN7ICFk7ASb.jpg",
+                        "type": "SCREENSHOT",
+                        "metadata": {}
+                    },
+                    {
+                        "url": "https://image.api.playstation.com/vulcan/ap/rnd/202412/1712/4afa4359de58e6c1fe2509b0bf19c3dded734f5d9f7be0ed.jpeg",
+                        "type": "SCREENSHOT",
+                        "metadata": {}
+                    },
+                    {
+                        "url": "https://image.api.playstation.com/vulcan/ap/rnd/202412/1712/a78f616bbf7a7e7617dade905c1c996579b8efcd68680e93.jpeg",
+                        "type": "SCREENSHOT",
+                        "metadata": {}
+                    },
+                    {
+                        "url": "https://image.api.playstation.com/vulcan/ap/rnd/202111/3013/cKZ4tKNFj9C00giTzYtH8PF1.png",
+                        "type": "MASTER",
+                        "metadata": {}
+                    }
+                ]
+            },
+            "genres": [
+                "UNIQUE"
+            ],
+            "localizedGenres": [
+                {
+                    "value": "Unique",
+                    "type": "UNIQUE"
+                }
+            ],
+            "subGenres": [
+                "N/A"
+            ],
+            "localizedSubGenres": [
+                {
+                    "value": "NA",
+                    "type": "N/A"
+                }
+            ],
+            "releaseDate": "2022-02-15T16:00:00Z",
+            "localizedReleaseDate": "02/15/2022",
+            "synonyms": "Cyberpunk,Night City,cyber punk,Edgerunners,Mercenary,CD PROJEKT RED,Johnny Silverhand",
+            "acronyms": "CP2077,CP77,CP,RPG,CDPR",
+            "isRecommendableOnStore": true,
+            "isSearchableOnStore": true,
+            "isInGameStore": false,
+            "isPlaystationStore": true,
+            "isPlatformRepresentative": true,
+            "isConsumable": false,
+            "leadPublisherName": "CD PROJEKT RED S.A.",
+            "marketingStories": [],
+            "compatibilityNotices": [
+                {
+                    "type": "NO_OF_PLAYERS",
+                    "value": 1
+                },
+                {
+                    "type": "REMOTE_PLAY_SUPPORTED",
+                    "value": true
+                },
+                {
+                    "type": "PS5_VIBRATION",
+                    "value": "OPTIONAL",
+                    "targetPlatforms": [
+                        "PS5"
+                    ]
+                },
+                {
+                    "type": "PS5_TRIGGER_EFFECT",
+                    "value": "OPTIONAL",
+                    "targetPlatforms": [
+                        "PS5"
+                    ]
+                },
+                {
+                    "type": "GAME_HELP_SUPPORTED",
+                    "value": true,
+                    "targetPlatforms": [
+                        "PS5"
+                    ]
+                },
+                {
+                    "type": "GRAPHICS_ENHANCED",
+                    "value": true,
+                    "targetPlatforms": [
+                        "PS5"
+                    ]
+                },
+                {
+                    "type": "STREAMING_SUPPORTED",
+                    "value": "ENABLED",
+                    "targetPlatforms": [
+                        "PS5",
+                        "DWC"
+                    ]
+                }
+            ],
+            "accessibilityNotices": [
+                {
+                    "type": "CLEAR_TEXT",
+                    "value": true,
+                    "group": "VISUALS"
+                },
+                {
+                    "type": "LARGE_TEXT",
+                    "value": true,
+                    "group": "VISUALS"
+                },
+                {
+                    "type": "COLOR_ALTERNATIVES",
+                    "value": true,
+                    "group": "VISUALS"
+                },
+                {
+                    "type": "VISUAL_COMFORT",
+                    "value": "ADVANCED",
+                    "group": "VISUALS"
+                },
+                {
+                    "type": "VOLUME_CONTROLS",
+                    "value": true,
+                    "group": "AUDIO"
+                },
+                {
+                    "type": "THREE_D_AUDIO",
+                    "value": true,
+                    "group": "AUDIO"
+                },
+                {
+                    "type": "SUBTITLES",
+                    "value": "ADVANCED",
+                    "group": "SUBTITLES_AND_CAPTIONS"
+                },
+                {
+                    "type": "CLEAR_SUBTITLES",
+                    "value": true,
+                    "group": "SUBTITLES_AND_CAPTIONS"
+                },
+                {
+                    "type": "LARGE_SUBTITLES",
+                    "value": true,
+                    "group": "SUBTITLES_AND_CAPTIONS"
+                },
+                {
+                    "type": "CONTROLLER_REMAPPING",
+                    "value": "BASIC",
+                    "group": "CONTROLS"
+                },
+                {
+                    "type": "ADJUSTABLE_STICK_SENSITIVITY",
+                    "value": "BASIC",
+                    "group": "CONTROLS"
+                },
+                {
+                    "type": "ADJUSTABLE_STICK_INVERSION",
+                    "value": "BASIC",
+                    "group": "CONTROLS"
+                },
+                {
+                    "type": "PLAYABLE_WITHOUT_RAPID_BUTTON_PRESSES",
+                    "value": true,
+                    "group": "CONTROLS"
+                },
+                {
+                    "type": "PLAYABLE_WITHOUT_SIMULTANEOUS_BUTTON_PRESSES",
+                    "value": true,
+                    "group": "CONTROLS"
+                },
+                {
+                    "type": "PLAYABLE_WITHOUT_MOTION_CONTROLS",
+                    "value": true,
+                    "group": "CONTROLS"
+                },
+                {
+                    "type": "PLAYABLE_WITHOUT_TOUCH_CONTROLS",
+                    "value": true,
+                    "group": "CONTROLS"
+                },
+                {
+                    "type": "PLAYABLE_WITHOUT_CONTROLLER_VIBRATION",
+                    "value": true,
+                    "group": "CONTROLS"
+                },
+                {
+                    "type": "PLAYABLE_WITHOUT_ADAPTIVE_TRIGGER_EFFECT",
+                    "value": true,
+                    "targetPlatforms": [
+                        "PS5",
+                        "PSPC"
+                    ],
+                    "group": "CONTROLS"
+                },
+                {
+                    "type": "ADJUSTABLE_DIFFICULTY",
+                    "value": "BASIC",
+                    "group": "GAMEPLAY"
+                },
+                {
+                    "type": "CONTROL_REMINDERS",
+                    "value": true,
+                    "group": "GAMEPLAY"
+                },
+                {
+                    "type": "GAME_PAUSING",
+                    "value": true,
+                    "group": "GAMEPLAY"
+                },
+                {
+                    "type": "MANUAL_SAVING",
+                    "value": true,
+                    "group": "GAMEPLAY"
+                }
+            ],
+            "privacyPolicy": "http://cyberpunk.net/user-agreement, https://regulations.cdprojektred.com/privacy_policy",
+            "storeFronts": [
+                "PS5",
+                "WEB_STORE"
+            ],
+            "supportedStoreFronts": [
+                "PS5",
+                "WEB_STORE"
+            ],
+            "revisionIds": {},
+            "targetPlatforms": [
+                "PS4",
+                "PS5"
+            ],
+            "skus": [
+                {
+                    "id": "UP4497-PPSA03974_00-0000000000000CP1-U001",
+                    "displayPrice": "$49.99",
+                    "price": 4999,
+                    "eligibilities": [],
+                    "type": "STANDARD",
+                    "name": "Game",
+                    "entitlements": [
+                        {
+                            "id": "UP4497-CUSA16596_00-0000000000000004",
+                            "name": "Cyberpunk 2077",
+                            "applicationType": "PAID_STANDALONE_FULL_APP",
+                            "packageType": "PS4GD",
+                            "preorderPlaceholderFlag": false,
+                            "type": "UNIFIED",
+                            "subType": "REGULAR",
+                            "spokenLanguages": [
+                                "en",
+                                "fr",
+                                "pt_BR"
+                            ],
+                            "screenLanguages": [
+                                "es",
+                                "fr",
+                                "pl",
+                                "pt_BR",
+                                "en"
+                            ],
+                            "packages": [
+                                {
+                                    "playablePlatform": "PS4",
+                                    "size": 63895502848
+                                }
+                            ],
+                            "conceptId": 234567,
+                            "featureType": "FULL_GAME"
+                        },
+                        {
+                            "id": "UP4497-PPSA03974_00-0000000000000CP1",
+                            "name": "Cyberpunk 2077",
+                            "applicationType": "UPGRADABLE",
+                            "packageType": "PSGD",
+                            "preorderPlaceholderFlag": false,
+                            "type": "UNIFIED",
+                            "subType": "REGULAR",
+                            "spokenLanguages": [
+                                "en",
+                                "fr",
+                                "pl",
+                                "pt_BR",
+                                "es"
+                            ],
+                            "screenLanguages": [
+                                "es",
+                                "fr",
+                                "pl",
+                                "pt_BR",
+                                "en",
+                                "es_MX"
+                            ],
+                            "packages": [
+                                {
+                                    "playablePlatform": "PS5",
+                                    "size": 105255862272
+                                }
+                            ],
+                            "streamingSupported": true,
+                            "conceptId": 234567,
+                            "featureType": "FULL_GAME"
+                        }
+                    ],
+                    "chargeImmediatelyFlag": false,
+                    "storeFronts": [
+                        "PS5",
+                        "WEB_STORE"
+                    ],
+                    "supportedStoreFronts": [
+                        "PS5",
+                        "WEB_STORE"
+                    ],
+                    "contentCollections": [
+                        {
+                            "id": "SUB001-SUBC00002_00-7CMQKDWFK0KWV63Z",
+                            "branding": "PS_PLUS_DOWNLOAD",
+                            "isStreamable": false,
+                            "isDownloadable": true,
+                            "startDate": "2025-07-09T15:30:00Z",
+                            "benefitAccess": [
+                                {
+                                    "benefitPlanId": "SUB001-SUBC00001_00-CMS9ADD4PT9IXKZ6",
+                                    "componentId": "2056982A-0506-473C-96E8-EFE8E5DF9D94"
+                                },
+                                {
+                                    "benefitPlanId": "SUB001-SUBC00001_00-ES8GBRU608OUWAU9",
+                                    "componentId": "DA9EC4B7-B133-4584-B702-90D180A6339E"
+                                },
+                                {
+                                    "benefitPlanId": "SUB001-SUBC00001_00-LSZ6M3WST64PVQ6Y",
+                                    "componentId": "F9A09989-2330-4B01-A815-F4BA2F0E7011"
+                                },
+                                {
+                                    "benefitPlanId": "SUB001-SUBC00001_00-V1S3OGDR05QFMFPP",
+                                    "componentId": "49AAD120-6A4A-4EF7-B0C6-25DAE0CC50DF"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "SUB001-SUBC00002_00-PGZYZ0BHJBQRYEM6",
+                            "branding": "PS_PLUS_STREAM_PS5",
+                            "isStreamable": true,
+                            "isDownloadable": true,
+                            "startDate": "2025-07-09T15:30:00Z",
+                            "benefitAccess": [
+                                {
+                                    "benefitPlanId": "SUB001-SUBC00001_00-CMS9ADD4PT9IXKZ6",
+                                    "componentId": "2056982A-0506-473C-96E8-EFE8E5DF9D94"
+                                },
+                                {
+                                    "benefitPlanId": "SUB001-SUBC00001_00-V1S3OGDR05QFMFPP",
+                                    "componentId": "49AAD120-6A4A-4EF7-B0C6-25DAE0CC50DF"
+                                }
+                            ]
+                        }
+                    ],
+                    "lowestRecentPrice": {
+                        "numberOfDays": 30,
+                        "price": 4999
+                    }
+                },
+                {
+                    "id": "UP4497-PPSA03974_00-0000000000000CP1-U003",
+                    "displayPrice": "Free",
+                    "price": 0,
+                    "eligibilities": [],
+                    "type": "STANDARD",
+                    "name": "Game",
+                    "entitlements": [
+                        {
+                            "id": "UP4497-PPSA03974_00-0000000000000CP1",
+                            "name": "Cyberpunk 2077",
+                            "applicationType": "UPGRADABLE",
+                            "packageType": "PSGD",
+                            "preorderPlaceholderFlag": false,
+                            "type": "UNIFIED",
+                            "subType": "REGULAR",
+                            "spokenLanguages": [
+                                "en",
+                                "fr",
+                                "pl",
+                                "pt_BR",
+                                "es"
+                            ],
+                            "screenLanguages": [
+                                "es",
+                                "fr",
+                                "pl",
+                                "pt_BR",
+                                "en",
+                                "es_MX"
+                            ],
+                            "packages": [
+                                {
+                                    "playablePlatform": "PS5",
+                                    "size": 105255862272
+                                }
+                            ],
+                            "streamingSupported": true,
+                            "conceptId": 234567,
+                            "featureType": "DISC_REQUIRED",
+                            "upgradableTitleIds": [
+                                "CUSA16596_00"
+                            ],
+                            "upgradableMdids": [
+                                "CUSA16596"
+                            ]
+                        }
+                    ],
+                    "chargeImmediatelyFlag": false,
+                    "storeFronts": [
+                        "PS5"
+                    ],
+                    "supportedStoreFronts": [
+                        "PS5"
+                    ],
+                    "lowestRecentPrice": {
+                        "numberOfDays": 30,
+                        "price": 0
+                    }
+                }
+            ],
+            "offers": {
+                "osls": [
+                    "{\"metadata\":{\"id\":\"OFFER-UPGRADE-CUSA16596_00-SIEA-FREE\",\"schemaVersion\":\"1.1.1\",\"modified\":\"2022-02-04T17:20:52.901153Z\",\"financeKeyId\":\"13204931\",\"campaignId\":\"CAMP-SCEA-00972931\",\"start\":\"2020-10-01T00:00:00Z\",\"display\":{\"branding\":\"UPGRADE\"}},\"qualification\":{\"criteria\":{\"ownsEntitlement\":{\"id\":\"UP4497-CUSA16596_00-0000000000000004\",\"retentionPolicy\":\"NONE\",\"featureType\":\"FULL\",\"infiniteDuration\":true}}},\"content\":{\"excludes\":[],\"includes\":[]},\"reward\":{\"itemReward\":{\"discount\":{\"percent\":{\"retail\":100,\"wholesale\":null}}},\"priority\":10,\"bias\":10,\"publisherFunded\":null}}",
+                    "{\"metadata\":{\"id\":\"SUB001-SUBC00002_00-7CMQKDWFK0KWV63Z\",\"schemaVersion\":\"1.0.21\",\"modified\":\"2026-12-14T16:37:15.563Z\",\"financeKeyId\":\"13226051\",\"start\":\"2020-02-06T00:00:00Z\",\"exclusive\":false,\"durationOverrideType\":5,\"display\":{\"branding\":\"PS_PLUS_DOWNLOAD\",\"details\":{\"en_US\":{\"name\":\"Game Catalog\",\"images\":[{\"url\":\"https://vulcan.dl.playstation.net/img/rnd/202412/1110/8a34b3ec2280ef12efe3e2abeb500868f73f3812a8702e69.png\",\"type\":11},{\"url\":\"https://vulcan.dl.playstation.net/img/rnd/202507/0611/8cc0d5df3c6eb913cfee9a99579858b8657753807b1a940c.png\",\"type\":11},{\"url\":\"https://vulcan.dl.playstation.net/img/rnd/202507/0710/32ccc451a558ebd93fc92c3d262b1f26520aa498fe8ee4d8.png\",\"type\":10}]}}}},\"qualification\":{\"criteria\":{\"entitledTo\":\"SUB001-SUBC00002_00-7CMQKDWFK0KWV63Z\"}},\"content\":{\"excludes\":[],\"includes\":[]},\"reward\":{\"itemReward\":{\"discount\":{\"percent\":{\"retail\":100,\"wholesale\":null}}},\"bias\":35,\"publisherFunded\":null}}",
+                    "{\"metadata\":{\"id\":\"SUB001-SUBC00002_00-PGZYZ0BHJBQRYEM6\",\"schemaVersion\":\"1.0.21\",\"modified\":\"2026-12-15T15:58:50.736Z\",\"financeKeyId\":\"13064319\",\"start\":\"2020-11-19T05:00:00Z\",\"exclusive\":false,\"durationOverrideType\":5,\"display\":{\"branding\":\"PS_PLUS_STREAM_PS5\",\"details\":{\"en_US\":{\"name\":\"Cloud Streaming\",\"images\":[{\"url\":\"https://vulcan.dl.playstation.net/img/rnd/202412/1111/78b66d9886f2d18de48cdb50f07c713a0236f09dd527ccde.png\",\"type\":11},{\"url\":\"https://vulcan.dl.playstation.net/img/rnd/202507/0612/25df35236e2fa6243dbcec0d54d1b2472de6ff000d0261e0.png\",\"type\":11},{\"url\":\"https://vulcan.dl.playstation.net/img/rnd/202507/0710/27e7e5fd3653192fd7e98c70ba8b445db3ef082ae5110c98.png\",\"type\":10}]}}}},\"qualification\":{\"anyOfPlatforms\":[\"PS5\",\"DWC\",\"PSPORTAL\"],\"criteria\":{\"entitledTo\":\"SUB001-SUBC00002_00-PGZYZ0BHJBQRYEM6\"}},\"content\":{\"excludes\":[],\"includes\":[]},\"reward\":{\"itemReward\":{\"discount\":{\"percent\":{\"retail\":100,\"wholesale\":null}}},\"bias\":10,\"publisherFunded\":null}}"
+                ],
+                "skuRelevancy": [
+                    {
+                        "skuId": "UP4497-PPSA03974_00-0000000000000CP1-U001",
+                        "offerAvailability": [
+                            {
+                                "offerId": "OFFER-UPGRADE-CUSA16596_00-SIEA-FREE",
+                                "startDate": "2020-10-01T00:00:00Z"
+                            },
+                            {
+                                "offerId": "SUB001-SUBC00002_00-7CMQKDWFK0KWV63Z",
+                                "startDate": "2025-07-09T15:30:00Z"
+                            },
+                            {
+                                "offerId": "SUB001-SUBC00002_00-PGZYZ0BHJBQRYEM6",
+                                "startDate": "2025-07-09T15:30:00Z"
+                            }
+                        ]
+                    },
+                    {
+                        "skuId": "UP4497-PPSA03974_00-0000000000000CP1-U003",
+                        "offerAvailability": []
+                    }
+                ]
+            },
+            "starRating": {
+                "total": "236924",
+                "score": "4.55",
+                "count": [
+                    {
+                        "score": 1,
+                        "count": 14571
+                    },
+                    {
+                        "score": 2,
+                        "count": 4261
+                    },
+                    {
+                        "score": 3,
+                        "count": 7146
+                    },
+                    {
+                        "score": 4,
+                        "count": 21892
+                    },
+                    {
+                        "score": 5,
+                        "count": 189054
+                    }
+                ]
+            },
+            "isTrending": false,
+            "contentTypeId": 1,
+            "firstPrice": {
+                "startDate": "2022-01-28T00:00:00Z",
+                "endDate": "2022-02-15T00:00:00Z",
+                "price": 4999,
+                "currency": "USD"
+            }
+        },
+        "genres": [
+            "ROLE_PLAYING_GAMES"
+        ],
+        "localizedGenres": [
+            {
+                "value": "Role Playing Games",
+                "type": "ROLE_PLAYING_GAMES"
+            }
+        ],
+        "subGenres": [
+            "N/A"
+        ],
+        "localizedSubGenres": [
+            {
+                "value": "NA",
+                "type": "N/A"
+            }
+        ],
+        "minimumAge": 17,
+        "releaseDate": {
+            "date": "2020-12-10T06:00:00Z",
+            "localizedDate": "12/10/2020",
+            "type": "DAY_MONTH_YEAR"
+        },
+        "synonyms": "Cyberpunk,Cyberpunk 2077,CP2077,CP77,2077,RPG,video game,FPP,cd projekt,cd projekt red",
+        "isRecommendableOnStore": true,
+        "isSearchableOnStore": true,
+        "storeFronts": [
+            "PS5",
+            "WEB_STORE",
+            "PS4"
+        ],
+        "supportedStoreFronts": [
+            "PS5",
+            "WEB_STORE",
+            "PS4"
+        ],
+        "marketingStories": [],
+        "compatibilityNotices": [
+            {
+                "type": "NO_OF_PLAYERS",
+                "value": 1
+            },
+            {
+                "type": "PS5_VIBRATION",
+                "value": "OPTIONAL",
+                "targetPlatforms": [
+                    "PS5"
+                ]
+            },
+            {
+                "type": "PS5_TRIGGER_EFFECT",
+                "value": "OPTIONAL",
+                "targetPlatforms": [
+                    "PS5"
+                ]
+            },
+            {
+                "type": "GAME_HELP_SUPPORTED",
+                "value": true,
+                "targetPlatforms": [
+                    "PS5"
+                ]
+            },
+            {
+                "type": "GRAPHICS_ENHANCED",
+                "value": true,
+                "targetPlatforms": [
+                    "PS5"
+                ]
+            },
+            {
+                "type": "STREAMING_SUPPORTED",
+                "value": "ENABLED",
+                "targetPlatforms": [
+                    "PS5",
+                    "DWC"
+                ]
+            }
+        ],
+        "privacyPolicy": "http://cyberpunk.net/user-agreement",
+        "localizedPrivacyPolicy": {
+            "defaultLanguage": "en-US",
+            "metadata": {
+                "en-US": "http://cyberpunk.net/user-agreement"
+            }
+        },
+        "localizedMedia": {
+            "defaultLanguage": "en-US",
+            "metadata": {
+                "en-US": {
+                    "videos": [
+                        {
+                            "id": "18",
+                            "url": "https://vulcan.dl.playstation.net/img/rnd/202012/0315/c0oODh1ZVMGnVti4A2wm5ZQn.mp4",
+                            "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/5019604b-03f0-4618-b7a5-df501df16c36-ki03zck5/master_avc.m3u8",
+                            "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/5019604b-03f0-4618-b7a5-df501df16c36-ki03zck5/master_hevc.m3u8",
+                            "posters": [
+                                "https://image.api.playstation.com/vulcan/img/rnd/202012/0315/7Gf6j9CyjYlCQoRIZAbh20zr.png"
+                            ],
+                            "type": "PREVIEW"
+                        },
+                        {
+                            "id": "11",
+                            "url": "https://vulcan.dl.playstation.net/img/rnd/202012/0820/3CFnppXls8PiPY1VwfTtcaiq.mp4",
+                            "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/2e47be44-56db-4e6b-a991-28fa5151f129-ki8wwstx/master_avc.m3u8",
+                            "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/2e47be44-56db-4e6b-a991-28fa5151f129-ki8wwstx/master_hevc.m3u8",
+                            "posters": [
+                                "https://image.api.playstation.com/vulcan/img/rnd/202012/0820/EivAmzNsWlSnmsKhNIjCVoOL.png"
+                            ],
+                            "type": "PREVIEW"
+                        },
+                        {
+                            "id": "36",
+                            "url": "https://vulcan.dl.playstation.net/img/rnd/202106/1413/Sj24JLaappdxS43qfqMsaucB.mp4",
+                            "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/757c9464-80b8-47ef-ab83-f3df7da93c22-kk3s168y/master_avc.m3u8",
+                            "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/757c9464-80b8-47ef-ab83-f3df7da93c22-kk3s168y/master_hevc.m3u8",
+                            "posters": [
+                                "https://image.api.playstation.com/vulcan/img/rnd/202106/1413/JLprLS7ddqwLoFAp2yPZNXqc.png"
+                            ],
+                            "type": "PREVIEW"
+                        },
+                        {
+                            "id": "32",
+                            "url": "https://vulcan.dl.playstation.net/img/rnd/202106/1413/kZ6i1bHmmEf6xZlx7dt17YqM.mp4",
+                            "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/0161f457-3388-4727-a69e-836872a5adf1-kk3sdywu/master_avc.m3u8",
+                            "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/0161f457-3388-4727-a69e-836872a5adf1-kk3sdywu/master_hevc.m3u8",
+                            "posters": [
+                                "https://image.api.playstation.com/vulcan/img/rnd/202106/1413/qkMO4NHKB3vHPCs0D1t0E6t2.png"
+                            ],
+                            "type": "PREVIEW"
+                        },
+                        {
+                            "id": "28",
+                            "url": "https://vulcan.dl.playstation.net/img/rnd/202106/1413/OcOsbgVpypYIZ1M0uXwIpMge.mp4",
+                            "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/8841139f-f2bb-4207-8454-a5c3197d0e67-kk3u2ep1/master_avc.m3u8",
+                            "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/8841139f-f2bb-4207-8454-a5c3197d0e67-kk3u2ep1/master_hevc.m3u8",
+                            "posters": [
+                                "https://image.api.playstation.com/vulcan/img/rnd/202106/1413/KzKntj9GxO8NGe9H1n6PxQO3.png"
+                            ],
+                            "type": "PREVIEW"
+                        },
+                        {
+                            "id": "22",
+                            "url": "https://vulcan.dl.playstation.net/img/rnd/202604/0813/358e9005f5184708698360874a51b84e0872ad6d1d447801.mp4",
+                            "hlsUrl": "https://vulcan.dl.playstation.net/ap/bm/dc55d158-4367-41fd-93fe-62c2602da961-mnhdwbap/master_avc.m3u8",
+                            "hlsUrl4k": "https://vulcan.dl.playstation.net/ap/bm/dc55d158-4367-41fd-93fe-62c2602da961-mnhdwbap/master_hevc.m3u8",
+                            "posters": [
+                                "https://image.api.playstation.com/vulcan/img/rnd/202604/0813/41b03bfe49578c0ce2706ecb902c90391e40a10cf3194149.png"
+                            ],
+                            "type": "PREVIEW"
+                        }
+                    ],
+                    "images": [
+                        {
+                            "url": "https://image.api.playstation.com/vulcan/ap/rnd/202011/0608/7rHcPDgdIe4B0cystJ5pVf73.png",
+                            "type": "BACKGROUND_LAYER_ART",
+                            "metadata": {}
+                        },
+                        {
+                            "url": "https://image.api.playstation.com/vulcan/ap/rnd/202111/3013/2tW2zf7n8wwwWXZO9dAQMVu5.png",
+                            "type": "FOUR_BY_THREE_BANNER",
+                            "metadata": {}
+                        },
+                        {
+                            "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1517/a1krxU0VRlOC3ULeUjeFGEcA.png",
+                            "type": "GAMEHUB_COVER_ART",
+                            "metadata": {}
+                        },
+                        {
+                            "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1517/ldpHpmae9XSwRe3BsItDlDty.png",
+                            "type": "HERO_CHARACTER",
+                            "metadata": {}
+                        },
+                        {
+                            "url": "https://image.api.playstation.com/vulcan/ap/rnd/202508/1310/9a4b01ab2ddd8b9d5d825ef44c5fe2051ccddb5cc7772332.png",
+                            "type": "LOGO",
+                            "metadata": {}
+                        },
+                        {
+                            "url": "https://image.api.playstation.com/vulcan/ap/rnd/202111/3013/6bAF2VVEamgKclalI0oBnoAe.jpg",
+                            "type": "PORTRAIT_BANNER",
+                            "metadata": {}
+                        },
+                        {
+                            "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/1IsdhYkL04bOKIx7YrntiJM0.jpg",
+                            "type": "SCREENSHOT",
+                            "metadata": {}
+                        },
+                        {
+                            "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/To8WFTjfrMQtrX63D0GoCNRj.jpg",
+                            "type": "SCREENSHOT",
+                            "metadata": {}
+                        },
+                        {
+                            "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/SWnz126faKV0CbPOVzCk2R3M.jpg",
+                            "type": "SCREENSHOT",
+                            "metadata": {}
+                        },
+                        {
+                            "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/cEaFSSbQCTgZsNJf0ckbN2fG.jpg",
+                            "type": "SCREENSHOT",
+                            "metadata": {}
+                        },
+                        {
+                            "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/PT2qWfNzcGncIlTB0SlzFYY9.jpg",
+                            "type": "SCREENSHOT",
+                            "metadata": {}
+                        },
+                        {
+                            "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/TFYFeWpzczM8OD0NH4VeqfWT.jpg",
+                            "type": "SCREENSHOT",
+                            "metadata": {}
+                        },
+                        {
+                            "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/M3epuOiFxwBW8g3p8JQzUgwr.jpg",
+                            "type": "SCREENSHOT",
+                            "metadata": {}
+                        },
+                        {
+                            "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/3XOeBDOHYRcdv2y0m1EeWS70.jpg",
+                            "type": "SCREENSHOT",
+                            "metadata": {}
+                        },
+                        {
+                            "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1514/pSZ3EObiJxWTIUN7ICFk7ASb.jpg",
+                            "type": "SCREENSHOT",
+                            "metadata": {}
+                        },
+                        {
+                            "url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/1517/UyPJCxbE3EoeLtUxjoFBnsD4.png",
+                            "type": "MASTER",
+                            "metadata": {}
+                        }
+                    ]
+                }
+            }
+        },
+        "revisionIds": {
+            "all": 1796918108174,
+            "self": 1796727756608
+        },
+        "contentRating": {
+            "authority": "ESRB",
+            "description": "ESRB Mature",
+            "name": "ESRB_MATURE",
+            "url": "https://cdn-a.sonyentertainmentnetwork.com/grc/images/ratings/hd/esrb/m.png",
+            "descriptors": [
+                {
+                    "description": "Blood and Gore",
+                    "name": "ESRB_BLOOD_AND_GORE"
+                },
+                {
+                    "description": "Intense Violence",
+                    "name": "ESRB_INTENSE_VIOLENCE"
+                },
+                {
+                    "description": "Nudity",
+                    "name": "ESRB_NUDITY"
+                },
+                {
+                    "description": "Strong Language",
+                    "name": "ESRB_STRONG_LANGUAGE"
+                },
+                {
+                    "description": "Strong Sexual Content",
+                    "name": "ESRB_STRONG_SEXUAL_CONTENT"
+                },
+                {
+                    "description": "Use of Drugs and Alcohol",
+                    "name": "ESRB_USE_OF_DRUGS_AND_ALCOHOL"
+                }
+            ],
+            "interactiveElements": []
+        },
+        "starRating": {
+            "total": "236924",
+            "score": "4.55",
+            "count": [
+                {
+                    "score": 1,
+                    "count": 14571
+                },
+                {
+                    "score": 2,
+                    "count": 4261
+                },
+                {
+                    "score": 3,
+                    "count": 7146
+                },
+                {
+                    "score": 4,
+                    "count": 21892
+                },
+                {
+                    "score": 5,
+                    "count": 189054
+                }
+            ]
+        }
+    }
+]

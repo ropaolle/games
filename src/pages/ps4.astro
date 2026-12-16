@@ -16,6 +16,10 @@ const games = ps4GameData.map((game) => ({
   src: gallery[`../assets/images/ps4/${game.id}.webp`]?.src,
 }));
 
+// const ids = games.map(game => game.id)
+// console.log(JSON.stringify(ids))
+// process.stdout.write(JSON.stringify(ids) + '\n');
+
 const totalSize = getTotalSize(games);
 
 const getSize = (g: typeof games, backupDest: string) => getTotalSize(g.filter(({ backup }) => backup === backupDest));
