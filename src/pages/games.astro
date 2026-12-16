@@ -29,7 +29,7 @@ type GameType = {
   // type: "ps4" | "wii" | "wiiware" | "gamecube";
   version?: string;
   working?: boolean;
-  src: string;
+  src: string | undefined;
 };
 
 const gallery = import.meta.glob<ImageMetadata>("../assets/images/gallery/**/*.webp", {
@@ -37,7 +37,14 @@ const gallery = import.meta.glob<ImageMetadata>("../assets/images/gallery/**/*.w
   import: "default",
 });
 
-const gamesByType = {
+const games = GameData.map<GameType>((game) => ({
+  ...game,
+  src: gallery[`../assets/images/ps4/${game.id}.webp`]?.src,
+}));
+
+const totalSize = getTotalSize(games);
+
+/*const gamesByType = {
   gamecube: { title: "GameCube", aspectRatio: "7/10", games: [] as GameType[], size: 0 },
   wii: { title: "Wii", aspectRatio: "50/71", games: [] as GameType[], size: 0 },
   wiiware: { title: "WiiWare", aspectRatio: "5/7", games: [] as GameType[], size: 0 },
@@ -49,29 +56,31 @@ for (const game of GameData) {
 
   gamesByType[key].size += game.size;
   gamesByType[key].games.push({ ...game, src: gallery[`../assets/images/${key}/${game.id}.webp`]?.src });
-}
+}*/
 
-const totalSize = 2;
+
+
+// console.log(games.length)
 ---
 
 <Layout title="Wii Games">
   <h1 class="text-5xl tracking-tight font-bold text-gray-800 mb-8">
-    Games <span class="font-normal text-gray-400">({formatBytes(totalSize)})</span>
+    Games <span class="font-normal text-gray-400">({formatBytes(totalSize, 2)})</span>
   </h1>
 
   <!-- <Filter games={games} /> -->
 
   <!-- {gamesByType.map(({ title, aspectRatio, games, size }) => ( -->
-  {Object.values(gamesByType).map(({ title, aspectRatio, games, size }) => (
+  <!-- {Object.values(gamesByType).map(({ title, aspectRatio, games, size }) => (
     <section data-game-grid>
       <h2 class="text-4xl tracking-tight font-semibold text-gray-800 mb-8">
         {title} <span class="font-normal text-gray-400">({formatBytes(size)})</span>
       </h2>
       <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-8 mb-16">
-        {/* {games.map((game) => (
+        {games.map((game) => (
           <Card game={game} aspectRatio={aspectRatio} />
-        ))} */}
+        ))}
       </div>
     </section>
-  ))}
+  ))} -->
 </Layout>
