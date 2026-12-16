@@ -18,6 +18,21 @@ const gallery = [
 ];
 
 const randomImage = gallery[Math.floor(Math.random() * gallery.length)];
+
+// import g from "../assets/data/games.json";
+// import n from "../assets/data/json_data.json";
+import m from "../assets/data/mergedGames.json";
+
+// const mergeContentById = (games: typeof g, content: typeof n) => {
+//   const contentById = new Map(content.map((item) => [item.id, item]));
+
+//   return games.map((game) => {
+//     const matchingContent = contentById.get(game.id);
+//     return matchingContent ? { ...game, ...matchingContent, type: "ps4", } : game;
+//   });
+// };
+
+// const mergedGames = mergeContentById(g, n);
 ---
 
 <Layout>
