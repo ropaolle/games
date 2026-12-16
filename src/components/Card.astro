@@ -2,7 +2,7 @@
 // import ps4GameData from "../assets/data/ps4.json";
 import { type GameType } from "./utils";
 import InfoPanel from "./InfoPanel.astro";
-import StatusIcon from "./StatusIcon.astro";
+// import StatusIcon from "./StatusIcon.astro";
 
 // type Game = (typeof ps4GameData)[number] & {
 //   src: string | undefined;
@@ -21,6 +21,7 @@ const { game, aspectRatio } = Astro.props;
   data-game-card
   data-game-title={game.name}
   data-game-genre={game.genre}
+  data-game-platform={game.type}
   data-game-completed={game.completed}
   data-game-playing={game.playing}
   class="flex flex-col overflow-hidden rounded-lg border transition border-gray-200 bg-white shadow-sm hover:shadow-md group/card"

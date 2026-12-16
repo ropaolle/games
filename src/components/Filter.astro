@@ -20,6 +20,18 @@ const getGenreCounts = (games: { genre: string }[]): { genre: string; count: num
 const { games } = Astro.props;
 
 const genreCounts = getGenreCounts(games);
+const platformNames: Record<string, string> = {
+  gamecube: "GameCube",
+  ps4: "PS4",
+  wii: "Wii",
+  wiiware: "WiiWare",
+};
+const platformCounts = [...new Set(games.map((game) => game.type))]
+  .sort((a, b) => a.localeCompare(b))
+  .map((platform) => ({
+    platform,
+    count: games.filter((game) => game.type === platform).length,
+  }));
 ---
 
 <div class="flex flex-wrap items-center gap-4 mb-8x">
@@ -41,6 +53,21 @@ const genreCounts = getGenreCounts(games);
     {genreCounts.map(({ genre, count }) => (
       <option value={genre}>
         {genre} ({count})
+      </option>
+    ))}
+  </select>
+  <label class="sr-only" for="platform-filter">
+    Filter games by platform
+  </label>
+  <select
+    id="platform-filter"
+    data-platform-filter
+    class="rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+  >
+    <option value="">- All platforms -</option>
+    {platformCounts.map(({ platform, count }) => (
+      <option value={platform}>
+        {platformNames[platform] ?? platform} ({count})
       </option>
     ))}
   </select>
@@ -71,6 +98,7 @@ const genreCounts = getGenreCounts(games);
 <script>
   const filter = document.querySelector<HTMLInputElement>("[data-game-filter]");
   const genreFilter = document.querySelector<HTMLSelectElement>("[data-genre-filter]");
+  const platformFilter = document.querySelector<HTMLSelectElement>("[data-platform-filter]");
   const completedFilter = document.querySelector<HTMLInputElement>("[data-completed-filter]");
   const playingFilter = document.querySelector<HTMLInputElement>("[data-playing-filter]");
   const gameCount = document.querySelector<HTMLElement>("[data-game-count]");
@@ -78,6 +106,7 @@ const genreCounts = getGenreCounts(games);
   const applyFilters = () => {
     const query = filter?.value.trim().toLowerCase() ?? "";
     const selectedGenre = genreFilter?.value.toLowerCase() ?? "";
+    const selectedPlatform = platformFilter?.value.toLowerCase() ?? "";
     const completedOnly = completedFilter?.checked ?? false;
     const playingOnly = playingFilter?.checked ?? false;
     const cards = document.querySelectorAll<HTMLElement>("[data-game-card]");
@@ -86,12 +115,15 @@ const genreCounts = getGenreCounts(games);
     cards.forEach((card) => {
       const title = card.dataset.gameTitle?.toLowerCase() ?? "";
       const genre = card.dataset.gameGenre?.toLowerCase() ?? "";
+      const platform = card.dataset.gamePlatform?.toLowerCase() ?? "";
       const isCompleted = card.dataset.gameCompleted === "true";
       const isPlaying = card.dataset.gamePlaying === "true";
       const matchesText = title.includes(query) || genre.includes(query);
       const matchesGenre =
         !selectedGenre || genre.split(",").some((value) => value.trim().toLowerCase() === selectedGenre);
-      const isVisible = matchesText && matchesGenre && (!completedOnly || isCompleted) && (!playingOnly || isPlaying);
+      const matchesPlatform = !selectedPlatform || platform === selectedPlatform;
+      const isVisible =
+        matchesText && matchesGenre && matchesPlatform && (!completedOnly || isCompleted) && (!playingOnly || isPlaying);
       card.style.display = isVisible ? "" : "none";
       if (isVisible) visibleCount++;
     });
@@ -108,6 +140,7 @@ const genreCounts = getGenreCounts(games);
 
   filter?.addEventListener("input", applyFilters);
   genreFilter?.addEventListener("change", applyFilters);
+  platformFilter?.addEventListener("change", applyFilters);
   completedFilter?.addEventListener("change", applyFilters);
   playingFilter?.addEventListener("change", applyFilters);
   applyFilters();
