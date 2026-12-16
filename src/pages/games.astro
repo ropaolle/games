@@ -1,23 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
-// import wiiGameData from "../assets/data/wii.json";
-// import wiiwareGameData from "../assets/data/wiiware.json";
-// import ps4GameData from "../assets/data/ps4.json";
-// import gamecubeGameData from "../assets/data/gamecube.json";
-// import GameData from "../assets/data/games2.json";
 import GameData from "../assets/data/games.json";
 
 import type { ImageMetadata } from "astro";
 import Card from "../components/wii/Card.astro";
 import Filter from "../components/Filter.astro";
 import { formatBytes, getTotalSize } from "../components/utils";
-
-// type x = (typeof wiiGameData)[0];
-
-// type y = Omit<(typeof wiiGameData)[0], "inputs"> & {
-//   inputs: Record<string, boolean | undefined>;
-// };
 
 type GameType = {
   id: string;
@@ -43,138 +32,17 @@ type GameType = {
   src: string;
 };
 
-// const games: GameType[] = GameData
-
-// type GameType = {
-//   id: string;
-//   backup: string;
-//   comment: string;
-//   completed: boolean;
-//   date: string;
-//   description: string;
-//   genre: string;
-//   name: string;
-//   // inputs: Record<string, boolean | undefined>;
-//   playing: boolean;
-//   region: string;
-//   size: number;
-//   type: string;
-// };
-
-// type WiiGameType = GameType & {
-//   inputs: Record<string, boolean | undefined>;
-//   // type: "wii"
-// };
-
-// // interface WiiGameType extends GameType {
-// //   inputs: Record<string, boolean | undefined>;
-// // }
-
-// type Ps4GameType = GameType & {
-//   altName: string;
-//   dlcs: string;
-//   latestUpdate: string;
-//   owner: boolean;
-//   // type: "ps4"
-//   version: string;
-//   working: boolean;
-// };
-
-// type ps4GameData = typeof ps4GameData[0];
-
-// type WiiGameData = Omit<(typeof wiiGameData)[number], "inputs"> & {
-//   inputs: Record<string, boolean | undefined>;
-// };
-
-// type WiiGame = WiiGameData & {
-//   src: string;
-// };
-
 const gallery = import.meta.glob<ImageMetadata>("../assets/images/gallery/**/*.webp", {
   eager: true,
   import: "default",
 });
 
-// const groupGamesByType = <T extends { type: string }>(games: T[]) => {
-//   const grouped: Partial<Record<T["type"], T[]>> = {};
-
-//   for (const game of games) {
-//     (grouped[game.type] ??= []).push(game);
-//   }
-
-//   return grouped;
-// };
-
-// const gamesByType = groupGamesByType(GameData);
-
-// console.dir(wiiGameData);
-
-// const games = wiiGameData.map((game: WiiGameType | ps4GameData) => ({
-//   ...game,
-//   src: gallery[`../assets/images/wii/${game.id}.webp`]?.src,
-// }));
-
-// const gamecubeGames = gamecubeGameData.map((game) => ({
-//   ...game,
-//   src: gallery[`../assets/images/gallery/${game.type}/${game.id}.webp`]?.src,
-// }));
-
-// const wiiGames = wiiGameData.map((game) => ({
-//   ...game,
-//   src: gallery[`../assets/images/gallery/${game.type}/${game.id}.webp`]?.src,
-// }));
-
-// const wiiwareGames = wiiwareGameData.map((game) => ({
-//   ...game,
-//   src: gallery[`../assets/images/gallery/${game.type}/${game.id}.webp`]?.src,
-// }));
-
-// const ps4Games = ps4GameData.map((game) => ({
-//   ...game,
-//   src: gallery[`../assets/images/gallery/${game.type}/${game.id}.webp`]?.src,
-// }));
-
-// const groupGamesByType = (games: GameType[]) =>
-//   games.reduce(
-//     (acc, game) => {
-//       (acc[game.type] ??= []).push(game);
-//       return acc;
-//     },
-//     { wii: [], wiiware: [], gamecube: [], ps4: [] },
-//   );
-
 const gamesByType = {
-  gamecube: {
-    title: "GameCube",
-    aspectRatio: "7/10",
-    // games: [] as (typeof GameData1)[number][],
-    games: [] as GameType[],
-    size: 0,
-  },
-  wii: {
-    title: "Wii",
-    aspectRatio: "50/71",
-    games: [] as GameType[],
-    size: 0,
-  },
-  wiiware: {
-    title: "WiiWare",
-    aspectRatio: "5/7",
-    games: [] as GameType[],
-    size: 0,
-  },
-  ps4: {
-    title: "PS4",
-    aspectRatio: "1/1",
-    games: [] as GameType[],
-    size: 0,
-  },
+  gamecube: { title: "GameCube", aspectRatio: "7/10", games: [] as GameType[], size: 0 },
+  wii: { title: "Wii", aspectRatio: "50/71", games: [] as GameType[], size: 0 },
+  wiiware: { title: "WiiWare", aspectRatio: "5/7", games: [] as GameType[], size: 0 },
+  ps4: { title: "PS4", aspectRatio: "1/1", games: [] as GameType[], size: 0 },
 };
-
-// for (const [key, games] of Object.entries(GameData) as [keyof typeof gamesByType, GameType[]][]) {
-//   // (gamesByType[key].games ??= []).push(item);
-//   // console.log(gamesByType[key]);
-// }
 
 for (const game of GameData) {
   const key = game.type as keyof typeof gamesByType;
@@ -183,159 +51,6 @@ for (const game of GameData) {
   gamesByType[key].games.push({ ...game, src: gallery[`../assets/images/${key}/${game.id}.webp`]?.src });
 }
 
-// console.log(gamesByType.wii.games.length);
-// console.log(gamesByType.wii.size);
-console.log(gamesByType.gamecube);
-
-
-
-
-// for (const games of GameData) {
-//      (groups[item.type] ??= []).push(item);
-//    }
-
-// type TypedObject = { type: string };
-
-// function groupByType<T extends TypedObject>(items: readonly T[]) {
-// function groupByType<T extends GameType>(items: readonly T[]) {
-//   const groups: Partial<Record<string, T[]>> = gamesByType;
-
-//   for (const item of items) {
-//     (groups[item.type] ??= []).push(item);
-//   }
-
-//   return groups;
-// }
-
-// const grouped = groupByType(GameData);
-
-// console.log(grouped.gamecube)
-// e.g. grouped["a"], grouped["b"], grouped["c"]
-
-// for (const game of GameData as GameType[]) {
-
-//   if (Object.hasOwn(gamesByType, game.type)) {
-
-//     console.log(gamesByType[game.type])
-//   }
-
-//   // gamesByType[game.type].games?.push(game);
-// }
-
-// type GameTypeName = "gamecube" | "wii" | "wiiware" | "ps4";
-// type GameGroup = {
-//   title: string;
-//   aspectRatio: string;
-//   games: (typeof GameData)[number][];
-//   size: number;
-// };
-
-// const gamesByType: Record<GameTypeName, GameGroup> = {
-//   // existing group definitions
-// };
-
-// const isGameTypeName = (type: string): type is GameTypeName =>
-//   Object.prototype.hasOwnProperty.call(gamesByType, type);
-
-// for (const game of GameData) {
-//   if (!isGameTypeName(game.type)) {
-//     throw new Error(`Unknown game type: ${game.type}`);
-//   }
-//   gamesByType[game.type].games.push(game);
-// }
-
-// type GameTypeName = "gamecube" | "wii" | "wiiware" | "ps4";
-// type GameGroup = {
-//   title: string;
-//   aspectRatio: string;
-//   games: (typeof GameData)[number][];
-//   size: number;
-// };
-
-// const gamesByType: Record<GameTypeName, GameGroup> = {
-//   // existing group definitions
-// };
-
-// const isGameTypeName = (type: string): type is GameTypeName =>
-//   Object.prototype.hasOwnProperty.call(gamesByType, type);
-
-// for (const game of GameData) {
-//   if (!isGameTypeName(game.type)) {
-//     throw new Error(`Unknown game type: ${game.type}`);
-//   }
-//   gamesByType[game.type].games.push(game);
-// }
-
-// const groupGamesByType = (games: GameType[]) =>
-//   games.reduce((acc, game) => {
-//     acc[game.type].push(game);
-//     return acc;
-//   }, gamesByType);
-
-// const groupGamesByType = (games: GameType[]) =>
-//   games.reduce<Record<GameType["type"], GameType[]>>(
-//     (acc, game) => {
-//       acc[game.type].push(game);
-//       return acc;
-//     },
-//     { wii: [], wiiware: [], gamecube: [], ps4: [] },
-//   );
-
-// const groupGamesByType = <T extends { type: string }>(
-//   games: T[],
-// ): Partial<Record<T["type"], T[]>> => {
-//   const grouped: Partial<Record<T["type"], T[]>> = {};
-
-//   for (const game of games) {
-//     (grouped[game.type] ??= []).push(game);
-//   }
-
-//   return grouped;
-// };
-
-// const groupedGames = groupGamesByType(GameData);
-
-// const addImageSrc = <T extends { id: string; type: string }>(games: T[]) =>
-//   games.map((game) => ({
-//     ...game,
-//     src: gallery[`../assets/images/gallery/${game.type}/${game.id}.webp`]?.src,
-//   }));
-
-// const addImageSrc = (games: GameType[]) =>
-//   games.map((game) => ({
-//     ...game,
-//     src: gallery[`../assets/images/gallery/${game.type}/${game.id}.webp`]?.src,
-//   }));
-
-// const games = addImageSrc(GameData);
-
-// console.dir(games)
-
-// const totalSize = getTotalSize(games);
-// const gamecubeGames = games.filter(({ type }) => type === "gamecube");
-// const wiiGames = games.filter(({ type }) => type === "Wii");
-// const wiiWareGames = games.filter(({ type }) => type === "WiiWare");
-
-// const gamesByType = [
-//   {
-//     title: "GameCube",
-//     aspectRatio: "7/10",
-//     games: gamecubeGames,
-//     size: getTotalSize(gamecubeGames),
-//   },
-//   //   {
-//   //     title: "Wii",
-//   //     aspectRatio: "50/71",
-//   //     games: wiiGames,
-//   //     size: getTotalSize(wiiGames),
-//   //   },
-//   //   {
-//   //     title: "WiiWare",
-//   //     aspectRatio: "5/7",
-//   //     games: wiiWareGames,
-//   //     size: getTotalSize(gameCubeGames),
-//   //   },
-// ];
 const totalSize = 2;
 ---
 
