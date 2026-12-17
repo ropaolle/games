@@ -9,6 +9,12 @@ interface Props {
   aspectRatio: string;
 }
 
+const updateValue = ({ latestUpdate, version }: GameType) =>
+  Boolean(latestUpdate && version && latestUpdate !== "No Update" && latestUpdate > version);
+
+const updateTitle = ({ latestUpdate, version }: GameType) =>
+  `${version ?? "Unknown"} (latest ${latestUpdate ?? "Unknown"})`;
+
 const { game, aspectRatio } = Astro.props;
 ---
 
@@ -44,21 +50,13 @@ const { game, aspectRatio } = Astro.props;
 
     {["wii", "wiiware", "gamecube"].includes(game.type) && game.inputs && <WiiInputs inputs={game.inputs} />}
 
-    {game.type === "ps4" && (
-      <div class="absolute bottom-4 right-4 rounded border border-white/20 bg-black/25 text-white backdrop-blur-sm transition hover:bg-black/75">
-        <StatusIcon
-          value={Boolean(
-            game.latestUpdate && game.version && game.latestUpdate !== "No Update" && game.latestUpdate > game.version,
-          )}
-          icon="⚠️"
-          title={`${game.version ?? "Unknown"} (latest ${game.latestUpdate ?? "Unknown"})`}
-        />
-        <StatusIcon value={game.dlcs ?? ""} icon="📦" title={game.dlcs ?? "DLC"} />
-        <StatusIcon value={game.backup} icon="💾" title={game.backup} />
-        <StatusIcon value={game.owner ?? false} icon="💳" title="Köpt i PSN" />
-        <StatusIcon value={game.completed} icon="👍" title="Completed" />
-      </div>
-    )}
+    <div class="absolute bottom-4 right-4 rounded border border-white/20 bg-black/25 text-white backdrop-blur-sm transition hover:bg-black/75">
+      <StatusIcon value={updateValue(game)} icon="⚠️" title={updateTitle(game)} />
+      <StatusIcon value={game.dlcs ?? ""} icon="📦" title={game.dlcs ?? "DLC"} />
+      <StatusIcon value={game.backup} icon="💾" title={game.backup} />
+      <StatusIcon value={game.owner ?? false} icon="💳" title="Köpt i PSN" />
+      <StatusIcon value={game.completed} icon="👍" title="Completed" />
+    </div>
   </div>
 
   <InfoPanel game={game} />
