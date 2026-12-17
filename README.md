@@ -16,13 +16,13 @@ deployment, set **Settings → Pages → Build and deployment → Source** to
 
 ## Todo
 
-- [ ] Add generic anchor component `<Link href="." />` that uses a slot.
+- [x] Add generic anchor component `<Link href="." />` that uses a slot.
 - [ ] Cleanup the filter component.
 - [ ] Select games and filter on selected games or generate a list if game ids.
 - [ ] Add list view.
 - [ ] Publish to CloudFlare.
   - [ ] Add option to update the games.json file.
-- Convert the filter logic to React?  
+- [ ] Convert the filter logic to React?  
 
 ## Code
 
