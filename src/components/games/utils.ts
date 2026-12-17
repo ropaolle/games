@@ -1,38 +1,24 @@
-import usFlag from "../assets/images/us_flag.svg";
-import euFlag from "../assets/images/eu_flag.svg";
-import japanFlag from "../assets/images/japan_flag.svg";
-
 export type GameType = {
   id: string;
-  altName?: string;
+  altName?: string; // PS4
   backup: string;
   comment: string;
   completed: boolean;
   date: string;
   description: string;
-  dlcs?: string;
+  dlcs?: string; // PS4
   genre: string;
-  inputs?: Record<string, boolean | undefined>;
-  latestUpdate?: string;
+  inputs?: Record<string, boolean | undefined>; // Wii
+  latestUpdate?: string; // PS4
   name: string;
-  owner?: boolean;
+  owner?: boolean; // PS4
   playing: boolean;
   region: string;
   size: number;
   type: string;
-  version?: string;
-  src?: string;
+  version?: string; // PS4
+  src: string;
 };
-
-const FLAGS: Record<string, string> = {
-  EU: euFlag.src,
-  PAL: euFlag.src,
-  US: usFlag.src,
-  "NTSC-U": usFlag.src,
-  JAPAN: japanFlag.src,
-};
-
-export const getRegionFlag = (region: string): string => FLAGS[region] ?? "";
 
 export const formatBytes = (bytes: number, decimals = 0): string => {
   if (bytes === 0) return "0 Bytes";
