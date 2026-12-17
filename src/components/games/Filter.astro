@@ -35,13 +35,19 @@ const genreCounts = getGenreCounts(games);
 const platformCounts = getPlatformCounts(games);
 ---
 
-<div class="flex flex-wrap items-center gap-4 mb-8x">
-  <input
-    data-game-filter
-    type="search"
-    placeholder="Filter games by title or genre..."
-    class="w-full max-w-96 rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
-  />
+<div class="flex flex-wrap items-center99 items-start gap-4 mb-8x">
+  <div class="w-full min-w-96 flex-1">
+    <input
+      data-game-filter
+      type="search"
+      placeholder="Filter games by title or genre..."
+      class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+    />
+    <div data-game-count class="text-sm text-gray-600 mt-2 mb-8x">
+      Showing {games.length} of {games.length} games
+    </div>
+  </div>
+
   <label class="sr-only" for="genre-filter">
     Filter games by genre
   </label>
@@ -72,37 +78,85 @@ const platformCounts = getPlatformCounts(games);
       </option>
     ))}
   </select>
-
-  <div class="ml-auto">
-    <label class="inline-flex items-center gap-2 text-sm text-gray-700 max-w-40 mr-4">
-      <input
-        data-completed-filter
-        type="checkbox"
-        class="size-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-      />
-      <span>Completed</span>
-    </label>
-    <label class="inline-flex items-center gap-2 text-sm text-gray-700 max-w-40">
-      <input
-        data-playing-filter
-        type="checkbox"
-        class="size-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-      />
-      <span>Playing</span>
-    </label>
-  </div>
+  <label class="sr-only" for="sort-games">
+    Sort games
+  </label>
+  <select
+    id="sort-games"
+    data-game-sort
+    class="rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+  >
+    <option value="">- Original order -</option>
+    <option value="name-asc">Name (A–Z)</option>
+    <option value="name-desc">Name (Z–A)</option>
+    <option value="size-asc">Size (smallest first)</option>
+    <option value="size-desc">Size (largest first)</option>
+    <option value="id-asc">ID (ascending)</option>
+    <option value="id-desc">ID (descending)</option>
+  </select>
 </div>
-<div data-game-count class="text-sm text-gray-600 mt-2 mb-8">
-  Showing {games.length} of {games.length} games
+
+<div class="flex justify-end gap-4 mt-2 mb-8">
+  <label class="inline-flex items-center gap-2 text-sm text-gray-700 max-w-40 mr-4">
+    <input
+      data-completed-filter
+      type="checkbox"
+      class="size-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+    />
+    <span>Completed</span>
+  </label>
+  <label class="inline-flex items-center gap-2 text-sm text-gray-700 max-w-40">
+    <input
+      data-playing-filter
+      type="checkbox"
+      class="size-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+    />
+    <span>Playing</span>
+  </label>
 </div>
 
 <script>
   const filter = document.querySelector<HTMLInputElement>("[data-game-filter]");
   const genreFilter = document.querySelector<HTMLSelectElement>("[data-genre-filter]");
   const platformFilter = document.querySelector<HTMLSelectElement>("[data-platform-filter]");
+  const sortFilter = document.querySelector<HTMLSelectElement>("[data-game-sort]");
   const completedFilter = document.querySelector<HTMLInputElement>("[data-completed-filter]");
   const playingFilter = document.querySelector<HTMLInputElement>("[data-playing-filter]");
   const gameCount = document.querySelector<HTMLElement>("[data-game-count]");
+  const originalCardsByGrid = new Map<HTMLElement, HTMLElement[]>();
+
+  document.querySelectorAll<HTMLElement>("[data-game-card]").forEach((card) => {
+    const grid = card.parentElement;
+    if (!grid) return;
+    const cards = originalCardsByGrid.get(grid) ?? [];
+    cards.push(card);
+    originalCardsByGrid.set(grid, cards);
+  });
+
+  const sortCards = () => {
+    const [field, direction] = sortFilter?.value.split("-") ?? [];
+    if (!field || !direction) {
+      for (const [grid, cards] of originalCardsByGrid) {
+        grid.append(...cards);
+      }
+      return;
+    }
+
+    const multiplier = direction === "asc" ? 1 : -1;
+    for (const [grid, originalCards] of originalCardsByGrid) {
+      const cards = [...originalCards];
+      cards.sort((a, b) => {
+        if (field === "size") {
+          return (Number(a.dataset.gameSize) - Number(b.dataset.gameSize)) * multiplier;
+        }
+
+        const aValue = field === "name" ? (a.dataset.gameTitle ?? "") : (a.dataset.gameId ?? "");
+        const bValue = field === "name" ? (b.dataset.gameTitle ?? "") : (b.dataset.gameId ?? "");
+        return aValue.localeCompare(bValue, undefined, { numeric: true, sensitivity: "base" }) * multiplier;
+      });
+      grid.append(...cards);
+    }
+  };
 
   const applyFilters = () => {
     const query = filter?.value.trim().toLowerCase() ?? "";
@@ -146,6 +200,7 @@ const platformCounts = getPlatformCounts(games);
   filter?.addEventListener("input", applyFilters);
   genreFilter?.addEventListener("change", applyFilters);
   platformFilter?.addEventListener("change", applyFilters);
+  sortFilter?.addEventListener("change", sortCards);
   completedFilter?.addEventListener("change", applyFilters);
   playingFilter?.addEventListener("change", applyFilters);
   applyFilters();
