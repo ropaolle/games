@@ -1,0 +1,207 @@
+---
+const getGenreCounts = (games: { genre: string }[]): { genre: string; count: number }[] => {
+  const counts = new Map<string, number>();
+
+  for (const game of games) {
+    const genres = new Set(
+      game.genre
+        .split(",")
+        .map((genre) => genre.trim())
+        .filter(Boolean),
+    );
+    for (const genre of genres) {
+      counts.set(genre, (counts.get(genre) ?? 0) + 1);
+    }
+  }
+
+  return [...counts].map(([genre, count]) => ({ genre, count })).sort((a, b) => a.genre.localeCompare(b.genre));
+};
+
+const getPlatformCounts = (games: { type: string }[]): { platform: string; count: number }[] => {
+  const counts = new Map<string, number>();
+
+  for (const game of games) {
+    counts.set(game.type, (counts.get(game.type) ?? 0) + 1);
+  }
+
+  return [...counts]
+    .map(([platform, count]) => ({ platform, count }))
+    .sort((a, b) => a.platform.localeCompare(b.platform));
+};
+
+const { games } = Astro.props;
+
+const genreCounts = getGenreCounts(games);
+const platformCounts = getPlatformCounts(games);
+---
+
+<div class="flex flex-wrap items-center99 items-start gap-4 mb-8x">
+  <div class="w-full min-w-96 flex-1">
+    <input
+      data-game-filter
+      type="search"
+      placeholder="Filter games by title or genre..."
+      class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+    />
+    <div data-game-count class="text-sm text-gray-600 mt-2 mb-8x">
+      Showing {games.length} of {games.length} games
+    </div>
+  </div>
+
+  <label class="sr-only" for="genre-filter">
+    Filter games by genre
+  </label>
+  <select
+    id="genre-filter"
+    data-genre-filter
+    class="rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 capitalize"
+  >
+    <option value="">- All genres -</option>
+    {genreCounts.map(({ genre, count }) => (
+      <option value={genre}>
+        {genre} ({count})
+      </option>
+    ))}
+  </select>
+  <label class="sr-only" for="platform-filter">
+    Filter games by platform
+  </label>
+  <select
+    id="platform-filter"
+    data-platform-filter
+    class="rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 capitalize"
+  >
+    <option value="">- All Platforms -</option>
+    {platformCounts.map(({ platform, count }) => (
+      <option value={platform}>
+        {platform} ({count})
+      </option>
+    ))}
+  </select>
+  <label class="sr-only" for="sort-games">
+    Sort games
+  </label>
+  <select
+    id="sort-games"
+    data-game-sort
+    class="rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+  >
+    <option value="">- Original order -</option>
+    <option value="name-asc">Name (A–Z)</option>
+    <option value="name-desc">Name (Z–A)</option>
+    <option value="size-asc">Size (smallest first)</option>
+    <option value="size-desc">Size (largest first)</option>
+    <option value="id-asc">ID (ascending)</option>
+    <option value="id-desc">ID (descending)</option>
+  </select>
+</div>
+
+<div class="flex justify-end gap-4 mt-2 mb-8">
+  <label class="inline-flex items-center gap-2 text-sm text-gray-700 max-w-40 mr-4">
+    <input
+      data-completed-filter
+      type="checkbox"
+      class="size-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+    />
+    <span>Completed</span>
+  </label>
+  <label class="inline-flex items-center gap-2 text-sm text-gray-700 max-w-40">
+    <input
+      data-playing-filter
+      type="checkbox"
+      class="size-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+    />
+    <span>Playing</span>
+  </label>
+</div>
+
+<script>
+  const filter = document.querySelector<HTMLInputElement>("[data-game-filter]");
+  const genreFilter = document.querySelector<HTMLSelectElement>("[data-genre-filter]");
+  const platformFilter = document.querySelector<HTMLSelectElement>("[data-platform-filter]");
+  const sortFilter = document.querySelector<HTMLSelectElement>("[data-game-sort]");
+  const completedFilter = document.querySelector<HTMLInputElement>("[data-completed-filter]");
+  const playingFilter = document.querySelector<HTMLInputElement>("[data-playing-filter]");
+  const gameCount = document.querySelector<HTMLElement>("[data-game-count]");
+  const originalCardsByGrid = new Map<HTMLElement, HTMLElement[]>();
+
+  document.querySelectorAll<HTMLElement>("[data-game-card]").forEach((card) => {
+    const grid = card.parentElement;
+    if (!grid) return;
+    const cards = originalCardsByGrid.get(grid) ?? [];
+    cards.push(card);
+    originalCardsByGrid.set(grid, cards);
+  });
+
+  const sortCards = () => {
+    const [field, direction] = sortFilter?.value.split("-") ?? [];
+    if (!field || !direction) {
+      for (const [grid, cards] of originalCardsByGrid) {
+        grid.append(...cards);
+      }
+      return;
+    }
+
+    const multiplier = direction === "asc" ? 1 : -1;
+    for (const [grid, originalCards] of originalCardsByGrid) {
+      const cards = [...originalCards];
+      cards.sort((a, b) => {
+        if (field === "size") {
+          return (Number(a.dataset.gameSize) - Number(b.dataset.gameSize)) * multiplier;
+        }
+
+        const aValue = field === "name" ? (a.dataset.gameTitle ?? "") : (a.dataset.gameId ?? "");
+        const bValue = field === "name" ? (b.dataset.gameTitle ?? "") : (b.dataset.gameId ?? "");
+        return aValue.localeCompare(bValue, undefined, { numeric: true, sensitivity: "base" }) * multiplier;
+      });
+      grid.append(...cards);
+    }
+  };
+
+  const applyFilters = () => {
+    const query = filter?.value.trim().toLowerCase() ?? "";
+    const selectedGenre = genreFilter?.value.toLowerCase() ?? "";
+    const selectedPlatform = platformFilter?.value.toLowerCase() ?? "";
+    const completedOnly = completedFilter?.checked ?? false;
+    const playingOnly = playingFilter?.checked ?? false;
+    const cards = document.querySelectorAll<HTMLElement>("[data-game-card]");
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const title = card.dataset.gameTitle?.toLowerCase() ?? "";
+      const genre = card.dataset.gameGenre?.toLowerCase() ?? "";
+      const platform = card.dataset.gamePlatform?.toLowerCase() ?? "";
+      const isCompleted = card.dataset.gameCompleted === "true";
+      const isPlaying = card.dataset.gamePlaying === "true";
+      const matchesText = title.includes(query) || genre.includes(query);
+      const matchesGenre =
+        !selectedGenre || genre.split(",").some((value) => value.trim().toLowerCase() === selectedGenre);
+      const matchesPlatform = !selectedPlatform || platform === selectedPlatform;
+      const isVisible =
+        matchesText &&
+        matchesGenre &&
+        matchesPlatform &&
+        (!completedOnly || isCompleted) &&
+        (!playingOnly || isPlaying);
+      card.style.display = isVisible ? "" : "none";
+      if (isVisible) visibleCount++;
+    });
+
+    if (gameCount) gameCount.textContent = `Showing ${visibleCount} of ${cards.length} games`;
+
+    document.querySelectorAll<HTMLElement>("[data-game-grid]").forEach((grid) => {
+      const hasVisibleGames = Array.from(grid.querySelectorAll<HTMLElement>("[data-game-card]")).some(
+        (card) => card.style.display !== "none",
+      );
+      grid.hidden = !hasVisibleGames;
+    });
+  };
+
+  filter?.addEventListener("input", applyFilters);
+  genreFilter?.addEventListener("change", applyFilters);
+  platformFilter?.addEventListener("change", applyFilters);
+  sortFilter?.addEventListener("change", sortCards);
+  completedFilter?.addEventListener("change", applyFilters);
+  playingFilter?.addEventListener("change", applyFilters);
+  applyFilters();
+</script>

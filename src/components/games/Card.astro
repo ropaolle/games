@@ -1,17 +1,19 @@
 ---
-import ps4GameData from "../../assets/data/ps4.json";
-import InfoPanel from "../../components/InfoPanel.astro";
+import { type GameType } from "./utils";
+import InfoPanel from "./InfoPanel.astro";
 import StatusIcon from "./StatusIcon.astro";
-
-type Game = (typeof ps4GameData)[number] & {
-  src: string | undefined;
-  date?: string;
-};
+import WiiInputs from "./WiiInputs.astro";
 
 interface Props {
-  game: Game;
+  game: GameType;
   aspectRatio: string;
 }
+
+const updateValue = ({ latestUpdate, version }: GameType) =>
+  Boolean(latestUpdate && version && latestUpdate !== "No Update" && latestUpdate > version);
+
+const updateTitle = ({ latestUpdate, version }: GameType) =>
+  `${version ?? "Unknown"} (latest ${latestUpdate ?? "Unknown"})`;
 
 const { game, aspectRatio } = Astro.props;
 ---
@@ -19,7 +21,10 @@ const { game, aspectRatio } = Astro.props;
 <div
   data-game-card
   data-game-title={game.name}
+  data-game-id={game.id}
+  data-game-size={game.size}
   data-game-genre={game.genre}
+  data-game-platform={game.type}
   data-game-completed={game.completed}
   data-game-playing={game.playing}
   class="flex flex-col overflow-hidden rounded-lg border transition border-gray-200 bg-white shadow-sm hover:shadow-md group/card"
@@ -43,15 +48,13 @@ const { game, aspectRatio } = Astro.props;
       </div>
     )}
 
+    {["wii", "wiiware", "gamecube"].includes(game.type) && game.inputs && <WiiInputs inputs={game.inputs} />}
+
     <div class="absolute bottom-4 right-4 rounded border border-white/20 bg-black/25 text-white backdrop-blur-sm transition hover:bg-black/75">
-      <StatusIcon
-        value={game.latestUpdate !== "No Update" && game.latestUpdate > game.version}
-        icon="⚠️"
-        title={`${game.version} (latest ${game.latestUpdate})`}
-      />
-      <StatusIcon value={game.dlcs} icon="📦" title={game.dlcs} />
+      <StatusIcon value={updateValue(game)} icon="⚠️" title={updateTitle(game)} />
+      <StatusIcon value={game.dlcs ?? ""} icon="📦" title={game.dlcs ?? "DLC"} />
       <StatusIcon value={game.backup} icon="💾" title={game.backup} />
-      <StatusIcon value={game.owner} icon="💳" title="Köpt i PSN" />
+      <StatusIcon value={game.owner ?? false} icon="💳" title="Köpt i PSN" />
       <StatusIcon value={game.completed} icon="👍" title="Completed" />
     </div>
   </div>

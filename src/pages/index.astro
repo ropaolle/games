@@ -1,23 +1,14 @@
 ---
+const base = import.meta.env.BASE_URL;
 import Layout from "../layouts/Layout.astro";
 import type { ImageMetadata } from "astro";
 
-const wiiGallery = import.meta.glob<ImageMetadata>("../assets/images/wii/*.webp", {
+const gallery = import.meta.glob<ImageMetadata>("../assets/images/gallery/**/*.webp", {
   eager: true,
   import: "default",
 });
-
-const ps4Gallery = import.meta.glob<ImageMetadata>("../assets/images/ps4/*.webp", {
-  eager: true,
-  import: "default",
-});
-
-const gallery = [
-  ...Object.values(wiiGallery).map((image) => image.src),
-  ...Object.values(ps4Gallery).map((image) => image.src),
-];
-
-const randomImage = gallery[Math.floor(Math.random() * gallery.length)];
+const gallerySrc = [...Object.values(gallery).map((image) => image.src)];
+const randomImage = gallerySrc[Math.floor(Math.random() * gallerySrc.length)];
 ---
 
 <Layout>
@@ -27,13 +18,15 @@ const randomImage = gallery[Math.floor(Math.random() * gallery.length)];
         GAMES
       </h1>
       {randomImage && (
-        <img
-          id="random-cover"
-          data-images={JSON.stringify(gallery)}
-          class="mx-auto mt-6 max-h-[40vh] max-w-80 object-contain drop-shadow-xl rounded-lg"
-          src={randomImage}
-          alt=""
-        />
+        <a href={`${base}/games`}>
+          <img
+            id="random-cover"
+            data-images={JSON.stringify(gallery)}
+            class="mx-auto mt-6 max-h-[40vh] max-w-80 object-contain drop-shadow-xl rounded-lg"
+            src={randomImage}
+            alt=""
+          />
+        </a>
       )}
     </div>
   </div>

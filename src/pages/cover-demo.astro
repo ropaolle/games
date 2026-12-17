@@ -6,29 +6,36 @@ import Layout from "../layouts/Layout.astro";
   <div class="dvd-wrapper">
     <h1 class="text-5xl tracking-tight font-bold text-gray-800 mb-8">DVD Cover Demo</h1>
 
-    <div class="scene">
-      <div class="dvd-case" id="dvdCase">
-        <div class="face front"></div>
-        <div class="face back"></div>
-        <div class="face spine"></div>
-        <div class="face right-edge"></div>
-        <div class="face top"></div>
-        <div class="face bottom"></div>
+    <div class="flex gap-16">
+      <div>
+        <div class="scene">
+          <div class="dvd-case" id="dvdCase">
+            <div class="face front"></div>
+            <div class="face back"></div>
+            <div class="face spine"></div>
+            <div class="face right-edge"></div>
+            <div class="face top"></div>
+            <div class="face bottom"></div>
+          </div>
+        </div>
+
+        <div class="text-center">
+
+          <button type="button" class="flip-btn" id="flipBtn">
+            Flip to Back
+          </button>
+        </div>
       </div>
-    </div>
 
-    <button type="button" class="flip-btn" id="flipBtn">
-      Flip to Back
-    </button>
-
-    <div class="scene">
-      <div class="dvd-case-2" id="dvdCase2">
-        <div class="face front"></div>
-        <div class="face back"></div>
-        <div class="face spine"></div>
-        <div class="face right-edge"></div>
-        <div class="face top"></div>
-        <div class="face bottom"></div>
+      <div class="scene">
+        <div class="dvd-case-2" id="dvdCase2">
+          <div class="face front"></div>
+          <div class="face back"></div>
+          <div class="face spine"></div>
+          <div class="face right-edge"></div>
+          <div class="face top"></div>
+          <div class="face bottom"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -55,7 +62,7 @@ import Layout from "../layouts/Layout.astro";
     --case-depth: 40px;
     --half-depth: 20px;
     --wrap-width: 800px; /* (380 * 2) + 40 */
-    --cover-url: url("../assets/images/demo-cover.webp");
+    --cover-url: url("../assets/images/demo/cover-demo.webp");
     --plastic-black: #121214;
   }
 
@@ -242,7 +249,7 @@ import Layout from "../layouts/Layout.astro";
   }
 
   .original-image {
-    content: url("../assets/images/demo-cover.webp");
+    content: url("../assets/images/demo/cover-demo.webp");
     width: 100%;
     max-width: 1000px;
     margin: 60px auto;

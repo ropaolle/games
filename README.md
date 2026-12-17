@@ -33,6 +33,21 @@ const selected = false;
 <span class="pointer-events-none rounded-full bg-green-700 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white shadow-lg">
   ✓ SELECTED
 </span>
+
+// GamesByType
+const gamesByType = {
+  gamecube: { title: "GameCube", aspectRatio: "7/10", games: [] as GameType[], size: 0 },
+  wii: { title: "Wii", aspectRatio: "50/71", games: [] as GameType[], size: 0 },
+  wiiware: { title: "WiiWare", aspectRatio: "5/7", games: [] as GameType[], size: 0 },
+  ps4: { title: "PS4", aspectRatio: "1/1", games: [] as GameType[], size: 0 },
+};
+
+for (const game of games) {
+  const key = game.type as keyof typeof gamesByType;
+
+  gamesByType[key].size += game.size;
+  gamesByType[key].games.push(game);
+}
 ```
 
 ## Optimize images
