@@ -14,7 +14,7 @@ const { title, aspectRatio, games, size } = Astro.props;
 
 <section data-game-grid>
   <h2 class="text-4xl tracking-tight font-semibold text-gray-800 mb-8">
-    {title} <span class="font-normal text-gray-400">({formatBytes(size)})</span>
+    {title} <span class="font-normal text-gray-400">(<span data-game-grid-size>{formatBytes(size)}</span>)</span>
   </h2>
   <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-8 mb-16">
     {games.map((game) => (

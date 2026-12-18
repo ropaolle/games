@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { GameType } from "./utils";
+import { updateDisplayedGridSize, type GameType } from "./utils";
 
 interface Props {
   games: GameType[];
@@ -116,6 +116,7 @@ export default function GameFilters({ games }: Props) {
         (card) => card.style.display !== "none",
       );
       grid.hidden = !hasVisibleGames;
+      updateDisplayedGridSize(grid);
     });
   }, [completedOnly, playingOnly, query, selectedGenre, selectedPlatform, sort]);
 

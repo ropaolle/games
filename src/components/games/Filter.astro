@@ -116,6 +116,8 @@ const platformCounts = getPlatformCounts(games);
 </div>
 
 <script>
+  import { updateDisplayedGridSize } from "./utils";
+
   const filter = document.querySelector<HTMLInputElement>("[data-game-filter]");
   const genreFilter = document.querySelector<HTMLSelectElement>("[data-genre-filter]");
   const platformFilter = document.querySelector<HTMLSelectElement>("[data-platform-filter]");
@@ -194,6 +196,7 @@ const platformCounts = getPlatformCounts(games);
         (card) => card.style.display !== "none",
       );
       grid.hidden = !hasVisibleGames;
+      updateDisplayedGridSize(grid);
     });
   };
 
