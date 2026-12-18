@@ -32,3 +32,13 @@ export const formatBytes = (bytes: number, decimals = 0): string => {
 
 export const getTotalSize = (games: { size: number }[]): number =>
   games.reduce((totalSize, game) => totalSize + game.size, 0);
+
+export const updateDisplayedGridSize = (grid: HTMLElement): void => {
+  const visibleCards = Array.from(grid.querySelectorAll<HTMLElement>("[data-game-card]")).filter(
+    (card) => card.style.display !== "none",
+  );
+  const size = visibleCards.reduce((total, card) => total + Number(card.dataset.gameSize), 0);
+  const sizeElement = grid.querySelector<HTMLElement>("[data-game-grid-size]");
+
+  if (sizeElement) sizeElement.textContent = formatBytes(size);
+};
