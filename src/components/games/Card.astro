@@ -30,23 +30,31 @@ const { game, aspectRatio } = Astro.props;
   class="flex flex-col overflow-hidden rounded-lg border transition border-gray-200 bg-white shadow-sm hover:shadow-md group/card"
 >
   <div class="relative">
-    {game.src ? (
-      <div>
-        <img
-          class="object-cover object-right transition-transform duration-300 group-hover/card:scale-103"
+    <button
+      type="button"
+      data-game-select
+      aria-label={`Select ${game.name}`}
+      aria-pressed="false"
+      class="block w-full border-0 bg-transparent p-0 text-left"
+    >
+      {game.src ? (
+        <div>
+          <img
+            class="object-cover object-right transition-transform duration-300 group-hover/card:scale-103"
+            style={`aspect-ratio: ${aspectRatio}`}
+            src={game.src}
+            alt=""
+          />
+        </div>
+      ) : (
+        <div
+          class="flex items-center justify-center bg-gray-200 px-4 text-center text-gray-600"
           style={`aspect-ratio: ${aspectRatio}`}
-          src={game.src}
-          alt={game.name}
-        />
-      </div>
-    ) : (
-      <div
-        class="flex items-center justify-center bg-gray-200 px-4 text-center text-gray-600"
-        style={`aspect-ratio: ${aspectRatio}`}
-      >
-        No image available for {game.id}.
-      </div>
-    )}
+        >
+          No image available for {game.id}.
+        </div>
+      )}
+    </button>
 
     {["wii", "wiiware", "gamecube"].includes(game.type) && game.inputs && <WiiInputs inputs={game.inputs} />}
 
