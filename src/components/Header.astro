@@ -1,6 +1,6 @@
 ---
-const base = import.meta.env.BASE_URL;
 import GameController from "../assets/images/controller.svg";
+import Link from "./Link.astro";
 
 interface NavItem {
   label: string;
@@ -8,8 +8,9 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { label: "Games", href: `${base}/games` },
-  { label: "Cover demo", href: `${base}/cover-demo` },
+  { label: "Games", href: `./games` },
+  { label: "React", href: `./games-react` },
+  { label: "Cover-demo", href: `./cover-demo` },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -21,9 +22,9 @@ const currentPath = Astro.url.pathname;
       <!-- Brand / Logo -->
       <div class="flex items-center space-x-2">
         <GameController class="h-8 w-8 text-gray-900" />
-        <a href=`${base}/` class="text-xl font-bold text-gray-900">
+        <Link href="./" class="text-xl font-bold text-gray-900">
           RopaOlle's Games
-        </a>
+        </Link>
       </div>
 
       <!-- Desktop Menu -->
@@ -31,13 +32,13 @@ const currentPath = Astro.url.pathname;
         {navItems.map((item) => {
           const isActive = currentPath === item.href;
           return (
-            <a
+            <Link
               href={item.href}
               class:list={["transition", isActive ? "text-blue-600 font-medium" : "text-gray-600 hover:text-gray-900"]}
               aria-current={isActive ? "page" : undefined}
             >
               {item.label}
-            </a>
+            </Link>            
           );
         })}
       </div>
