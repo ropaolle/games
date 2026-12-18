@@ -141,7 +141,7 @@ export default function GameFilters({ games }: Props) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center99 items-start gap-4 mb-8x">
+      <div className="flex flex-wrap items-start gap-4">
         <div className="w-full min-w-96 flex-1">
           <input
             type="search"
@@ -151,7 +151,7 @@ export default function GameFilters({ games }: Props) {
             onChange={(event) => setQuery(event.target.value)}
             className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
           />
-          <div data-game-count className="text-sm text-gray-600 mt-2 mb-8x" aria-live="polite">
+          <div data-game-count className="text-sm text-gray-600 mt-2" aria-live="polite">
             Showing <span data-visible-game-count>{games.length}</span> of {games.length} games (
             <span data-game-selection-count>0 selected</span>)
           </div>
