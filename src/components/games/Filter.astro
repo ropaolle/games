@@ -43,8 +43,10 @@ const platformCounts = getPlatformCounts(games);
       placeholder="Filter games by title or genre..."
       class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
     />
-    <div data-game-count class="text-sm text-gray-600 mt-2 mb-8x">
-      Showing {games.length} of {games.length} games
+    <div data-game-count class="text-sm text-gray-600 mt-2 mb-8x" aria-live="polite">
+      Showing <span data-visible-game-count>{games.length}</span> of {games.length} games (<span data-game-selection-count
+        >0 selected</span
+      >)
     </div>
   </div>
 
@@ -97,7 +99,7 @@ const platformCounts = getPlatformCounts(games);
 </div>
 
 <div class="flex justify-end gap-4 mt-2 mb-8">
-  <label class="inline-flex items-center gap-2 text-sm text-gray-700 max-w-40 mr-4">
+  <label class="inline-flex items-center gap-2 text-sm text-gray-700 max-w-40">
     <input
       data-completed-filter
       type="checkbox"
@@ -113,10 +115,21 @@ const platformCounts = getPlatformCounts(games);
     />
     <span>Playing</span>
   </label>
+  <label class="inline-flex items-center gap-2 text-sm text-gray-700 max-w-40">
+    <input
+      data-selected-filter
+      type="checkbox"
+      class="size-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+    />
+    <span>Selected</span>
+  </label>
 </div>
 
 <script>
+  import { setupGameSelection } from "./game-selection";
   import { updateDisplayedGridSize } from "./utils";
+
+  setupGameSelection();
 
   const filter = document.querySelector<HTMLInputElement>("[data-game-filter]");
   const genreFilter = document.querySelector<HTMLSelectElement>("[data-genre-filter]");
@@ -124,7 +137,8 @@ const platformCounts = getPlatformCounts(games);
   const sortFilter = document.querySelector<HTMLSelectElement>("[data-game-sort]");
   const completedFilter = document.querySelector<HTMLInputElement>("[data-completed-filter]");
   const playingFilter = document.querySelector<HTMLInputElement>("[data-playing-filter]");
-  const gameCount = document.querySelector<HTMLElement>("[data-game-count]");
+  const selectedFilter = document.querySelector<HTMLInputElement>("[data-selected-filter]");
+  const visibleGameCount = document.querySelector<HTMLElement>("[data-visible-game-count]");
   const originalCardsByGrid = new Map<HTMLElement, HTMLElement[]>();
 
   document.querySelectorAll<HTMLElement>("[data-game-card]").forEach((card) => {
@@ -166,6 +180,7 @@ const platformCounts = getPlatformCounts(games);
     const selectedPlatform = platformFilter?.value.toLowerCase() ?? "";
     const completedOnly = completedFilter?.checked ?? false;
     const playingOnly = playingFilter?.checked ?? false;
+    const selectedOnly = selectedFilter?.checked ?? false;
     const cards = document.querySelectorAll<HTMLElement>("[data-game-card]");
     let visibleCount = 0;
 
@@ -184,12 +199,13 @@ const platformCounts = getPlatformCounts(games);
         matchesGenre &&
         matchesPlatform &&
         (!completedOnly || isCompleted) &&
-        (!playingOnly || isPlaying);
+        (!playingOnly || isPlaying) &&
+        (!selectedOnly || card.dataset.gameSelected === "true");
       card.style.display = isVisible ? "" : "none";
       if (isVisible) visibleCount++;
     });
 
-    if (gameCount) gameCount.textContent = `Showing ${visibleCount} of ${cards.length} games`;
+    if (visibleGameCount) visibleGameCount.textContent = String(visibleCount);
 
     document.querySelectorAll<HTMLElement>("[data-game-grid]").forEach((grid) => {
       const hasVisibleGames = Array.from(grid.querySelectorAll<HTMLElement>("[data-game-card]")).some(
@@ -206,5 +222,7 @@ const platformCounts = getPlatformCounts(games);
   sortFilter?.addEventListener("change", sortCards);
   completedFilter?.addEventListener("change", applyFilters);
   playingFilter?.addEventListener("change", applyFilters);
+  selectedFilter?.addEventListener("change", applyFilters);
+  document.addEventListener("game-selection-change", applyFilters);
   applyFilters();
 </script>

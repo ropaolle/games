@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { setupGameSelection } from "./game-selection";
 import { updateDisplayedGridSize, type GameType } from "./utils";
 
 interface Props {
@@ -42,7 +43,20 @@ export default function GameFilters({ games }: Props) {
   const [sort, setSort] = useState("");
   const [completedOnly, setCompletedOnly] = useState(false);
   const [playingOnly, setPlayingOnly] = useState(false);
+  const [selectedOnly, setSelectedOnly] = useState(false);
+  const [selectionChangeCount, setSelectionChangeCount] = useState(0);
   const originalCardsByGrid = useRef<Map<HTMLElement, HTMLElement[]> | null>(null);
+
+  useEffect(() => {
+    const removeSelectionHandler = setupGameSelection();
+    const handleSelectionChange = () => setSelectionChangeCount((count) => count + 1);
+    document.addEventListener("game-selection-change", handleSelectionChange);
+
+    return () => {
+      removeSelectionHandler();
+      document.removeEventListener("game-selection-change", handleSelectionChange);
+    };
+  }, []);
 
   useEffect(() => {
     const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-game-card]"));
@@ -93,6 +107,7 @@ export default function GameFilters({ games }: Props) {
       const platform = card.dataset.gamePlatform?.toLowerCase() ?? "";
       const isCompleted = card.dataset.gameCompleted === "true";
       const isPlaying = card.dataset.gamePlaying === "true";
+      const isSelected = card.dataset.gameSelected === "true";
       const matchesText = title.includes(normalizedQuery) || genre.includes(normalizedQuery);
       const matchesGenre =
         !normalizedGenre || genre.split(",").some((value) => value.trim() === normalizedGenre);
@@ -102,14 +117,15 @@ export default function GameFilters({ games }: Props) {
         matchesGenre &&
         matchesPlatform &&
         (!completedOnly || isCompleted) &&
-        (!playingOnly || isPlaying);
+        (!playingOnly || isPlaying) &&
+        (!selectedOnly || isSelected);
 
       card.style.display = isVisible ? "" : "none";
       if (isVisible) visibleCount++;
     }
 
-    const count = document.querySelector<HTMLElement>("[data-game-count]");
-    if (count) count.textContent = `Showing ${visibleCount} of ${cards.length} games`;
+    const visibleGameCount = document.querySelector<HTMLElement>("[data-visible-game-count]");
+    if (visibleGameCount) visibleGameCount.textContent = String(visibleCount);
 
     document.querySelectorAll<HTMLElement>("[data-game-grid]").forEach((grid) => {
       const hasVisibleGames = Array.from(grid.querySelectorAll<HTMLElement>("[data-game-card]")).some(
@@ -118,7 +134,7 @@ export default function GameFilters({ games }: Props) {
       grid.hidden = !hasVisibleGames;
       updateDisplayedGridSize(grid);
     });
-  }, [completedOnly, playingOnly, query, selectedGenre, selectedPlatform, sort]);
+  }, [completedOnly, playingOnly, query, selectedGenre, selectedPlatform, selectedOnly, selectionChangeCount, sort]);
 
   const genreCounts = getGenreCounts(games);
   const platformCounts = getPlatformCounts(games);
@@ -136,7 +152,8 @@ export default function GameFilters({ games }: Props) {
             className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
           />
           <div data-game-count className="text-sm text-gray-600 mt-2 mb-8x" aria-live="polite">
-            Showing {games.length} of {games.length} games
+            Showing <span data-visible-game-count>{games.length}</span> of {games.length} games (
+            <span data-game-selection-count>0 selected</span>)
           </div>
         </div>
 
@@ -194,7 +211,7 @@ export default function GameFilters({ games }: Props) {
       </div>
 
       <div className="flex justify-end gap-4 mt-2 mb-8">
-        <label className="inline-flex items-center gap-2 text-sm text-gray-700 max-w-40 mr-4">
+        <label className="inline-flex items-center gap-2 text-sm text-gray-700 max-w-40">
           <input
             type="checkbox"
             checked={completedOnly}
@@ -211,6 +228,15 @@ export default function GameFilters({ games }: Props) {
             className="size-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
           />
           <span>Playing</span>
+        </label>
+        <label className="inline-flex items-center gap-2 text-sm text-gray-700 max-w-40">
+          <input
+            type="checkbox"
+            checked={selectedOnly}
+            onChange={(event) => setSelectedOnly(event.target.checked)}
+            className="size-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+          />
+          <span>Selected</span>
         </label>
       </div>
     </>
