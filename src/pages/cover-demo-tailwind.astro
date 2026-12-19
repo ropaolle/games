@@ -1,0 +1,79 @@
+---
+import Layout from "../layouts/Layout.astro";
+import coverImage from "../assets/images/demo/cover-demo.webp";
+---
+
+<Layout>
+  <div
+    class="mx-auto flex flex-col items-center"
+    style={`--cover-image: url("${coverImage.src}")`}
+  >
+    <h1 class="mb-8 text-5xl font-bold tracking-tight text-gray-800">DVD Cover Demo</h1>
+
+    <div class="flex gap-16">
+      <div>
+        <div
+          class="group relative my-[60px] mx-auto h-[540px] w-[380px] [perspective:1200px] after:absolute after:bottom-[-18px] after:left-[-12px] after:z-[-1] after:h-[28px] after:w-[calc(380px+24px)] after:rotate-x-[75deg] after:bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.2)_50%,rgba(0,0,0,0)_75%)] after:blur-[4px] after:content-[''] after:pointer-events-none"
+        >
+          <div
+            class="relative h-full w-full [transform:rotateY(35deg)] [transform-style:preserve-3d] [transition:transform_0.8s_cubic-bezier(0.25,0.8,0.25,1)] data-[flipped=true]:[transform:rotateY(145deg)]"
+            id="dvdCase"
+          >
+            <div class="absolute box-border h-[540px] w-[380px] border-t-[3px] border-r-[3px] border-b-[3px] border-[#121214] [background-image:var(--cover-image)] [background-size:800px_540px] [background-position:right_center] bg-no-repeat [border-radius:0_3px_3px_0] [transform:translateZ(20px)] after:absolute after:inset-0 after:bg-[linear-gradient(115deg,rgba(255,255,255,0.25)_0%,rgba(255,255,255,0.04)_45%,rgba(0,0,0,0.18)_100%)] after:content-[''] after:pointer-events-none"></div>
+            <div class="absolute box-border h-[540px] w-[380px] border-t-[3px] border-b-[3px] border-l-[3px] border-[#121214] [background-image:var(--cover-image)] [background-size:800px_540px] [background-position:left_center] bg-no-repeat [border-radius:3px_0_0_3px] [transform:rotateY(180deg)_translateZ(20px)] after:absolute after:inset-0 after:bg-[linear-gradient(115deg,rgba(255,255,255,0.25)_0%,rgba(255,255,255,0.04)_45%,rgba(0,0,0,0.18)_100%)] after:content-[''] after:pointer-events-none"></div>
+            <div class="absolute left-[170px] h-[540px] w-[40px] border-t-[3px] border-b-[3px] border-[#121214] [background-image:var(--cover-image)] [background-size:800px_540px] [background-position:center_center] bg-no-repeat [transform:rotateY(-90deg)_translateZ(190px)] [box-shadow:inset_0_0_6px_rgba(0,0,0,0.5)]"></div>
+            <div class="absolute left-[170px] h-[540px] w-[40px] rounded-[2px] [background:linear-gradient(to_right,#1f1f22,#0c0c0e,#1f1f22)] [transform:rotateY(90deg)_translateZ(190px)]"></div>
+            <div class="absolute top-[250px] h-[40px] w-[380px] border border-[#2a2a2e] [background:linear-gradient(to_bottom,#1f1f22,#0c0c0e,#1f1f22)] [transform:rotateX(90deg)_translateZ(270px)]"></div>
+            <div class="absolute top-[250px] h-[40px] w-[380px] border border-[#2a2a2e] [background:linear-gradient(to_bottom,#1f1f22,#0c0c0e,#1f1f22)] [transform:rotateX(-90deg)_translateZ(270px)]"></div>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button
+            type="button"
+            class="cursor-pointer rounded-[6px] border border-[#38383f] bg-[#1e1e22] px-5 py-[10px] text-sm font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-[#2e2e34] active:scale-[0.97] active:duration-100"
+            id="flipBtn"
+          >
+            Flip to Back
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="group relative my-[60px] mx-auto h-[540px] w-[380px] [perspective:1200px] after:absolute after:bottom-[-18px] after:left-[-12px] after:z-[-1] after:h-[28px] after:w-[calc(380px+24px)] after:rotate-x-[75deg] after:bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.2)_50%,rgba(0,0,0,0)_75%)] after:blur-[4px] after:content-[''] after:pointer-events-none"
+      >
+        <div
+          class="relative h-full w-full cursor-pointer [transform:rotateY(35deg)] [transform-style:preserve-3d] [transition:transform_1.2s_cubic-bezier(0.25,0.8,0.25,1)] group-hover:[transform:rotateY(395deg)]"
+          id="dvdCase2"
+        >
+          <div class="absolute box-border h-[540px] w-[380px] border-t-[3px] border-r-[3px] border-b-[3px] border-[#121214] [background-image:var(--cover-image)] [background-size:800px_540px] [background-position:right_center] bg-no-repeat [border-radius:0_3px_3px_0] [transform:translateZ(20px)] after:absolute after:inset-0 after:bg-[linear-gradient(115deg,rgba(255,255,255,0.25)_0%,rgba(255,255,255,0.04)_45%,rgba(0,0,0,0.18)_100%)] after:content-[''] after:pointer-events-none"></div>
+          <div class="absolute box-border h-[540px] w-[380px] border-t-[3px] border-b-[3px] border-l-[3px] border-[#121214] [background-image:var(--cover-image)] [background-size:800px_540px] [background-position:left_center] bg-no-repeat [border-radius:3px_0_0_3px] [transform:rotateY(180deg)_translateZ(20px)] after:absolute after:inset-0 after:bg-[linear-gradient(115deg,rgba(255,255,255,0.25)_0%,rgba(255,255,255,0.04)_45%,rgba(0,0,0,0.18)_100%)] after:content-[''] after:pointer-events-none"></div>
+          <div class="absolute left-[170px] h-[540px] w-[40px] border-t-[3px] border-b-[3px] border-[#121214] [background-image:var(--cover-image)] [background-size:800px_540px] [background-position:center_center] bg-no-repeat [transform:rotateY(-90deg)_translateZ(190px)] [box-shadow:inset_0_0_6px_rgba(0,0,0,0.5)]"></div>
+          <div class="absolute left-[170px] h-[540px] w-[40px] rounded-[2px] [background:linear-gradient(to_right,#1f1f22,#0c0c0e,#1f1f22)] [transform:rotateY(90deg)_translateZ(190px)]"></div>
+          <div class="absolute top-[250px] h-[40px] w-[380px] border border-[#2a2a2e] [background:linear-gradient(to_bottom,#1f1f22,#0c0c0e,#1f1f22)] [transform:rotateX(90deg)_translateZ(270px)]"></div>
+          <div class="absolute top-[250px] h-[40px] w-[380px] border border-[#2a2a2e] [background:linear-gradient(to_bottom,#1f1f22,#0c0c0e,#1f1f22)] [transform:rotateX(-90deg)_translateZ(270px)]"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="mt-16 text-center text-4xl font-bold tracking-tight text-gray-800">Original image</h2>
+  <img
+    class="mx-auto my-5 block w-full max-w-[1000px]"
+    src={coverImage.src}
+    alt="Original wrap-around DVD cover artwork"
+  />
+</Layout>
+
+<script>
+  const dvdCase = document.getElementById("dvdCase");
+  const flipBtn = document.getElementById("flipBtn");
+
+  if (flipBtn && dvdCase) {
+    flipBtn.addEventListener("click", () => {
+      const isFlipped = dvdCase.getAttribute("data-flipped") !== "true";
+      dvdCase.setAttribute("data-flipped", String(isFlipped));
+      flipBtn.textContent = isFlipped ? "Flip to Front" : "Flip to Back";
+    });
+  }
+</script>
