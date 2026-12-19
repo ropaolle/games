@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import GameData from "../assets/data/games.json";
-import Section from "../components/games/Section.astro";
+import GridSection from "../components/games/GridSection.astro";
 import Filter from "../components/games/Filter.astro";
 import type { ImageMetadata } from "astro";
 import { formatBytes, getTotalSize, type GameType } from "../components/games/utils";
@@ -68,8 +68,8 @@ for (const game of games) {
 
   <Filter games={games} />
 
-  <Section {...platforms.gamecube} />
-  <Section {...platforms.wiiware} />
-  <Section {...platforms.wii} />
-  <Section {...platforms.ps4} />
+  <GridSection {...platforms.gamecube} />
+  <GridSection {...platforms.wiiware} />
+  <GridSection {...platforms.wii} />
+  <GridSection {...platforms.ps4} />
 </Layout>

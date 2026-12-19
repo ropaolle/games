@@ -1,0 +1,86 @@
+---
+import { formatBytes, type GameType } from "./utils";
+import Card from "./Card.astro";
+
+interface Props {
+  // title: string;
+  aspectRatio: string;
+  games: GameType[];
+  // size: number;
+}
+
+const aspectRatios = { gamecube: "7/10", wiiware: "5/7", wii: "50/71", ps4: "1/1" };
+
+const aspectRatio = (type: keyof typeof aspectRatios) => aspectRatios[type];
+
+const { games } = Astro.props;
+---
+
+<section data-game-grid>
+  <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
+    <table class="min-w-full divide-y divide-gray-200 bg-white text-left text-sm text-gray-700">
+      <thead class="bg-gray-50 font-semibold text-gray-900">
+        <tr>
+          <th scope="col" class="w-16 pl-6 py-4">
+            #
+          </th>
+          <th scope="col" class="w-32 pl-6 py-4">
+            Image
+          </th>
+          <th scope="col" class="px-6 py-4">
+            Namn
+          </th>
+          <th scope="col" class="px-6 py-4">
+            Roll
+          </th>
+          <th scope="col" class="px-6 py-4">
+            Status
+          </th>
+          <th scope="col" class="px-6 py-4 text-right">
+            Åtgärd
+          </th>
+        </tr>
+      </thead>
+
+      <tbody class="divide-y divide-gray-200">
+        {games.map((game) => (
+          <>
+            <tr
+              data-game-card
+              data-game-title={game.name}
+              data-game-id={game.id}
+              data-game-size={game.size}
+              data-game-genre={game.genre}
+              data-game-platform={game.type}
+              data-game-completed={game.completed}
+              data-game-playing={game.playing}
+              class="odd:bg-white even:bg-gray-50 hover:bg-gray-100"
+            >
+              <td class="whitespace-nowrap pl-6 pt-1 w-4x">
+                <input
+                  data-selected-filter
+                  type="checkbox"
+                  class="size-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                />
+              </td>
+              <td class="pl-6 py-2 w-[116px]x">
+                <img
+                  class="object-cover object-right transition-transform duration-300 group-hover/card:scale-103 max-h-32"
+                  // style={`aspect-ratio: [7/10]`}
+                  style={`aspect-ratio: ${aspectRatio(game.type)}`}
+                  src={game.src}
+                  alt=""
+                />
+              </td>
+
+              <td class="whitespace-nowrap px-6 py-4 font-medium">{game.name}</td>
+              <td class="whitespace-nowrap px-6 py-4">{game.type}</td>
+              <td class="whitespace-nowrap px-6 py-4">{game.region}</td>
+              <td class="whitespace-nowrap px-6 py-4 text-right">{game.backup}</td>
+            </tr>
+          </>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
