@@ -17,49 +17,6 @@ const games = GameData.map<GameType>((game) => ({
 }));
 
 const totalSize = getTotalSize(games);
-
-type Platform = "gamecube" | "wii" | "wiiware" | "ps4";
-
-interface GameCategory {
-  title: string;
-  aspectRatio: string;
-  games: GameType[];
-  size: number;
-}
-
-const platforms: Record<Platform, GameCategory> = {
-  gamecube: {
-    title: "GameCube",
-    aspectRatio: "7/10",
-    // aspectRatio: "1/1",
-    games: [],
-    size: 0,
-  },
-  wii: {
-    title: "Wii",
-    aspectRatio: "50/71",
-    games: [],
-    size: 0,
-  },
-  wiiware: {
-    title: "WiiWare",
-    aspectRatio: "5/7",
-    games: [],
-    size: 0,
-  },
-  ps4: {
-    title: "PS4",
-    aspectRatio: "1/1",
-    games: [],
-    size: 0,
-  },
-};
-
-for (const game of games) {
-  const key = game.type as Platform;
-  platforms[key].size += game.size;
-  platforms[key].games.push(game);
-}
 ---
 
 <Layout title="Wii Games">
@@ -69,11 +26,5 @@ for (const game of games) {
 
   <Filter games={games} />
 
-  <!-- <List games={games} /> -->
-  <List games={platforms.gamecube.games} />
-
-  <!-- <Section {...platforms.gamecube} />
-  <Section {...platforms.wiiware} />
-  <Section {...platforms.wii} />
-  <Section {...platforms.ps4} /> -->
+  <List games={games} />
 </Layout>
