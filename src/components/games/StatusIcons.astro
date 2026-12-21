@@ -1,0 +1,26 @@
+---
+import StatusIcon from "./StatusIcon.astro";
+import { type GameType } from "./utils";
+
+const updateValue = ({ latestUpdate, version }: GameType) =>
+  Boolean(latestUpdate && version && latestUpdate !== "No Update" && latestUpdate > version);
+
+const updateTitle = ({ latestUpdate, version }: GameType) =>
+  `${version ?? "Unknown"} (latest ${latestUpdate ?? "Unknown"})`;
+
+function Badge(text: string, color: string) {
+  return `<span class="badge ${color}">${text}</span>`;
+}
+
+interface Props {
+  game: GameType;
+}
+
+const { game } = Astro.props;
+---
+
+<StatusIcon value={updateValue(game)} icon="⚠️" title={updateTitle(game)} />
+<StatusIcon value={game.dlcs ?? ""} icon="📦" title={game.dlcs ?? "DLC"} />
+<StatusIcon value={game.owner ?? false} icon="💳" title="Köpt i PSN" />
+<StatusIcon value={game.completed} icon="👍" title="Completed" />
+<StatusIcon value={game.backup} icon="💾" title={game.backup} />
