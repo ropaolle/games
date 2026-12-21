@@ -7,13 +7,22 @@ interface NavItem {
   href: string;
 }
 
-const navItems: NavItem[] = [
-  { label: "Games", href: `./games` },
+const primaryNavItem: NavItem = { label: "Games", href: `./games` };
+const dropdownItems: NavItem[] = [
   { label: "React", href: `./games-react` },
+  { label: "List", href: `./list` },
   { label: "Cover-demo", href: `./cover-demo` },
+  { label: "Cover-demo-tailwind", href: `./cover-demo-tailwind` },
+  { label: "Export", href: `./export` },
 ];
 
 const currentPath = Astro.url.pathname;
+const base = import.meta.env.BASE_URL;
+const isActive = (href: string): boolean => {
+  const resolvedHref = href.replace(".", base);
+  return currentPath === resolvedHref || currentPath === `${resolvedHref}/`;
+};
+const isDropdownActive = dropdownItems.some((item) => isActive(item.href));
 ---
 
 <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
@@ -29,18 +38,52 @@ const currentPath = Astro.url.pathname;
 
       <!-- Desktop Menu -->
       <div class="hidden md:flex items-center space-x-8">
-        {navItems.map((item) => {
-          const isActive = currentPath === item.href;
-          return (
-            <Link
-              href={item.href}
-              class:list={["transition", isActive ? "text-blue-600 font-medium" : "text-gray-600 hover:text-gray-900"]}
-              aria-current={isActive ? "page" : undefined}
+        <Link
+          href={primaryNavItem.href}
+          class:list={[
+            "transition",
+            isActive(primaryNavItem.href) ? "text-blue-600 font-medium" : "text-gray-600 hover:text-gray-900",
+          ]}
+          aria-current={isActive(primaryNavItem.href) ? "page" : undefined}
+        >
+          {primaryNavItem.label}
+        </Link>
+
+        <details class="group relative">
+          <summary
+            class:list={[
+              "flex cursor-pointer list-none items-center gap-1 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
+              isDropdownActive ? "font-medium text-blue-600" : "text-gray-600 hover:text-gray-900",
+            ]}
+          >
+            More
+            <svg
+              class="h-4 w-4 transition-transform group-open:rotate-180 [&::-webkit-details-marker]:hidden"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
             >
-              {item.label}
-            </Link>            
-          );
-        })}
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="absolute right-0 z-10 mt-2 hidden min-w-52 rounded-md border border-gray-200 bg-white py-1 shadow-lg group-open:block">
+            {dropdownItems.map((item) => (
+              <Link
+                href={item.href}
+                class:list={[
+                  "block px-4 py-2 transition",
+                  isActive(item.href)
+                    ? "bg-gray-50 font-medium text-blue-600"
+                    : "text-gray-600 hover:bg-gray-50 hover:text-gray-900",
+                ]}
+                aria-current={isActive(item.href) ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </details>
       </div>
 
       <!-- Mobile Menu Button -->
@@ -62,21 +105,52 @@ const currentPath = Astro.url.pathname;
   </nav>
 
   <!-- Mobile Menu -->
-  <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-4 space-y-2 border-t border-gray-100 bg-white">
-    {navItems.map((item) => {
-      const isActive = currentPath === item.href;
-      return (
-        <a
-          href={item.href}
-          class:list={[
-            "block py-1 transition",
-            isActive ? "text-blue-600 font-medium" : "text-gray-600 hover:text-gray-900",
-          ]}
+  <div id="mobile-menu" class="hidden space-y-2 border-t border-gray-100 bg-white px-4 pt-2 pb-4 md:hidden">
+    <Link
+      href={primaryNavItem.href}
+      class:list={[
+        "block py-1 transition",
+        isActive(primaryNavItem.href) ? "font-medium text-blue-600" : "text-gray-600 hover:text-gray-900",
+      ]}
+      aria-current={isActive(primaryNavItem.href) ? "page" : undefined}
+    >
+      {primaryNavItem.label}
+    </Link>
+    <details class="group">
+      <summary
+        class:list={[
+          "flex cursor-pointer list-none items-center justify-between py-1 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
+          isDropdownActive ? "font-medium text-blue-600" : "text-gray-600 hover:text-gray-900",
+        ]}
+      >
+        More
+        <svg
+          class="h-4 w-4 transition-transform group-open:rotate-180 [&::-webkit-details-marker]:hidden"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
         >
-          {item.label}
-        </a>
-      );
-    })}
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" />
+        </svg>
+      </summary>
+      <div class="hidden space-y-1 pl-4 group-open:block">
+        {dropdownItems.map((item) => (
+          <Link
+            href={item.href}
+            class:list={[
+              "block py-1 transition",
+              isActive(item.href)
+                ? "font-medium text-blue-600"
+                : "text-gray-600 hover:text-gray-900",
+            ]}
+            aria-current={isActive(item.href) ? "page" : undefined}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </div>
+    </details>
   </div>
 </header>
 
@@ -87,9 +161,13 @@ const currentPath = Astro.url.pathname;
 
     if (!menuBtn || !mobileMenu) return;
 
+    const menuLabel = menuBtn.querySelector(".sr-only");
+
     menuBtn.addEventListener("click", () => {
       const isExpanded = menuBtn.getAttribute("aria-expanded") === "true";
-      menuBtn.setAttribute("aria-expanded", String(!isExpanded));
+      const willExpand = !isExpanded;
+      menuBtn.setAttribute("aria-expanded", String(willExpand));
+      if (menuLabel) menuLabel.textContent = willExpand ? "Close main menu" : "Open main menu";
       mobileMenu.classList.toggle("hidden");
     });
   }

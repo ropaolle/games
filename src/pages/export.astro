@@ -1,0 +1,134 @@
+---
+import Layout from "../layouts/Layout.astro";
+import GameData from "../assets/data/games.json";
+
+const gameCount = GameData.length;
+---
+
+<Layout title="Export Games">
+  <section class="mx-auto max-w-3xl rounded-xl bg-white p-8 shadow-sm ring-1 ring-gray-200">
+    <h1 class="text-4xl font-bold tracking-tight text-gray-800">Export games</h1>
+    <p class="mt-4 text-gray-600">
+      Download all {gameCount} games and their data as an Excel workbook (.xlsx).
+    </p>
+    <button
+      id="export-games"
+      type="button"
+      class="mt-6 rounded-lg bg-blue-600 px-5 py-3 font-medium text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+    >
+      Download Excel file
+    </button>
+    <p id="export-status" class="mt-4 min-h-6 text-sm text-gray-600" aria-live="polite"></p>
+  </section>
+</Layout>
+
+<script>
+  import { zipSync } from "fflate";
+  import GameData from "../assets/data/games.json";
+
+  const button = document.querySelector<HTMLButtonElement>("#export-games");
+  const status = document.querySelector<HTMLParagraphElement>("#export-status");
+
+  const escapeXml = (value: string): string =>
+    value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+
+  const columnName = (columnIndex: number): string => {
+    let name = "";
+    let index = columnIndex;
+
+    while (index > 0) {
+      const remainder = (index - 1) % 26;
+      name = String.fromCharCode(65 + remainder) + name;
+      index = Math.floor((index - 1) / 26);
+    }
+
+    return name;
+  };
+
+  const createCell = (reference: string, value: unknown): string => {
+    if (typeof value === "number" && Number.isFinite(value)) {
+      return `<c r="${reference}"><v>${value}</v></c>`;
+    }
+
+    if (typeof value === "boolean") {
+      return `<c r="${reference}" t="b"><v>${value ? 1 : 0}</v></c>`;
+    }
+
+    const text = value == null ? "" : String(value);
+    return `<c r="${reference}" t="inlineStr"><is><t xml:space="preserve">${escapeXml(text)}</t></is></c>`;
+  };
+
+  const createWorkbook = (): Uint8Array => {
+    const fields = new Set<string>();
+    const inputFields = new Set<string>();
+
+    for (const game of GameData) {
+      for (const field of Object.keys(game)) {
+        if (field !== "inputs") fields.add(field);
+      }
+
+      for (const input of Object.keys(game.inputs ?? {})) {
+        inputFields.add(input);
+      }
+    }
+
+    const headers = [...fields, ...[...inputFields].sort().map((input) => `inputs.${input}`)];
+    const rows = [
+      headers,
+      ...GameData.map((game) =>
+        headers.map((header) => {
+          if (header.startsWith("inputs.")) {
+            return game.inputs
+              ? Reflect.get(game.inputs, header.slice("inputs.".length))
+              : undefined;
+          }
+
+          return Reflect.get(game, header);
+        }),
+      ),
+    ];
+
+    const sheetRows = rows
+      .map(
+        (row, rowIndex) =>
+          `<row r="${rowIndex + 1}">${row
+            .map((value, columnIndex) => createCell(`${columnName(columnIndex + 1)}${rowIndex + 1}`, value))
+            .join("")}</row>`,
+      )
+      .join("");
+
+    const encode = (xml: string): Uint8Array => new TextEncoder().encode(xml);
+
+    return zipSync({
+      "[Content_Types].xml": encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`),
+      "_rels/.rels": encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`),
+      "xl/workbook.xml": encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Games" sheetId="1" r:id="rId1"/></sheets></workbook>`),
+      "xl/_rels/workbook.xml.rels": encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`),
+      "xl/worksheets/sheet1.xml": encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${sheetRows}</sheetData></worksheet>`),
+    });
+  };
+
+  button?.addEventListener("click", () => {
+    if (!status) return;
+
+    try {
+      const workbook = createWorkbook();
+      const workbookBuffer = new ArrayBuffer(workbook.byteLength);
+      new Uint8Array(workbookBuffer).set(workbook);
+      const blob = new Blob([workbookBuffer], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      });
+      const url = URL.createObjectURL(blob);
+      const download = document.createElement("a");
+      download.href = url;
+      download.download = `games-export-${new Date().toISOString().slice(0, 10)}.xlsx`;
+      download.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = `Exported ${GameData.length} games successfully.`;
+      status.className = "mt-4 min-h-6 text-sm text-green-700";
+    } catch (error) {
+      status.textContent = `Could not export games: ${error instanceof Error ? error.message : String(error)}`;
+      status.className = "mt-4 min-h-6 text-sm text-red-700";
+    }
+  });
+</script>

@@ -109,8 +109,7 @@ export default function GameFilters({ games }: Props) {
       const isPlaying = card.dataset.gamePlaying === "true";
       const isSelected = card.dataset.gameSelected === "true";
       const matchesText = title.includes(normalizedQuery) || genre.includes(normalizedQuery);
-      const matchesGenre =
-        !normalizedGenre || genre.split(",").some((value) => value.trim() === normalizedGenre);
+      const matchesGenre = !normalizedGenre || genre.split(",").some((value) => value.trim() === normalizedGenre);
       const matchesPlatform = !normalizedPlatform || platform === normalizedPlatform;
       const isVisible =
         matchesText &&
