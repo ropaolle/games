@@ -4,16 +4,29 @@ import GameData from "../assets/data/games.json";
 import List from "../components/games/List.astro";
 import Filter from "../components/games/Filter.astro";
 import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
 import { formatBytes, getTotalSize, type GameType } from "../components/games/utils";
 
-const gallery = import.meta.glob<ImageMetadata>("../assets/images/gallery/**/*.webp", {
+const gallery = import.meta.glob<{ default: ImageMetadata }>("../assets/images/gallery/**/*.webp", {
   eager: true,
-  import: "default",
 });
+
+// Optimize each image with getImage() at build time
+const images = await Promise.all(
+  Object.entries(gallery).map(async ([path, mod]) => {
+    const optimized = await getImage({ src: mod.default, height: 200, format: "webp" });
+    const filename = path.split("/").pop() ?? "";
+    const id = filename.slice(0, -5);
+
+    return { src: optimized.src, filename, id };
+  }),
+);
+
+const imageMap = new Map(images.map((image) => [image.id, image.src]));
 
 const games = GameData.map<GameType>((game) => ({
   ...game,
-  src: gallery[`../assets/images/gallery/${game.type}/${game.id}.webp`]?.src || "",
+  src: imageMap.get(game.id) || "",
 }));
 
 const totalSize = getTotalSize(games);
