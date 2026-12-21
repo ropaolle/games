@@ -1,19 +1,48 @@
 ---
-import { formatBytes, type GameType } from "./utils";
-import Card from "./Card.astro";
+import type { GameType } from "./utils";
+import Flag from "./Flag.astro";
+import Label from "./Label.astro";
+import { formatBytes } from "./utils";
+import StatusIcon from "./StatusIcon.astro";
+
+const updateValue = ({ latestUpdate, version }: GameType) =>
+  Boolean(latestUpdate && version && latestUpdate !== "No Update" && latestUpdate > version);
+
+const updateTitle = ({ latestUpdate, version }: GameType) =>
+  `${version ?? "Unknown"} (latest ${latestUpdate ?? "Unknown"})`;
 
 interface Props {
-  // title: string;
-  aspectRatio: string;
   games: GameType[];
-  // size: number;
 }
 
 const aspectRatios = { gamecube: "7/10", wiiware: "5/7", wii: "50/71", ps4: "1/1" };
 
-const aspectRatio = (type: keyof typeof aspectRatios) => aspectRatios[type];
+const aspectRatio = (type: string) => aspectRatios[type as keyof typeof aspectRatios] ?? "1/1";
 
 const { games } = Astro.props;
+
+/*{
+    "id": "CUSA06886",
+    "altName": "What Remains of Edith Finch",
+    "backup": "DS918",
+    "comment": "",
+    "date": "2017-04-24",
+    "description": "This product entitles you to download both the digital PS4™ version and the digital PS5™ version of this game.<br/><br/>What Remains of Edith Finch is a collection of strange tales about a family in Washington state.<br/><br/>As Edith, you'll explore the colossal Finch house, searching for stories as she explores her family history and tries to figure out why she's the last one in her family left alive. Each story you find lets you experience the life of a new family member on the day of their death, with stories ranging from the distant past to the present day.<br/><br/>The gameplay and tone of the stories are as varied as the Finches themselves. The only constants are that each is played from a first-person perspective and that each story ends with that family member's death.<br/><br/>Ultimately, it's a game about what it feels like to be humbled and astonished by the vast and unknowable world around us.<br/><br/>Created by Giant Sparrow, the team behind the first-person painting game The Unfinished Swan.<br/><br/>If you already own the PS4™ version of this game, you can get the PS5™ digital version at no extra cost and you do not need to purchase this product. Owners of a PS4™ disc copy must insert it into the PS5™ every time they want to download or play the PS5™ digital version. PS4™ game disc owners who buy the PS5™ Digital Edition disc-free console will not be able to get the PS5™ version at no extra cost.",
+    "dlcs": "",
+    "genre": "first-person adventure",
+    "name": "What Remains of Edith Finch",
+    "region": "US",
+    "size": 2625896448,
+    "type": "ps4",
+    
+    "owner": true,
+    "completed": false,
+    "playing": false,
+
+    
+    "latestUpdate": "01.01",
+    "version": "01.01"
+  },*/
 ---
 
 <section data-game-grid>
@@ -28,16 +57,17 @@ const { games } = Astro.props;
             Image
           </th>
           <th scope="col" class="px-6 py-4">
-            Namn
+            Name
           </th>
-          <th scope="col" class="px-6 py-4">
-            Roll
-          </th>
-          <th scope="col" class="px-6 py-4">
-            Status
-          </th>
+          <!-- <th scope="col" class="px-6 py-4">
+            Id
+            <br />
+            Backup
+          </th> -->
           <th scope="col" class="px-6 py-4 text-right">
-            Åtgärd
+            Region
+            <br />
+            Size
           </th>
         </tr>
       </thead>
@@ -56,7 +86,7 @@ const { games } = Astro.props;
               data-game-playing={game.playing}
               class="odd:bg-white even:bg-gray-50 hover:bg-gray-100"
             >
-              <td class="whitespace-nowrap pl-6 pt-1 w-4x">
+              <td class="pl-6 pt-1 w-4x">
                 <input
                   data-selected-filter
                   type="checkbox"
@@ -66,17 +96,52 @@ const { games } = Astro.props;
               <td class="pl-6 py-2 w-[116px]x">
                 <img
                   class="object-cover object-right transition-transform duration-300 group-hover/card:scale-103 max-h-32"
-                  // style={`aspect-ratio: [7/10]`}
                   style={`aspect-ratio: ${aspectRatio(game.type)}`}
                   src={game.src}
                   alt=""
                 />
               </td>
 
-              <td class="whitespace-nowrap px-6 py-4 font-medium">{game.name}</td>
-              <td class="whitespace-nowrap px-6 py-4">{game.type}</td>
-              <td class="whitespace-nowrap px-6 py-4">{game.region}</td>
-              <td class="whitespace-nowrap px-6 py-4 text-right">{game.backup}</td>
+              <td class="h-32 px-6 py-4">
+                <div class="flex h-full flex-col gap-1 text-gray-800">
+                  <div class="font-semibold">
+                    {game.name} ({game.id})
+                  </div>
+                  {game.comment && (
+                    <div class="text-gray-600">
+                      <span class="font-semibold">Comment: </span>
+                      {game.comment}
+                    </div>
+                  )}
+                  {game.dlcs && (
+                    <div class="text-gray-600">
+                      <span class="font-semibold">DLC's: </span>
+                      {game.dlcs}
+                    </div>
+                  )}
+
+                  <div class="flex mt-autoflex-wrap gap-2">
+                    {game.genre.split(",").map((genre: string) => (
+                      <Label text={genre} />
+                    ))}
+                  </div>
+                </div>
+              </td>
+
+              <td class="h-32 px-6 py-4">
+                <div class="flex flex-col h-full justify-between items-end gap-2">
+                  <Flag region={game.region} />
+                  <div>{game.date}</div>
+                  <div class="whitespace-nowrap text-right">{formatBytes(game.size)}</div>
+                  <div class="flex flex-col sm:flex-row h-full items-end justify-end gap-2">
+                    <StatusIcon value={updateValue(game)} icon="⚠️" title={updateTitle(game)} />
+                    <StatusIcon value={game.dlcs ?? ""} icon="📦" title={game.dlcs ?? "DLC"} />
+                    <StatusIcon value={game.owner ?? false} icon="💳" title="Köpt i PSN" />
+                    <StatusIcon value={game.completed} icon="👍" title="Completed" />
+                    <StatusIcon value={game.backup} icon="💾" title={game.backup} />
+                  </div>
+                </div>
+              </td>
             </tr>
           </>
         ))}

@@ -7,7 +7,7 @@ interface Props {
 const { text, icon = "🏷️" } = Astro.props;
 ---
 
-<div class="pointer-events-none rounded bg-blue-500/75 px-2 py-1 text-xs font-medium text-white">
+<div class="pointer-events-none rounded bg-blue-500/75 px-2 py-1 text-xs font-medium text-white whitespace-nowrap">
   {icon && `${icon} `}
   {text}
 </div>

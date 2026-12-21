@@ -15,6 +15,31 @@
     "region": "PAL",
     "size": 291341182,
     "type": "gamecube"
+  },  {
+    "id": "G8MP01",
+    "backup": "DS918",
+    "comment": "The Fate of Atlantis, Legacy of the First Blade,Season Pass Value",
+    "completed": true,
+    "date": "2004-11-12",
+    "description": "Get ready for a new role-playing adventure as Mario returns to paper form to stop a dangerous threat. In Paper Mario 2, Mario can dodge, inflict damage, and impress the crowd to strengthen his attacks. Also, Mario and his friends have more paper abilities. They can now turn sideways to slip through cracks, fold into a paper airplane to fly, roll into a tube, and more. They can also use a variety of items like hammers and thunderbolts to defeat their enemies.",
+    "genre": "action,rpg,platformer",
+    "inputs": {
+      "gamecube": true
+    },
+    "name": "Paper Mario: The Thousand-Year Door",
+    "playing": true,
+    "region": "PAL",
+    "size": 291341182,
+    "type": "gamecube",
+    "dlcs": "Metallia, Zetta Episode, Mao Episode, Adell Episode",
+
+        
+    "owner": true,
+    
+
+    
+    "latestUpdate": "01.01",
+    "version": "01.01"
   },
   {
     "id": "GAFP01",
