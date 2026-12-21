@@ -1,0 +1,24 @@
+---
+import usFlag from "../../assets/images/us_flag.svg";
+import euFlag from "../../assets/images/eu_flag.svg";
+import japanFlag from "../../assets/images/japan_flag.svg";
+
+const FLAGS: Record<string, string> = {
+  EU: euFlag.src,
+  PAL: euFlag.src,
+  US: usFlag.src,
+  "NTSC-U": usFlag.src,
+  JAPAN: japanFlag.src,
+};
+
+const getRegionFlag = (region: string): string => FLAGS[region] ?? "";
+
+interface Props {
+  region: string;
+  class?: string;
+}
+
+const { region, class: className, ...rest } = Astro.props;
+---
+
+<img src={getRegionFlag(region)} alt={region} class:list={["h-6 w-auto", className]} {...rest} />
