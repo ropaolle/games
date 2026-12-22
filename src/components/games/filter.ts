@@ -35,7 +35,9 @@ export const setupGameSelection = (): (() => void) => {
     card.dataset.gameSelected = String(isSelected);
     button.setAttribute("aria-pressed", String(isSelected));
     button.setAttribute("aria-label", `${isSelected ? "Deselect" : "Select"} ${card.dataset.gameTitle ?? "game"}`);
-    selectedCardClasses.forEach((className) => card.classList.toggle(className, isSelected));
+    if (card.tagName !== "TR") {
+      selectedCardClasses.forEach((className) => card.classList.toggle(className, isSelected));
+    }
     updateCount();
     document.dispatchEvent(new Event("game-selection-change"));
   };
