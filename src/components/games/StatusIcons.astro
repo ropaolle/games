@@ -1,16 +1,12 @@
 ---
 import StatusIcon from "./StatusIcon.astro";
-import { type GameType } from "./utils";
+import { type GameType } from "../../types";
 
 const updateValue = ({ latestUpdate, version }: GameType) =>
   Boolean(latestUpdate && version && latestUpdate !== "No Update" && latestUpdate > version);
 
 const updateTitle = ({ latestUpdate, version }: GameType) =>
   `${version ?? "Unknown"} (latest ${latestUpdate ?? "Unknown"})`;
-
-function Badge(text: string, color: string) {
-  return `<span class="badge ${color}">${text}</span>`;
-}
 
 interface Props {
   game: GameType;

@@ -44,9 +44,8 @@ const platformCounts = getPlatformCounts(games);
       class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
     />
     <div data-game-count class="text-sm text-gray-600 mt-2" aria-live="polite">
-      Showing <span data-visible-game-count>{games.length}</span> of {games.length} games (<span data-game-selection-count
-        >0 selected</span
-      >)
+      Showing <span data-visible-game-count>{games.length}</span> of {games.length} games (
+      <span data-game-selection-count>0 selected</span>)
     </div>
   </div>
 
@@ -126,8 +125,7 @@ const platformCounts = getPlatformCounts(games);
 </div>
 
 <script>
-  import { setupGameSelection } from "./game-selection";
-  import { updateDisplayedGridSize } from "./utils";
+  import { setupGameSelection, updateDisplayedGridSize } from "./filter.ts";
 
   setupGameSelection();
 

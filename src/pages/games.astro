@@ -4,7 +4,8 @@ import GameData from "../assets/data/games.json";
 import GridSection from "../components/games/GridSection.astro";
 import Filter from "../components/games/Filter.astro";
 import type { ImageMetadata } from "astro";
-import { formatBytes, getTotalSize, type GameType } from "../components/games/utils";
+import { type GameType } from "../types";
+import { formatBytes, getTotalSize } from "../utils";
 
 const gallery = import.meta.glob<ImageMetadata>("../assets/images/gallery/**/*.webp", {
   eager: true,

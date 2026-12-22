@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { setupGameSelection } from "./game-selection";
-import { updateDisplayedGridSize, type GameType } from "./utils";
+import { setupGameSelection, updateDisplayedGridSize } from "./filter";
+import { type GameType } from "../../types";
 
 interface Props {
   games: GameType[];
