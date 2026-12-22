@@ -16,9 +16,9 @@ deployment, set **Settings → Pages → Build and deployment → Source** to
 
 ## Todo
 
-- [ ] Add list view.
 - [ ] Publish to CloudFlare.
   - [ ] Add option to update the games.json file.
+- [x] Add list view.
 - [x] Select games and filter on selected games or generate a list if game ids.
 - [x] Convert the filter logic to React?  
 - [x] Set size based on displayed games.
