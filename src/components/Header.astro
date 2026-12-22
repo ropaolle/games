@@ -1,6 +1,7 @@
 ---
 import GameController from "../assets/images/controller.svg";
 import Link from "./Link.astro";
+import { withBase } from "../utils";
 
 interface NavItem {
   label: string;
@@ -17,10 +18,11 @@ const dropdownItems: NavItem[] = [
 ];
 
 const currentPath = Astro.url.pathname;
-const base = import.meta.env.BASE_URL;
 const isActive = (href: string): boolean => {
-  const resolvedHref = href.replace(".", base);
-  return currentPath === resolvedHref || currentPath === `${resolvedHref}/`;
+  const resolvedHref = withBase(href);
+  const normalizedResolved = resolvedHref.replace(/\/+$/, "") || "/";
+  const normalizedCurrent = currentPath.replace(/\/+$/, "") || "/";
+  return normalizedCurrent === normalizedResolved;
 };
 const isDropdownActive = dropdownItems.some((item) => isActive(item.href));
 ---

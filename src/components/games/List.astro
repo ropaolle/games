@@ -1,8 +1,8 @@
 ---
-import type { GameType } from "./utils";
+import { type GameType } from "../../types";
+import { formatBytes } from "../../utils";
 import Flag from "./Flag.astro";
 import Label from "./Label.astro";
-import { formatBytes } from "./utils";
 import StatusIcons from "./StatusIcons";
 
 const aspectRatios = { gamecube: "7/10", wiiware: "5/7", wii: "50/71", ps4: "1/1" };
@@ -51,7 +51,7 @@ const { games } = Astro.props;
               data-game-playing={game.playing}
               class="odd:bg-white even:bg-gray-50 hover:bg-gray-100"
             >
-              <td class="pl-6 pt-1 w-4x">
+              <td class="pl-6 pt-1">
                 <input
                   data-selected-filter
                   type="checkbox"
@@ -60,7 +60,7 @@ const { games } = Astro.props;
               </td>
               <td class="pl-6 py-2">
                 <img
-                  class="object-cover object-right transition-transform duration-300 group-hover/card:scale-103 max-h-32"
+                  class="object-cover object-right transition-transform duration-300 max-h-32"
                   style={`aspect-ratio: ${aspectRatio(game.type)}`}
                   src={game.src}
                   alt=""

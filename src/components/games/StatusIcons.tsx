@@ -1,4 +1,4 @@
-import type { GameType } from "./utils";
+import type { GameType } from "../../types";
 
 interface StatusIconProps {
   value: boolean | string;
