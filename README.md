@@ -11,6 +11,7 @@ deployment, set **Settings → Pages → Build and deployment → Source** to
 
 ## Links
 
+- [Tailwind colors](https://tailwindcolor.com/)
 - [Tailwind Examples](https://estevanmaito.github.io/tailwind-starter-kit/docs/alerts)
 - [SVG Icons](https://www.svgrepo.com/vectors/game/multicolor/3)
 
