@@ -19,6 +19,7 @@ deployment, set **Settings → Pages → Build and deployment → Source** to
 
 - [ ] Publish to CloudFlare.
   - [ ] Add option to update the games.json file.
+- [x] Digital 7-segment font and clock.  
 - [x] Add list view.
 - [x] Select games and filter on selected games or generate a list if game ids.
 - [x] Convert the filter logic to React?  
