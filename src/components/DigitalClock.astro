@@ -1,0 +1,52 @@
+---
+interface Props {
+  time?: string;
+  class?: string;
+}
+
+const { time = "00:00:00.000", class: className, ...rest } = Astro.props;
+---
+
+<div class="@container w-full">
+  <!-- To change the padding we need to update `text-[12.8cqw]` and `py-4`. -->
+  <div
+    class:list={[
+      "relative font-bold text-[12.8cqw] py-4 leading-none flex items-center justify-center rounded-lg",
+      className,
+    ]}
+    {...rest}
+  >
+    <span aria-hidden="true" class="font-dseg-7 absolute text-gray-600 select-none pointer-events-none">
+      {time.replace(/\d/g, "0")}
+    </span>
+    <div id="digital-clock" class="font-dseg-7 relative">
+      {time}
+    </div>
+  </div>
+</div>
+
+<script>
+  function startClock() {
+    const clockElement = document.getElementById("digital-clock");
+    if (!clockElement) return;
+
+    function updateClock() {
+      const now = new Date();
+
+      const hours = String(now.getHours()).padStart(2, "0");
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      const seconds = String(now.getSeconds()).padStart(2, "0");
+      const milliseconds = String(now.getMilliseconds()).padStart(3, "0");
+
+      clockElement!.textContent = `${hours}:${minutes}:${seconds}.${milliseconds}`;
+
+      // Använder requestAnimationFrame istället för setInterval för mjukare rendering
+      requestAnimationFrame(updateClock);
+    }
+
+    requestAnimationFrame(updateClock);
+  }
+
+  startClock();
+  document.addEventListener("astro:after-swap", startClock);
+</script>

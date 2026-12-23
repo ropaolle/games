@@ -6,4 +6,5 @@
 @theme {
   --font-roboto: "Roboto", sans-serif;
   --font-bitcount: "Bitcount Grid Double", system-ui;
+  --font-dseg-7: var(--font-dseg-7-family), system-ui;
 }

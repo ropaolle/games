@@ -18,7 +18,7 @@ const { nunchuk, motionplus, wiimote, gamecube, classiccontroller } = inputs;
     <div class="flex flex-col items-center">
       {(nunchuk || motionplus || (!motionplus && wiimote)) && (
         <div class="flex">
-          {nunchuk && <WiiNonchuk class="size-8" />}
+          {nunchuk !== undefined && <WiiNonchuk class="size-8" />}
           {motionplus && <WiiMotionplus class="size-8" />}
           {!motionplus && wiimote && <WiiMote class="size-8" />}
         </div>
