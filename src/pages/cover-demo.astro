@@ -1,10 +1,28 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import DigitalClock from "../components/DigitalClock.astro";
+
+const time = "23:12:44";
 ---
 
 <Layout>
   <div class="dvd-wrapper">
-    <h1 class="text-5xl tracking-tight font-bold text-gray-800 mb-8">DVD Cover Demo</h1>
+    <h1 class="text-5xl tracking-tight font-bold text-gray-800 mb-8">Demos</h1>
+
+    <h2 class="text-4xl text-center tracking-tight font-bold text-gray-800 my-4">Digital clock</h2>
+    <DigitalClock time={time} class="text-[8rem] text-red-600/85" />
+
+    <h2 class="text-4xl text-center tracking-tight font-bold text-gray-800 my-4">DSEG7 Classic</h2>
+    <div class="text-2xl flex flex-col gap-2">
+      <h2 class="font-dseg-7 text-center font-bold">{time}</h2>
+      <h2 class="font-dseg-7 text-center font-bold italic">{time}</h2>
+      <h2 class="font-dseg-7 text-center italic">{time}</h2>
+      <h2 class="font-dseg-7 text-center font-light">{time}</h2>
+      <h2 class="font-dseg-7 text-center font-light italic">{time}</h2>
+      <h2 class="font-dseg-7 text-center">{time}</h2>
+    </div>
+
+    <h2 class="text-4xl tracking-tight font-bold text-gray-800 my-8">DVD Cover Demo</h2>
 
     <div class="flex gap-16">
       <div>

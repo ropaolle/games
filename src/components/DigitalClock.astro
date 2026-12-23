@@ -1,0 +1,15 @@
+---
+interface Props {
+  time: string;
+  class?: string;
+}
+
+const { time, class: className, ...rest } = Astro.props;
+---
+
+<div class:list={["relative flex items-center justify-center font-bold", className]} {...rest}>
+  <span aria-hidden="true" class="font-dseg-7 absolute text-gray-300 select-none pointer-events-none">
+    {time.replace(/\d/g, "0")}
+  </span>
+  <div class="font-dseg-7 relative">{time}</div>
+</div>
