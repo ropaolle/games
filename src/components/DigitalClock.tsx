@@ -25,14 +25,14 @@ function formatCurrentTime(format: ClockFormat): string {
 }
 
 export default function DigitalClock({
-  time,
+  // time,
   seconds = false,
   milliseconds = false,
   className,
   ...rest
 }: DigitalClockProps) {
-  const [currentTime, setCurrentTime] = useState(time);
   const format = { seconds, milliseconds };
+  const [currentTime, setCurrentTime] = useState(formatCurrentTime(format));
   const mask = formatCurrentTime(format).replace(/\d/g, "0");
 
   useEffect(() => {
@@ -61,7 +61,7 @@ export default function DigitalClock({
         <span aria-hidden="true" className="font-dseg-7 absolute text-gray-600 select-none pointer-events-none">
           {mask}
         </span>
-        <div className="font-dseg-7 relative">{time || currentTime}</div>
+        <div className="font-dseg-7 relative">{currentTime}</div>
       </div>
     </div>
   );
