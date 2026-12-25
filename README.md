@@ -17,6 +17,7 @@ deployment, set **Settings → Pages → Build and deployment → Source** to
 
 ## Todo
 
+- [ ] Used tokens 34%
 - [ ] Publish to CloudFlare.
   - [ ] Add option to update the games.json file.
 - [x] Digital 7-segment font and clock.  

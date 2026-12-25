@@ -36,6 +36,62 @@ for (const game of games) {
 }
 ```
 
+## Scale text width to parent
+
+### Manually with CSS
+
+```html
+ <div class="@container w-full">
+    <!--
+    Get the scaling factor by mesuring the with of the text at 100px and the devide it by 100.
+    Apply the text width with "text-[calc(100cqi/3.36)]".
+    <div class="font-roboto w-max text-[100px] bg-red-200">GAMES</div>
+    -->
+    <div class="font-roboto whitespace-nowrap leading-none text-[calc(100cqi/3.36)] bg-blue-100 mt-4">GAMES</div>
+  </div>
+```
+
+### Automatically with JavaScript
+
+```html
+---
+import Layout from "../layouts/Layout.astro";
+const text = "GAMES 1971";
+---
+
+<Layout>
+  <div class="@container w-full">
+    <h1 id="fit-width" class="text-[calc(100cqi/var(--scale-factor))]">
+      {text}
+    </h1>
+  </div>
+</Layout>
+
+<script>
+  const heading = document.querySelector<HTMLHeadingElement>("#fit-width");
+  const context = document.createElement("canvas").getContext("2d");
+
+  if (!heading || !context) {
+    throw new Error("Could not measure the heading text.");
+  }
+
+  void document.fonts.ready.then(() => {
+    const style = getComputedStyle(heading);
+    const referenceSize = 100;
+    context.font = `${style.fontStyle} ${style.fontWeight} ${referenceSize}px ${style.fontFamily}`;
+
+    const textWidth = context.measureText(heading.textContent?.trim() ?? "").width;
+    const factor = textWidth / referenceSize;
+
+    if (factor <= 0) {
+      throw new Error("Could not calculate the heading scale factor.");
+    }
+
+    heading.style.setProperty("--scale-factor", factor.toString());
+  });
+</script>
+```
+
 ## Optimize images
 
 To use high resolution images we need to optimize each image with getImage() at build time. Right now all images are pre-optimized.

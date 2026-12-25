@@ -1,7 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import DigitalClockAstro from "../components/DigitalClock.astro";
-import DigitalClockReact from "../components/DigitalClock.tsx";
+import DigitalClock from "../components/DigitalClock.astro";
 import DigitalClockSeg from "../components/DigitalClockSeg.tsx";
 
 const time = "23:12:34.840";
@@ -10,16 +9,16 @@ const time = "23:12:34.840";
 <Layout>
   <h1 class="text-5xl tracking-tight font-bold text-gray-800 mb-8">Digital clock</h1>
 
-  <div class="flex flex-col gap-2">
-    <DigitalClockReact client:load className="text-red-500/100 bg-gray-700" milliseconds />
+  <DigitalClock class="p-4 text-green-500 text-[100px] mb-4" />
+  <div class="@container flex flex-col gap-4">
+    <DigitalClock seconds={false} class=" text-red-500 text-[calc(100cqi/3.46)]" />
+    <DigitalClock seconds class=" text-red-500 text-[calc(100cqi/5.3)]" />
+    <DigitalClock milliseconds class=" text-red-500 text-[calc(100cqi/7.9)]" />
   </div>
 
   <h2 class="text-4xl tracking-tight font-bold text-gray-800 my-8">Examples</h2>
 
-  <div class="flex flex-col gap-2 hidden99">
-    <DigitalClockAstro client:load class="text-sky-500/100 bg-gray-700" />
-    <DigitalClockReact client:load className="text-green-500/100 bg-gray-700" />
-    <DigitalClockReact client:load className="text-blue-600/100 bg-gray-700" seconds />
+  <div class="flex flex-col gap-2">
     <DigitalClockSeg client:load className="text-red-500/100" seconds />
     <DigitalClockSeg client:load className="text-blue-500/100" />
   </div>

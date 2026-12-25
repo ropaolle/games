@@ -46,13 +46,17 @@ export default function DigitalClock({ seconds = false, className, ...rest }: Di
       {/* To change the padding we need to update `text-[12.8cqw]` and `py-4`. */}
       <div className={classes} {...rest}>
         <div className="font-dseg-7 absolute text-gray-700 select-none pointer-events-none">
-          {mask.split("").map((ch) => (
-            <span className={`m-1 py-2 rounded-md bg-gray-800 ${ch !== "0" && "bg-transparent"}`}>{ch}</span>
+          {mask.split("").map((ch, index) => (
+            <span key={index} className={`m-1 py-2 rounded-md bg-gray-800 ${ch !== "0" && "bg-transparent"}`}>
+              {ch}
+            </span>
           ))}
         </div>
         <div className="font-dseg-7 relative">
-          {currentTime.split("").map((ch) => (
-            <span className={`m-1 py-2 ${[":", "."].includes(ch) && "text-gray-500"}`}>{ch}</span>
+          {currentTime.split("").map((ch, index) => (
+            <span key={index} className={`m-1 py-2 ${[":", "."].includes(ch) && "text-gray-500"}`}>
+              {ch}
+            </span>
           ))}
         </div>
       </div>

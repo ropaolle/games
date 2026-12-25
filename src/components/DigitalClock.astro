@@ -1,50 +1,72 @@
 ---
 interface Props {
-  time?: string;
+  seconds?: boolean;
+  milliseconds?: boolean;
   class?: string;
+  tic?: boolean;
 }
 
-const { time = "00:00:00.000", class: className, ...rest } = Astro.props;
+const { seconds = true, milliseconds = false, class: className, tic = true, ...rest } = Astro.props;
+const mask = "00:00" + `${seconds ? ":00" : ""}` + `${milliseconds ? ".000" : ""}`;
+const clockId = `digital-clock-${crypto.randomUUID()}`;
 ---
 
-<div class="@container w-full">
-  <!-- To change the padding we need to update `text-[12.8cqw]` and `py-4`. -->
+<div
+  class:list={[
+    "relative inline-block font-bold p-2 leading-none flex items-center justify-center rounded-md bg-gray-700",
+    className,
+  ]}
+  {...rest}
+>
+  <span aria-hidden="true" class="font-dseg-7 absolute text-gray-600 select-none pointer-events-none">
+    {mask}
+  </span>
   <div
-    class:list={[
-      "relative font-bold text-[12.8cqw] py-4 leading-none flex items-center justify-center rounded-lg",
-      className,
-    ]}
-    {...rest}
+    id={clockId}
+    data-digital-clock
+    data-tic={tic}
+    data-sec={seconds}
+    data-ms={milliseconds}
+    class="font-dseg-7 relative"
   >
-    <span aria-hidden="true" class="font-dseg-7 absolute text-gray-600 select-none pointer-events-none">
-      {time.replace(/\d/g, "0")}
-    </span>
-    <div id="digital-clock" class="font-dseg-7 relative">
-      {time}
-    </div>
+    {mask.replace(/\d/g, "!")}
   </div>
 </div>
-
 <script>
   function startClock() {
-    const clockElement = document.getElementById("digital-clock");
-    if (!clockElement) return;
+    document.querySelectorAll<HTMLElement>("[data-digital-clock]").forEach((clockElement) => {
+      if (!clockElement) return;
+      const displaySeconds = clockElement.dataset.sec === "true";
+      const displayMilliseconds = clockElement.dataset.ms === "true";
+      const tic = clockElement.dataset.tic === "true";
 
-    function updateClock() {
-      const now = new Date();
+      function updateClock() {
+        const now = new Date();
 
-      const hours = String(now.getHours()).padStart(2, "0");
-      const minutes = String(now.getMinutes()).padStart(2, "0");
-      const seconds = String(now.getSeconds()).padStart(2, "0");
-      const milliseconds = String(now.getMilliseconds()).padStart(3, "0");
+        const hours = String(now.getHours()).padStart(2, "0");
+        const minutes = String(now.getMinutes()).padStart(2, "0");
 
-      clockElement!.textContent = `${hours}:${minutes}:${seconds}.${milliseconds}`;
+        let time = `${hours}:${minutes}`;
 
-      // Använder requestAnimationFrame istället för setInterval för mjukare rendering
+        if (displaySeconds) {
+          const seconds = String(now.getSeconds()).padStart(2, "0");
+          time += ":" + seconds;
+        }
+        if (displayMilliseconds) {
+          const milliseconds = String(now.getMilliseconds()).padStart(3, "0");
+          time += "." + milliseconds;
+        }
+
+        clockElement!.textContent = time;
+
+        // Använder requestAnimationFrame istället för setInterval för mjukare rendering
+        if (tic) {
+          requestAnimationFrame(updateClock);
+        }
+      }
+
       requestAnimationFrame(updateClock);
-    }
-
-    requestAnimationFrame(updateClock);
+    });
   }
 
   startClock();
