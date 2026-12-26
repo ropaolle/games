@@ -3,7 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import DigitalClock from "../components/DigitalClock.astro";
 import DigitalClockSeg from "../components/DigitalClockSeg.tsx";
 
-const time = "23:12:34.840";
+const time = "01:23:45.678";
+const fontTypes = ["", "font-bold", "font-bold italic", "italic", "font-light", "font-light italic"];
 ---
 
 <Layout>
@@ -11,9 +12,9 @@ const time = "23:12:34.840";
 
   <DigitalClock class="p-4 text-green-500 text-[100px] mb-4" />
   <div class="@container flex flex-col gap-4">
-    <DigitalClock seconds={false} class=" text-red-500 text-[calc(100cqi/3.46)]" />
-    <DigitalClock seconds class=" text-red-500 text-[calc(100cqi/5.3)]" />
-    <DigitalClock milliseconds class=" text-red-500 text-[calc(100cqi/7.9)]" />
+    <DigitalClock seconds={false} class="text-red-500 text-[calc(100cqi/3.46)]" />
+    <DigitalClock seconds class="text-red-500 text-[calc(100cqi/5.3)]" />
+    <DigitalClock milliseconds class="text-red-500 text-[calc(100cqi/7.9)]" />
   </div>
 
   <h2 class="text-4xl tracking-tight font-bold text-gray-800 my-8">Examples</h2>
@@ -25,33 +26,12 @@ const time = "23:12:34.840";
 
   <h2 class="text-4xl tracking-tight font-bold text-gray-800 my-8">DSEG7 Classic</h2>
 
-  <div class="text-6xl flex flex-col gap-4 font-dseg-7 text-gray-800">
-    <div class="flex items-center gap-4">
-      <span class="">{time}</span>
-      <span class="font-mono pb-1"></span>
-    </div>
-    <div class="flex items-center gap-4">
-      <span class="font-bold">{time} </span>
-      <span class="font-mono pb-1 font-normal">(bold)</span>
-    </div>
-    <div class="flex items-center gap-4">
-      <span class="font-bold italic">{time}</span>
-      <span class="font-mono pb-1">(bold, italic)</span>
-    </div>
-
-    <div class="flex items-center gap-4">
-      <span class="italic">{time}</span>
-      <span class="font-mono pb-1">(italic)</span>
-    </div>
-
-    <div class="flex items-center gap-4">
-      <span class="font-light">{time}</span>
-      <span class="font-mono pb-1">(light)</span>
-    </div>
-
-    <div class="flex items-center gap-4">
-      <span class="font-light italic">{time}</span>
-      <span class="font-mono pb-1">(light, italic)</span>
-    </div>
+  <div class="text-5xl flex flex-col gap-4 font-dseg-7 text-gray-800 gap-4">
+    {fontTypes.map((classes) => (
+      <div class="flex items-center">
+        <span class={classes}>{time}</span>
+        <span class="font-mono"> ({classes})</span>
+      </div>
+    ))}
   </div>
 </Layout>
